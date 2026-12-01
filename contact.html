@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>網站聯絡表格 · 吳Sir English Game</title>
+<style>
+  * { box-sizing:border-box; font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif; }
+  body { margin:0; background:#f2f5f9; color:#1f2328; padding:18px; }
+  .wrap { max-width:620px; margin:0 auto; }
+  h1 { font-size:24px; margin:0 0 6px; }
+  .sub { color:#57606a; font-size:14px; margin:0 0 18px; line-height:1.6; }
+  .card { background:#fff; border:1px solid #d0d7de; border-radius:14px; padding:20px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  label { display:block; font-size:13px; font-weight:700; color:#444; margin:14px 0 6px; }
+  label:first-child { margin-top:0; }
+  .req { color:#cf222e; }
+  input, select, textarea { width:100%; font-size:15px; padding:11px 13px; border:1px solid #d0d7de; border-radius:9px; font-family:inherit; }
+  textarea { min-height:90px; resize:vertical; }
+  input:focus, select:focus, textarea:focus { outline:2px solid #0aa06e33; border-color:#0aa06e; }
+  button.submit { width:100%; margin-top:22px; background:linear-gradient(135deg,#0aa06e,#118ab2); color:#fff; border:none; padding:15px; border-radius:12px; font-size:17px; font-weight:800; cursor:pointer; }
+  button.submit:disabled { opacity:.6; cursor:wait; }
+  .hint { font-size:12px; color:#8a8a8a; margin-top:4px; }
+  #shotInfo { font-size:12px; color:#0a7; margin-top:6px; }
+  .done { text-align:center; padding:26px 20px; }
+  .done .code { display:inline-block; font-family:monospace; font-size:26px; font-weight:900; letter-spacing:3px; background:#eef4ff; color:#0969da; padding:10px 20px; border-radius:10px; margin:12px 0; }
+  .done a { color:#0969da; font-weight:700; }
+  .back { display:inline-block; margin-top:18px; color:#57606a; font-size:14px; text-decoration:none; }
+  img.shot { max-width:100%; border-radius:10px; margin-top:10px; border:1px solid #e5e9ee; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📬 網站聯絡表格</h1>
+  <p class="sub">填完之後，吳Sir 會<b>即時收到電郵</b>並盡快回覆你。<br>提交後你會得到一個<b>留言編號</b>，方便日後查回覆。</p>
+
+  <div class="card" id="formCard">
+    <label>學生真實姓名 <span class="req">*</span></label>
+    <input id="cName" placeholder="例如：陳小明" autocomplete="name">
+
+    <label>就讀年級／做緊邊個遊戲</label>
+    <select id="cGrade">
+      <option value="P1">P1（小一）</option>
+      <option value="P2">P2（小二）</option>
+      <option value="P3">P3（小三）</option>
+      <option value="P4">P4（小四）</option>
+      <option value="P5">P5（小五）</option>
+      <option value="P6">P6（小六）</option>
+      <option value="F1">F1（中一）</option>
+      <option value="F2">F2（中二）</option>
+      <option value="F3">F3（中三）</option>
+      <option value="其他">其他</option>
+    </select>
+
+    <label>問題類型</label>
+    <select id="cType">
+      <option value="題目有錯（題目／答案）">📝 題目有錯（題目／答案）</option>
+      <option value="打唔開／畫面壞咗">🔧 打唔開／畫面壞咗</option>
+      <option value="冇聲／讀音問題">🔊 冇聲／讀音問題</option>
+      <option value="進度／分數問題">💾 進度／分數問題</option>
+      <option value="建議／意見">💡 建議／意見</option>
+      <option value="其他">💬 其他</option>
+    </select>
+
+    <label>詳細描述 <span class="req">*</span></label>
+    <textarea id="cText" placeholder="例如：P4 Exercise 1 第 3 題，答案應該係 ‘always’ 而唔係 ‘usually’…"></textarea>
+
+    <label>建議／希望改善嘅地方（可選）</label>
+    <textarea id="cSuggest" placeholder="例如：希望有多啲閱讀理解題／想加朗讀功能…"></textarea>
+
+    <label>聯絡方法：WhatsApp／WeChat／Email <span class="req">*</span></label>
+    <input id="cContact" placeholder="例如：9123 4567 / abc@email.com / wechat_id">
+
+    <label>📷 上載截圖（可選，如果係 bug 最好有）</label>
+    <input type="file" id="cShot" accept="image/*" onchange="onShot(this)">
+    <div id="shotInfo"></div>
+
+    <button class="submit" id="submitBtn" onclick="submitForm()">提交表格 📨</button>
+    <p class="hint">提交即代表你同意吳Sir 用你提供嘅聯絡方法回覆你。</p>
+  </div>
+
+  <div class="card done" id="doneCard" style="display:none">
+    <div style="font-size:52px">✅</div>
+    <div style="font-size:20px;font-weight:800;margin:8px 0">已收到！吳Sir 會盡快回覆你。</div>
+    <div class="hint">你嘅留言編號：</div>
+    <div class="code" id="doneCode">------</div>
+    <div style="font-size:13px;color:#57606a;line-height:1.7">請記低呢個編號。<br>之後可以喺主頁撳「🔍 查回覆」睇吳Sir 嘅回覆。</div>
+    <a class="back" href="../index.html">← 返回主頁</a>
+  </div>
+
+  <a class="back" href="../index.html">← 返回主頁</a>
+</div>
+
+<script>function _0x2646(_0xc5eb2f,_0x52683b){_0xc5eb2f=_0xc5eb2f-0x13c;const _0x18ae64=_0x18ae();let _0x2646f6=_0x18ae64[_0xc5eb2f];if(_0x2646['nzwjIM']===undefined){var _0x1dc394=function(_0x2f8741){const _0x301181='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x355392='',_0x210bdb='';for(let _0x5be06a=0x0,_0x41f5f8,_0x13847d,_0x4f048f=0x0;_0x13847d=_0x2f8741['charAt'](_0x4f048f++);~_0x13847d&&(_0x41f5f8=_0x5be06a%0x4?_0x41f5f8*0x40+_0x13847d:_0x13847d,_0x5be06a++%0x4)?_0x355392+=String['fromCharCode'](0xff&_0x41f5f8>>(-0x2*_0x5be06a&0x6)):0x0){_0x13847d=_0x301181['indexOf'](_0x13847d);}for(let _0x1354bf=0x0,_0x246a69=_0x355392['length'];_0x1354bf<_0x246a69;_0x1354bf++){_0x210bdb+='%'+('00'+_0x355392['charCodeAt'](_0x1354bf)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x210bdb);};_0x2646['iHiLAe']=_0x1dc394,_0x2646['oUXybt']={},_0x2646['nzwjIM']=!![];}const _0x1389a1=_0x18ae64[0x0],_0x459e48=_0xc5eb2f+_0x1389a1,_0x2a5c88=_0x2646['oUXybt'][_0x459e48];return!_0x2a5c88?(_0x2646f6=_0x2646['iHiLAe'](_0x2646f6),_0x2646['oUXybt'][_0x459e48]=_0x2646f6):_0x2646f6=_0x2a5c88,_0x2646f6;}const _0x1bc6ab=_0x2646;(function(_0x532028,_0x2e5acf){const _0x56958f=_0x2646,_0x4069a2=_0x532028();while(!![]){try{const _0x4ec701=-parseInt(_0x56958f(0x13f))/0x1+parseInt(_0x56958f(0x145))/0x2*(-parseInt(_0x56958f(0x162))/0x3)+-parseInt(_0x56958f(0x191))/0x4*(-parseInt(_0x56958f(0x17c))/0x5)+parseInt(_0x56958f(0x19c))/0x6*(-parseInt(_0x56958f(0x14e))/0x7)+-parseInt(_0x56958f(0x188))/0x8*(-parseInt(_0x56958f(0x175))/0x9)+parseInt(_0x56958f(0x16d))/0xa+-parseInt(_0x56958f(0x193))/0xb*(parseInt(_0x56958f(0x153))/0xc);if(_0x4ec701===_0x2e5acf)break;else _0x4069a2['push'](_0x4069a2['shift']());}catch(_0x5ed864){_0x4069a2['push'](_0x4069a2['shift']());}}}(_0x18ae,0xb6e9a));const FB=_0x1bc6ab(0x172),EMAILJS_PUBLIC_KEY=_0x1bc6ab(0x192),EMAILJS_SERVICE_ID=_0x1bc6ab(0x199),EMAILJS_TEMPLATE_ID=_0x1bc6ab(0x143);let _shot='';function genCode(){const _0x33defb=_0x1bc6ab,_0x355392=_0x33defb(0x17b);let _0x210bdb='';for(let _0x5be06a=0x0;_0x5be06a<0x6;_0x5be06a++)_0x210bdb+=_0x355392[_0x33defb(0x17a)](Math[_0x33defb(0x178)](Math[_0x33defb(0x170)]()*_0x355392[_0x33defb(0x18e)]));return _0x210bdb;}function _0x18ae(){const _0x506ede=['z3jHzgu','z2v0rwXLBwvUDej5swq','Aw1Hz2uVANbLzW','zMLSzxm','zgLZywjSzwq','4PQG77IpioApKos6PowKSEAvL++8JoIRI+AQOUAFPEE2SUE1OEw+JowgJEIPPUoaGG','mtG0oePgrxPduG','zgLZCgXHEq','cGRJGjdLU7RORBdJGjek','cUoaKoE3QoIzN+oaKq','DMfSDwu','nJK4mdC2tKHbzefT','CMvZDwX0','cGRJGjdMIkRLNjBJGje','cUoaKoMHNUwEI+oaKq','cGRJGjdMJ4/OV7dJGjek','B25SB2fK','yxbWBgLJyxrPB24VANnVBG','y0DYywrL','Dg9eyxrHvvjm','C3vIBwL0qNrU','C2HVDeLUzM8','D2LKDgG','4PYfiow3SUwkOowfPEAiQUwCLU+8IoE0Hca','C2nYB2XSvg8','C3jJ','mZzPvNPTu0q','5O+q5lQK5lIT4OcM','6kUl5AgR6kMZ57sW5O+p6l+W','Dgv4DenVBNrLBNq','y29Kzq','sfruuca','5O+q5lQK6kgO5Qc8ipcFK6G','C3r5Bgu','Aw1N','DhLWzq','CMvHzefZrgf0yvvsta','mta3mJi1mhvuwvfXyW','ue9tva','6kUl5AgR5A2455sF55YF5A+M5AEt5zcn','CMfUzg9T','y1r5Cgu','Ahr0Chm6lY9WngvUz2XPC2HLmtaZlwrLzMf1BhqTCNrKyI5MAxjLyMfZzwLVlMnVBq','4PQG77IpioIUGowpLUwCLUEjH+wKSEAvLW','BxLFBxnNx2nVzgu','ndvwALvdA3C','BM9Uzq','C2v0sxrLBq','zMXVB3i','z2v0q29UDgv4Da','y2HHCKf0','qujdrevgr0Hks0XntLbruLnuvvzxwfLAmJm0nty3odK','nJiYndbQCeLdzNC','lMPZB24','5PYj77Yi6kUl5y67ig1LC3nHz2vZlMH0BwWG552h77Yj','77Yi5yAh77Yj','ieTc77Yj','y1rLEhq','DgfYz2v0','ufvu','C21VB3rO','y2fUDMfZ','zM9YBunHCMq','Dg9ju09tDhjPBMC','mJa4mtaWogXuzuX1vG','y29UDgfJDa','C3vNz2vZDa','BMfTzq','y2f0y2G','yMXVy2S','BgvUz3rO','Ahr0Chm6lY9HCgKUzw1HAwXQCY5JB20VyxbPl3yXlJaVzw1HAwWVC2vUza','y1n1z2DLC3q','mJC2DwTMCxfT','udfpwdbsvJLArwD0u0TyAtq','mty1swjrweDr','l3n0DwrLBNrZl19NBg9IywWVBwvZC2fNzxmV','y0nVBNrHy3q','AhjLzG','44cq5BM057sA44cr','CgfNzq','C2vYDMLJzv92zwzToxLH','zg9UzunHCMq','zg9UzunVzgu','mteXmZzVDM9xEwu','CM91BMq','C3rHDhvZ','y3jLyxrLrwXLBwvUDa','B25LCNjVCG','DhjPBq','y05HBwu','6kUl5AgR6igV57wH5PA55Rov77Yiv2HHDhnbChdVVi9xzunOyxtVVi9fBwfPBo+8IE+8JoAwUEs+V+wqS1nPCIdLM57OPOBKVAa','mteZnJi2q1PAvg5P','zhjHD0LTywDL','BwLU','AgvPz2H0','DgvTCgXHDgvFDxzOowXTAW','cUoaKoMGGEMDOUoaKq','nJG5mMfTu3PYuG','Dgv4Da','C3rYAw5NAwz5'];_0x18ae=function(){return _0x506ede;};return _0x18ae();}function onShot(_0x41f5f8){const _0x4f6847=_0x1bc6ab,_0x13847d=_0x41f5f8[_0x4f6847(0x14b)]&&_0x41f5f8[_0x4f6847(0x14b)][0x0];if(!_0x13847d){_shot='',document[_0x4f6847(0x149)](_0x4f6847(0x15d))[_0x4f6847(0x165)]='';return;}const _0x4f048f=new FileReader();_0x4f048f[_0x4f6847(0x158)]=function(_0x1354bf){const _0xb7f1ad=_0x4f6847,_0x246a69=new Image();_0x246a69[_0xb7f1ad(0x158)]=function(){const _0xf71ad5=_0xb7f1ad,_0x3e5d4b=0x3e8;let _0x36282f=_0x246a69[_0xf71ad5(0x15e)],_0x1bb71f=_0x246a69[_0xf71ad5(0x142)];if(_0x36282f>_0x3e5d4b||_0x1bb71f>_0x3e5d4b){const _0xda3758=Math[_0xf71ad5(0x141)](_0x3e5d4b/_0x36282f,_0x3e5d4b/_0x1bb71f);_0x36282f=Math[_0xf71ad5(0x19d)](_0x36282f*_0xda3758),_0x1bb71f=Math[_0xf71ad5(0x19d)](_0x1bb71f*_0xda3758);}const _0x31334e=document[_0xf71ad5(0x19f)](_0xf71ad5(0x185));_0x31334e[_0xf71ad5(0x15e)]=_0x36282f,_0x31334e[_0xf71ad5(0x142)]=_0x1bb71f,_0x31334e[_0xf71ad5(0x179)]('2d')[_0xf71ad5(0x140)](_0x246a69,0x0,0x0,_0x36282f,_0x1bb71f),_shot=_0x31334e[_0xf71ad5(0x15b)](_0xf71ad5(0x14a),0.55),document[_0xf71ad5(0x149)](_0xf71ad5(0x15d))[_0xf71ad5(0x165)]=_0xf71ad5(0x15f)+Math[_0xf71ad5(0x19d)](_shot[_0xf71ad5(0x18e)]/0x400)+_0xf71ad5(0x180);},_0x246a69[_0xb7f1ad(0x1a0)]=function(){const _0x5e44c3=_0xb7f1ad;_shot='',document[_0x5e44c3(0x149)](_0x5e44c3(0x15d))[_0x5e44c3(0x165)]=_0x5e44c3(0x173);},_0x246a69[_0xb7f1ad(0x161)]=_0x1354bf[_0xb7f1ad(0x182)][_0xb7f1ad(0x154)];},_0x4f048f[_0x4f6847(0x16c)](_0x13847d);}function notifyTeacher(_0x211c21){const _0x585a49=_0x1bc6ab;try{const _0x1cb7b6=_0x585a49(0x197)+_0x211c21[_0x585a49(0x148)]+_0x585a49(0x156)+_0x211c21[_0x585a49(0x16b)]+_0x585a49(0x157)+_0x211c21[_0x585a49(0x146)]+_0x585a49(0x150)+(_0x211c21[_0x585a49(0x18a)]||_0x585a49(0x17f))+_0x585a49(0x155)+(_0x211c21[_0x585a49(0x16a)]?_0x585a49(0x17e):'冇')+_0x585a49(0x151)+_0x211c21[_0x585a49(0x166)]+_0x585a49(0x144)+_0x211c21[_0x585a49(0x198)];fetch(_0x585a49(0x18f),{'method':_0x585a49(0x16e),'headers':{'Content-Type':_0x585a49(0x159)},'body':JSON[_0x585a49(0x147)]({'service_id':EMAILJS_SERVICE_ID,'template_id':EMAILJS_TEMPLATE_ID,'user_id':EMAILJS_PUBLIC_KEY,'template_params':{'name':_0x211c21[_0x585a49(0x18b)],'contact':_0x211c21[_0x585a49(0x189)],'message':_0x1cb7b6,'time':_0x211c21['t'],'page':_0x211c21[_0x585a49(0x198)]}})})[_0x585a49(0x18c)](function(){});}catch(_0x1a1991){}}async function submitForm(){const _0x42add0=_0x1bc6ab,_0x10f3bb=document[_0x42add0(0x149)](_0x42add0(0x13d))[_0x42add0(0x152)][_0x42add0(0x13c)](),_0x537c35=document[_0x42add0(0x149)](_0x42add0(0x15a))[_0x42add0(0x152)],_0x4c6f87=document[_0x42add0(0x149)](_0x42add0(0x171))[_0x42add0(0x152)],_0x19ef7c=document[_0x42add0(0x149)](_0x42add0(0x181))[_0x42add0(0x152)][_0x42add0(0x13c)](),_0x1933ca=document[_0x42add0(0x149)](_0x42add0(0x190))[_0x42add0(0x152)][_0x42add0(0x13c)](),_0x3b80d5=document[_0x42add0(0x149)](_0x42add0(0x195))[_0x42add0(0x152)][_0x42add0(0x13c)]();if(!_0x10f3bb){alert(_0x42add0(0x16f));return;}if(!_0x19ef7c){alert(_0x42add0(0x164));return;}if(!_0x3b80d5){alert(_0x42add0(0x13e));return;}const _0x20a670=document[_0x42add0(0x149)](_0x42add0(0x15c));_0x20a670[_0x42add0(0x14c)]=!![],_0x20a670[_0x42add0(0x165)]=_0x42add0(0x163);const _0x9c7527=genCode(),_0x270940={'code':_0x9c7527,'name':_0x10f3bb,'grade':_0x537c35,'type':_0x4c6f87,'text':_0x19ef7c,'suggest':_0x1933ca,'contact':_0x3b80d5,'img':_shot||'','page':location[_0x42add0(0x196)],'t':new Date()[_0x42add0(0x187)](),'read':![],'reply':''};try{const _0x53fd0d=await fetch(FB+_0x42add0(0x194)+_0x9c7527+_0x42add0(0x17d),{'method':_0x42add0(0x183),'headers':{'Content-Type':_0x42add0(0x159)},'body':JSON[_0x42add0(0x147)](_0x270940)});if(!_0x53fd0d['ok'])throw new Error(_0x42add0(0x167)+_0x53fd0d[_0x42add0(0x19e)]);notifyTeacher(_0x270940);try{localStorage[_0x42add0(0x177)](_0x42add0(0x174),_0x9c7527);}catch(_0x33d151){}document[_0x42add0(0x149)](_0x42add0(0x186))[_0x42add0(0x169)][_0x42add0(0x14f)]=_0x42add0(0x176),document[_0x42add0(0x149)](_0x42add0(0x19b))[_0x42add0(0x165)]=_0x9c7527,document[_0x42add0(0x149)](_0x42add0(0x19a))[_0x42add0(0x169)][_0x42add0(0x14f)]=_0x42add0(0x18d),window[_0x42add0(0x160)]({'top':0x0,'behavior':_0x42add0(0x184)});}catch(_0x12882f){_0x20a670[_0x42add0(0x14c)]=![],_0x20a670[_0x42add0(0x165)]=_0x42add0(0x168),alert(_0x42add0(0x14d));}}</script>
+</body>
+</html>
