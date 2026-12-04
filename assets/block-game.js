@@ -132,6 +132,13 @@
   var HINTABLE = { mcq: 1, fill: 1, spell: 1, typeword: 1, sort: 1, match: 1, order: 1 };
   var ORDER = ['learn', 'info', 'mcq', 'fill', 'spell', 'typeword', 'sort', 'match', 'order', 'read', 'writing'];
 
+  /* ---------- shared character cast (optional enhancement layer) ---------- */
+  function castEvent(name, info) {
+    try {
+      if (window.BKCast && typeof window.BKCast.event === 'function') window.BKCast.event(name, info);
+    } catch (e) {}
+  }
+
   /* ---------- toast ---------- */
   var toastTimer = null;
   function say(msg) {
@@ -399,6 +406,7 @@
           txt.textContent = '💡 ' + h;
           txt.classList.remove('hidden');
           sndClick();
+          castEvent('hint');
         } catch (e) {}
       };
     }
@@ -481,19 +489,25 @@
         if (fresh.length) say('🏅 ' + T('解鎖 ', 'Unlocked ') + fresh.length + T(' 個成就！', ' achievements!'));
         maybeGuide();
       }
+      castEvent('gameStart');
     }, 400);
   });
 
-  wrap('renderPath', null, function () { hud(); });
+  wrap('renderPath', null, function () { hud(); castEvent('map'); });
 
-  wrap('openLevel', null, function (i) { closeOverlay('bkResult'); decorateStage(i); });
-  wrap('openFinal', null, function () { closeOverlay('bkResult'); decorateStage(null); });
+  wrap('openLevel', null, function (i) {
+    closeOverlay('bkResult'); decorateStage(i); castEvent('level', { level: i });
+  });
+  wrap('openFinal', null, function () {
+    closeOverlay('bkResult'); decorateStage(null); castEvent('boss');
+  });
 
-  wrap('renderStep', null, function () { coach(); });
+  wrap('renderStep', null, function () { coach(); castEvent('step'); });
 
   wrap('markCorrect', null, function () {
     try { if (L && (L.combo || 0) >= 10) combo10 = true; } catch (e) {}
     checkAchievements(null, false);
+    castEvent('correct');
   });
 
   wrap('finishLesson', function () {
@@ -526,6 +540,7 @@
     r.rank1 = rankOf(r.xp1);
     r.fresh = checkAchievements(r, true);
     st.pending = true;
+    castEvent('finish', { stars: r.stars || 0 });
     waitMiniGame(function () { st.pending = false; showResult(r); });
   });
 

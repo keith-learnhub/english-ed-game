@@ -29,10 +29,24 @@
     { k: 'tree',   e: '🌳', a: '#5fdcb0', b: '#0f8f6c', zh: '樹',   en: 'TREE' },
     { k: 'flower', e: '🌸', a: '#ffb0cd', b: '#d7548b', zh: '花',   en: 'FLOWER' },
     { k: 'water',  e: '💧', a: '#75d3fa', b: '#2679c7', zh: '水',   en: 'WATER' },
-    { k: 'lamp',   e: '⭐', a: '#ffe07a', b: '#d99a12', zh: '星燈', en: 'STAR LAMP' }
+    { k: 'lamp',   e: '⭐', a: '#ffe07a', b: '#d99a12', zh: '星燈', en: 'STAR LAMP' },
+    /* Original open-isle blocks — no third-party game assets or brand terms. */
+    { k: 'cloud',   e: '☁️', a: '#dbeaff', b: '#82a9e8', zh: '雲階',   en: 'CLOUD STEP' },
+    { k: 'crystal', e: '🔷', a: '#b9f1ff', b: '#319fc9', zh: '水晶',   en: 'CRYSTAL' },
+    { k: 'bridge',  e: '🌈', a: '#ffd3e8', b: '#ae63d6', zh: '彩虹橋', en: 'RAINBOW BRIDGE' },
+    { k: 'portal',  e: '🌀', a: '#dac7ff', b: '#6d4ae2', zh: '傳送門', en: 'PORTAL' }
   ];
   var BM = {};
   BLOCKS.forEach(function (b) { BM[b.k] = b; });
+  /* Building doubles as a tiny vocabulary / preposition lesson. */
+  var BLOCK_TIPS = {
+    wall: ['wall', 'on the ground'], window: ['window', 'in the wall'],
+    door: ['door', 'in front of the house'], roof: ['roof', 'above the room'],
+    tree: ['tree', 'next to the house'], flower: ['flower', 'under the window'],
+    water: ['water', 'across the garden'], lamp: ['lamp', 'above the door'],
+    cloud: ['cloud step', 'over the trees'], crystal: ['crystal', 'between two trees'],
+    bridge: ['rainbow bridge', 'over the water'], portal: ['portal', 'behind the house']
+  };
 
   var QUESTS = [
     { k: 'house', zh: '起一間有門同窗嘅屋（6 牆＋1 門＋1 窗）', en: 'A house: 6 walls + 1 door + 1 window',
@@ -101,11 +115,14 @@
       '<div class="bkw-tabs">' +
         '<button type="button" class="on" data-tab="talk">💬 ' + esc(T('對話', 'TALK')) + '</button>' +
         '<button type="button" data-tab="build">🧱 ' + esc(T('建造', 'BUILD')) + '</button>' +
+        '<button type="button" data-tab="explore">🌍 ' + esc(T('探索', 'EXPLORE')) + '</button>' +
         '<button type="button" data-tab="guide">📖 ' + esc(T('玩法說明', 'HOW IT WORKS')) + '</button>' +
       '</div>' +
       '<div class="bkw-main">' +
         '<div class="bkw-left">' +
           '<div class="bkw-scene" style="background-image:url(\'' + u('world-village.jpg') + '\')">' +
+            '<span class="bkw-npc n-sir" data-npc="sir">🧑‍🏫 <b>' + esc(T('吳SIR', 'Mr Ng')) + '</b></span>' +
+            '<span class="bkw-npc n-poo" data-npc="poo">💩 <b>' + esc(T('屎屎人', 'Poo Pal')) + '</b></span>' +
             '<span class="bkw-npc n-mimi" data-npc="mimi">🐱 <b>Mimi</b></span>' +
             '<span class="bkw-npc n-bit" data-npc="bit">🤖 <b>Bit</b></span>' +
             '<span class="bkw-npc n-board" data-npc="board">📜 <b>' + esc(T('告示板', 'BOARD')) + '</b></span>' +
@@ -131,6 +148,7 @@
             '<div class="bkw-gridwrap"><div class="bkw-grid"></div></div>' +
             '<div class="bkw-quests"></div>' +
           '</section>' +
+          '<section class="bkw-pane hide" data-pane="explore"><div class="bkw-explore"></div></section>' +
           '<section class="bkw-pane hide" data-pane="guide"><div class="bkw-guide"></div></section>' +
         '</div>' +
       '</div>' +
@@ -142,12 +160,15 @@
 
   /* ---------------- dialogue ---------------- */
   var NAMES = {
+    sir:  { zh: '吳SIR', en: 'Mr Ng' },
+    poo:  { zh: '屎屎人', en: 'Poo Pal' },
+    nova: { zh: '星塵嚮導 Nova', en: 'Nova the Star Guide' },
     mimi: { zh: 'Mimi 喵老師', en: 'Mimi the Cat' },
     bit:  { zh: 'Bit 機械仔', en: 'Bit the Bot' },
     sys:  { zh: '系統', en: 'SYSTEM' },
     you:  { zh: '你', en: 'YOU' }
   };
-  var AV = { mimi: '🐱', bit: '🤖', sys: '📣', you: '🧑' };
+  var AV = { sir: '🧑‍🏫', poo: '💩', nova: '🌟', mimi: '🐱', bit: '🤖', sys: '📣', you: '🧑' };
 
   function say(who, zh, en) {
     S.log.push({ w: who, z: zh, e: en });
@@ -173,7 +194,10 @@
       ['有咩任務？', 'Any quests?'],
       ['點玩？', 'How to play?'],
       ['夜晚 🌙', 'Night 🌙'],
-      ['隨機靈感 🎲', 'Inspire me 🎲']
+      ['隨機靈感 🎲', 'Inspire me 🎲'],
+      ['吳SIR 講解', 'Mr Ng, explain'],
+      ['去第二個島', 'Travel to another isle'],
+      ['快速升關', 'Quick level-up']
     ];
     $('.bkw-quick').innerHTML = qs.map(function (q) {
       return '<button type="button" data-q="' + esc(EN ? q[1] : q[0]) + '">' + esc(EN ? q[1] : q[0]) + '</button>';
@@ -189,16 +213,21 @@
     if (!S.log.length) welcome();
     renderAll();
     tab('talk');
+    try { if (window.BKCast) window.BKCast.event('buildStart'); } catch (e) {}
     try { setTimeout(function () { $('.bkw-input input').focus(); }, 60); } catch (e) {}
   }
   function close() { ov.classList.add('hide'); }
   function welcome() {
-    say('mimi', '歡迎嚟到英文冒險島！你可以直接打字同我傾偈，亦可以撳地圖上嘅角色。',
-      'Welcome to Adventure Isle! Just type to chat with me, or tap a character on the map.');
-    say('bit', '想起屋？同我講「幫我起屋」，我會幫你起個基本屋仔，之後你再慢慢改造！',
+    say('sir', '歡迎嚟到浮島世界！今日我哋一邊傾偈、一邊用英文詞彙起屋同探索。',
+      'Welcome to the Open Isles! Today we chat in English while building and exploring.');
+    say('poo', '我係屎屎人，負責喺你拆錯嘢嗰陣大聲加油！唔使驚，冇人會扣分～',
+      'I am Poo Pal. I cheer the loudest when you knock something down. No points lost, promise!');
+    say('mimi', '你可以直接打字同我傾偈，亦可以撳地圖上嘅角色。',
+      'Just type to chat with me, or tap a character on the map.');
+    say('bit', '想起屋？同我講「幫我起屋」，我會起個基本屋仔，之後你再慢慢改造！',
       'Want a house? Say "build me a house" and I will make a starter cottage for you to remodel!');
-    say('sys', '提示：切去「🧱 建造」分頁就可以自由放方塊；「📖 玩法說明」有全部規則。',
-      'Tip: switch to BUILD to place blocks freely; HOW IT WORKS lists every rule.');
+    say('sys', '提示：切去「🧱 建造」自由放方塊；「🌍 探索」穿梭浮島；「📖 玩法說明」有全部規則。',
+      'Tip: BUILD places blocks freely; EXPLORE travels between isles; HOW IT WORKS lists every rule.');
   }
 
   function questText() {
@@ -218,6 +247,8 @@
           '🎉 Quest complete: ' + q.en + '  🪙 +' + q.coin + '  ⭐ +1');
         say('mimi', '做得好！而家個世界靚咗，試吓加啲新嘢或者切去夜晚睇下～',
           'Well done! The world looks better now — try adding something new or switch to night.');
+        say('poo', '嘩！⭐ 又多一粒，我開心到轉咗三個圈！吳SIR 話要繼續去下一個島呀。',
+          'Wow! One more ⭐ — I did three happy spins! Mr Ng says the next isle is waiting.');
       }
     });
     if (changed) {
@@ -322,7 +353,7 @@
       fn: function () { undo(true); } },
     { re: /夜晚|天黑|日頭|白天|切換|night|day\b/i,
       fn: function () { toggleNight(true); } },
-    { re: /金幣|獎勵|星星|稱號|等級|coin|reward|star|rank|level/i,
+    { re: /金幣|獎勵|星星|稱號|coins|reward|star|rank/i,
       fn: function () {
         say('bit', '🪙 ' + S.coins + ' 金幣 · ⭐ ' + S.stars + ' 粒星 · 🎖️ ' + rank() + '。獎勵全部由建造任務拎返嚟。',
           '🪙 ' + S.coins + ' coins · ⭐ ' + S.stars + ' stars · 🎖️ ' + rank() + '. All rewards come from building quests.');
@@ -338,6 +369,32 @@
     { re: /窗|window/i, fn: function () { pick('window'); } },
     { re: /門|door/i, fn: function () { pick('door'); } },
     { re: /屋頂|roof/i, fn: function () { pick('roof'); } },
+    { re: /雲階|水晶|彩虹橋|傳送門|雲梯|cloud step|crystal|rainbow|\bportal\b/i,
+      fn: function () {
+        var ks = ['cloud', 'crystal', 'bridge', 'portal'];
+        pick(ks[Math.floor(Math.random() * ks.length)]);
+      } },
+    { re: /探索|浮島|穿梭|去.*島|新島|傳送|travel|explore|isle|island|biome/i,
+      fn: function () {
+        tab('explore');
+        if (window.BKOpenWorld && window.BKOpenWorld.render) window.BKOpenWorld.render();
+        say('sir', '去「🌍 探索」揀一個浮島；◀／▶ 可以當係移動視角，每個島嘅地形同顏色都唔同。',
+          'Open EXPLORE and pick an isle; ◀ / ▶ pan across isles, each with its own terrain and colours.');
+        say('poo', '我最鍾意㩒「🎲 隨機傳送」，次次落地都唔知會見到乜！',
+          'I love RANDOM TRAVEL — you never know what you will land next to!');
+      } },
+    { re: /講解|試玩|年級|課題|grammar|生字|preposition|reading|writing|explain|demo|grade/i,
+      fn: function () {
+        if (window.BKLab && window.BKLab.open) window.BKLab.open('guide');
+        say('sir', '想練 Grammar、生字、Preposition 定讀寫？「講解＋試玩」會按年級同課題出題。',
+          'Grammar, vocabulary, prepositions or reading & writing? EXPLAIN + TRY adapts to grade and topic.');
+      } },
+    { re: /成長|升關|升級|\bXP\b|\bLV\b|quick level|level up|progress/i,
+      fn: function () {
+        if (window.BKLab && window.BKLab.open) window.BKLab.open('progress');
+        say('poo', '成長圖表可以一鍵快速升關試玩，唔會改你真正嘅成績㗎！',
+          'The progress demo has a quick level-up button — your real scores stay untouched!');
+      } },
     { re: /牆|屋|房|起|建|build|house|home|wall|construct/i,
       fn: function () {
         selectBlock('wall');
@@ -361,8 +418,20 @@
     for (var i = 0; i < INTENTS.length; i++) {
       if (INTENTS[i].re.test(text) || INTENTS[i].re.test(low)) { INTENTS[i].fn(); return; }
     }
-    say('mimi', '我聽得明自然語句，但可以試吓呢啲：「幫我起屋」「有咩任務？」「種樹」「點玩？」。',
-      'I understand natural language — try "build me a house", "any quests?", "plant trees" or "how to play?".');
+    /* Free conversation: the shared cast engine answers like a chat assistant
+       instead of replying with a fixed "unknown command" message. */
+    var replies = [];
+    try {
+      if (window.BKCast && window.BKCast.reply) replies = window.BKCast.reply(text, { sideEffects: false }) || [];
+    } catch (e) {}
+    if (replies.length) {
+      replies.forEach(function (r) { say(r.who || 'sir', r.zh, r.en); });
+      return;
+    }
+    say('sir', '我收到你講嘅嘢喇：「' + text + '」。可以問我點起屋、點探索，或者直接傾吓今日想練嘅英文。',
+      'Got it: "' + text + '". Ask me about building, exploring, or just chat about the English you want to practise.');
+    say('poo', '我聽得明自然語句㗎～試吓：「幫我起屋」「去第二個島」「有咩任務？」。',
+      'I understand natural language! Try "build me a house", "travel to another isle" or "any quests?".');
   }
 
   /* ---------------- builder ---------------- */
@@ -402,8 +471,23 @@
       say('bit', '🧱 已經放咗 ' + S.places + ' 次方塊，愈起愈似個真正嘅村莊喇！',
         '🧱 ' + S.places + ' placements so far — it is starting to look like a real village!');
     }
+    if (next && S.places % 4 === 0) {
+      var tip = BLOCK_TIPS[next] || ['block', 'in the world'];
+      if (S.places % 8 === 4) {
+        say('sir', '📍 英文小貼士：' + tip[0] + ' — The ' + tip[0] + ' is ' + tip[1] + '. 起屋順便記低一個 preposition！',
+          '📍 Word tip: ' + tip[0] + ' — The ' + tip[0] + ' is ' + tip[1] + '. Building also teaches a preposition!');
+      } else {
+        say('poo', '我將「' + tip[0] + '」讀咗三次，吳SIR 話我終於放啱位置喇，嘿嘿～',
+          'I said "' + tip[0] + '" three times and Mr Ng says I finally put it in the right place!');
+      }
+    }
     if (!next && S.places % 8 === 0) {
       say('sys', '⛏️ 拆方塊都係建造嘅一部分，改到滿意為止。', '⛏️ Removing blocks is part of building — reshape until you are happy.');
+      say('poo', '拆得好！空出嚟嗰格係新故事嘅開始，唔係失敗呀～',
+        'Nice! An empty cell is the start of a new story, not a mistake.');
+    }
+    if (S.places % 6 === 0) {
+      try { if (window.BKCast) window.BKCast.event('buildPlace'); } catch (e) {}
     }
     checkQuests(); save(true); renderAll();
   }
@@ -442,7 +526,10 @@
       ['clear', '🧹', T('清空', 'CLEAR')],
       ['night', S.night ? '☀️' : '🌙', S.night ? T('日頭', 'DAY') : T('夜晚', 'NIGHT')],
       ['blueprint', '🔨', T('藍圖', 'BLUEPRINT')],
-      ['inspire', '🎲', T('靈感', 'IDEA')]
+      ['inspire', '🎲', T('靈感', 'IDEA')],
+      ['explore', '🌍', T('探索', 'EXPLORE')],
+      ['travel', '🌀', T('隨機傳送', 'RANDOM TRAVEL')],
+      ['newisle', '🌱', T('新浮島', 'NEW ISLE')]
     ];
     $('.bkw-tools').innerHTML = t.map(function (x) {
       return '<button type="button" data-t="' + x[0] + '">' + x[1] + ' ' + esc(x[2]) + '</button>';
@@ -468,12 +555,15 @@
   }
   function renderGuide() {
     var cards = [
-      { i: '💬', h: T('對話觸發方式', 'HOW DIALOGUE IS TRIGGERED'),
-        z: '四種入口：① 任何頁面撳左下角「💬 角色對話」開啟世界，直接用自然語句打字（Enter 或 ➤ 傳送），中英文皆可，唔需要指令格式；② 撳世界地圖上嘅 🐱 Mimi／🤖 Bit／📜 告示板，各自開啟唔同話題；③ 事件觸發 —— 放置／拆方塊、完成任務、儲存、切日夜、一鍵藍圖，角色同系統會即時回應；④ 任務觸發 —— 對話接到建造目標，完成後自動公佈獎勵。',
-        e: 'Four entry points: (1) Tap the CHAT button at the bottom-left of any page, then just type naturally in Chinese or English — no command syntax, press Enter or ➤. (2) Tap 🐱 Mimi, 🤖 Bit or 📜 the board on the world map for different topics. (3) Event triggers — placing/removing blocks, finishing quests, saving, day-night switching and the blueprint all make characters or the system reply. (4) Quest triggers — accept a building goal in chat and the reward is announced automatically.' },
+      { i: '💬', h: T('角色對話貫穿全程', 'CHARACTERS ALL THE WAY'),
+        z: '① 任何頁面撳左下角「💬 角色對話」打開對話框，可以好似平時同 AI 傾偈咁打字，中英文皆可、唔使指令格式；吳SIR 負責講解，屎屎人負責打氣，Mimi／Bit／Nova 會補充提示。② 撳地圖上嘅 🧑‍🏫 吳SIR／💩 屎屎人／🐱 Mimi／🤖 Bit／📜 告示板開唔同話題。③ 事件觸發：放／拆方塊、完成任務、日夜晚、傳送浮島都會即時回應。④ 由遊戲開始、揀關、答題、過關到起屋，角色一路陪住傾。',
+        e: '(1) Tap CHAT at the bottom-left on any page for a free-form chat box, just like talking to an AI assistant, in Chinese or English and with no command syntax. Mr Ng explains, Poo Pal cheers, Mimi / Bit / Nova add hints. (2) Tap 🧑‍🏫 Mr Ng, 💩 Poo Pal, 🐱 Mimi, 🤖 Bit or 📜 the board for different topics. (3) Events — placing/removing blocks, quests, day/night and isle travel — trigger live replies. (4) The cast stays with you from game start, level select and answering through to building.' },
       { i: '🧱', h: T('建造自由度與限制', 'BUILDING FREEDOM & LIMITS'),
-        z: '自由：14 × 8 = 112 格任你放／拆 8 種方塊（牆、窗、門、屋頂、樹、花、水、星燈），可疊高、挖地、改屋、種樹、掘水道；冇次數限制、冇體力、可無限復原；自動＋手動儲存；日夜切換；一鍵藍圖起手；隨機靈感。限制：單人離線世界，進度只存喺本機瀏覽器、唔與其他玩家同步；網格固定 14 × 8 再加 1 行不可拆嘅地基；每格只可放 1 個方塊；方塊係裝飾性，冇物理、重力、電路或戰鬥；任務只計呢個世界入面嘅方塊；唔支援多人連線／PvP。',
-        e: 'Freedom: 14 × 8 = 112 cells, 8 block types (wall, window, door, roof, tree, flower, water, star lamp). Stack high, dig, remodel, plant and channel water. No placement cap, no energy, unlimited undo, auto + manual save, day/night, a one-tap blueprint and random ideas. Limits: single-player offline world stored only in this browser (no cross-player sync); fixed 14 × 8 grid plus one non-removable ground row; one block per cell; blocks are cosmetic with no physics, gravity, circuits or combat; quests only count blocks in this world; no multiplayer or PvP.' },
+        z: '自由：每個浮島 14 × 8 = 112 格，12 種原創方塊（牆、窗、門、屋頂、樹、花、水、星燈、雲階、水晶、彩虹橋、傳送門）任放任拆；可疊高、改屋、種樹、掘水道；冇次數限制、冇體力、無限復原；自動＋手動儲存；日夜切換；一鍵藍圖；隨機地形與靈感。限制：單人離線世界，進度只存喺本機瀏覽器；每個島 14 × 8 加 1 行不可拆地基；每格只放 1 個方塊；方塊係裝飾性，冇物理、重力、電路或戰鬥；唔支援多人連線／PvP。全部美術同玩法用語均為本站原創。',
+        e: 'Freedom: each isle has 14 × 8 = 112 cells and 12 original blocks (wall, window, door, roof, tree, flower, water, star lamp, cloud step, crystal, rainbow bridge, portal). Stack, remodel, plant and channel water. No placement cap, no energy, unlimited undo, auto + manual save, day/night, a one-tap blueprint and procedural terrain. Limits: single-player offline world stored only in this browser; each isle is 14 × 8 plus one non-removable ground row; one block per cell; blocks are cosmetic with no physics, gravity, circuits or combat; no multiplayer or PvP. All art and game vocabulary are original to this site.' },
+      { i: '🌍', h: T('浮島開放世界', 'OPEN ISLES'),
+        z: '「🌍 探索」分頁有多個原創浮島：村莊草坪、花之谷、溪畔、星林、雲台，仲可以一鍵生成新浮島。◀／▶ 當係移動視角去隔離島；🎲 隨機傳送；每個島有唔同配色、隨機地形同地標。喺唔同島放方塊、種樹、收集水晶會解鎖探索任務，拎金幣同星星；吳SIR 會一路用英文講位置（next to／above／between），屎屎人就一路搞笑。',
+        e: 'The EXPLORE tab holds several original isles: Village Meadow, Blossom Vale, Riverbank, Starwood and Cloud Terrace, plus a one-tap NEW ISLE generator. ◀ / ▶ pan to the next isle; 🎲 travels at random; every isle has its own palette, procedural terrain and landmarks. Building, planting and collecting crystals across isles unlock exploration quests with coins and stars. Mr Ng teaches position words (next to / above / between) while Poo Pal keeps the jokes coming.' },
       { i: '🎯', h: T('單人點樣保持好玩', 'HOW SOLO PLAY STAYS FUN'),
         z: '五個逐層解鎖嘅建造任務（屋仔 → 屋頂 → 樹 → 水道 → 星燈），每個送金幣、星星同稱號進度，全部完成拎「建築大師」；角色會按你放嘅方塊即時評論、畀提示同隨機靈感；「幫我起屋」由 Bit 代你起基本屋仔，之後再由你改造，唔會悶住由零開始；無限復原、存檔、夜晚氣氛同藍圖對照，令一個人都可以反覆設計、比較同打卡。',
         e: 'Five escalating quests (cottage → roof → trees → water → lamps) each grant coins, a star and rank progress, ending with the GRAND ARCHITECT title. Characters comment on what you place, give hints and random ideas. Say "build me a house" and Bit raises a starter cottage that you then remodel, so solo play never has to start from an empty grid. Unlimited undo, saving, night ambience and a blueprint reference keep one player designing, comparing and revisiting.' }
@@ -482,8 +572,8 @@
       return '<div class="bkw-gcard"><div class="bkw-gi">' + c.i + '</div><h3>' + esc(c.h) + '</h3>' +
         '<p>' + esc(EN ? c.e : c.z) + '</p></div>';
     }).join('') +
-      '<div class="bkw-gnote">💡 ' + esc(T('試吓輸入：「幫我起屋」「有咩任務？」「種樹」「夜晚」「點玩？」',
-        'Try typing: "build me a house", "any quests?", "plant trees", "night", "how to play?"')) + '</div>';
+      '<div class="bkw-gnote">💡 ' + esc(T('試吓輸入：「幫我起屋」「去第二個島」「放傳送門」「有咩任務？」「我想練 Grammar」「點玩？」',
+        'Try typing: "build me a house", "travel to another isle", "place a portal", "any quests?", "I want Grammar", "how to play?"')) + '</div>';
   }
 
   /* ---------------- events ---------------- */
@@ -494,7 +584,15 @@
     if (t.dataset.tab) { tab(t.dataset.tab); return; }
     if (t.dataset.q) { send(t.dataset.q); return; }
     if (t.dataset.npc) {
-      if (t.dataset.npc === 'mimi') {
+      if (t.dataset.npc === 'sir') {
+        say('sir', '想我講解邊樣？可以話「我想練 Grammar／生字／Preposition／讀寫」，我會按年級調節深淺。',
+          'What shall I explain? Say "I want Grammar / vocabulary / prepositions / reading & writing" and I will match the grade.');
+        if (window.BKLab && window.BKLab.open) window.BKLab.open('guide');
+      } else if (t.dataset.npc === 'poo') {
+        say('poo', '唔識答？撳 💡 提示就得，答錯我會扮跌低，等你笑完再試多次！',
+          'Stuck? Tap 💡 HINT. If you get it wrong I will do a silly fall, you laugh, then we try again!');
+        if (window.BKCast && window.BKCast.open) window.BKCast.open(true);
+      } else if (t.dataset.npc === 'mimi') {
         say('mimi', '想知點玩、想接任務，定係想我讚下你起嘅屋？直接打畀我聽就得～',
           'Want the rules, a quest, or a compliment on your house? Just tell me!');
       } else if (t.dataset.npc === 'bit') {
@@ -521,6 +619,18 @@
       else if (a === 'night') toggleNight(true);
       else if (a === 'blueprint') blueprint();
       else if (a === 'inspire') inspire();
+      else if (a === 'explore') {
+        tab('explore');
+        if (window.BKOpenWorld && window.BKOpenWorld.render) window.BKOpenWorld.render();
+      }
+      else if (a === 'travel') {
+        if (window.BKOpenWorld && window.BKOpenWorld.randomTravel) window.BKOpenWorld.randomTravel();
+        else tab('explore');
+      }
+      else if (a === 'newisle') {
+        if (window.BKOpenWorld && window.BKOpenWorld.newIsle) window.BKOpenWorld.newIsle();
+        else tab('explore');
+      }
       return;
     }
     if (t.classList.contains('bkw-cell') && t.dataset.i !== undefined) {
@@ -541,15 +651,15 @@
     var s = document.createElement('div');
     s.className = 'bkw-entry';
     var cards = [
-      ['💬', T('自然對話', 'NATURAL DIALOGUE'),
-        T('直接打字同 Mimi、Bit 或系統傾偈；角色、事件、任務都會觸發回應。',
-          'Type naturally to Mimi, Bit or the system; characters, events and quests all trigger replies.')],
-      ['🧱', T('單人自由建造', 'SOLO FREE BUILDING'),
-        T('112 格 × 8 種方塊，任意疊高、拆除、改造房屋與環境，無限復原。',
-          '112 cells × 8 blocks — stack, remove and remodel freely with unlimited undo.')],
+      ['💬', T('全程角色對話', 'CHARACTERS ALL THE WAY'),
+        T('吳SIR、屎屎人、Mimi、Bit 由遊戲開始傾到過關；左下角對話框可以自在傾偈。',
+          'Mr Ng, Poo Pal, Mimi and Bit chat from game start to finish; the bottom-left box is a free chat.')],
+      ['🌍', T('浮島開放世界', 'OPEN ISLES'),
+        T('多個浮島、隨機地形、12 種原創方塊，自由穿梭起屋，無限復原。',
+          'Multiple isles, procedural terrain and 12 original blocks; travel and build freely with unlimited undo.')],
       ['🎯', T('任務與稱號', 'QUESTS & RANKS'),
-        T('五個建造任務送金幣星星，角色即時評論，一個人都有目標同驚喜。',
-          'Five quests grant coins and stars; characters react live so solo play always has a goal.')]
+        T('建造、探索雙線任務送金幣星星，角色即時評論，一個人都有目標同驚喜。',
+          'Building and exploration quests grant coins and stars; characters react live so solo play always has a goal.')]
     ];
     s.innerHTML = '<div class="bkw-entry-head"><div class="bkw-kick">SINGLE-PLAYER WORLD</div>' +
       '<h2>🌍 ' + esc(T('喺遊戲世界入面，邊傾邊起屋', 'A game world where talking and building are the same thing')) + '</h2>' +
@@ -560,11 +670,39 @@
         return '<div class="bkw-ecard"><i>' + c[0] + '</i><div><b>' + esc(c[1]) + '</b><span>' + esc(c[2]) + '</span></div></div>';
       }).join('') +
       '<button type="button" class="bkw-enter">▶ ' + esc(T('進入遊戲世界', 'ENTER THE WORLD')) + '</button>' +
-      '</div></div>';
+      '<div class="bkw-entry-actions">' +
+      '<button type="button" class="bkw-enter small" data-lab="guide">🗺️ '
+      + esc(T('講解＋試玩', 'EXPLAIN + TRY')) + '</button>' +
+      '<button type="button" class="bkw-enter small" data-lab="progress">📊 '
+      + esc(T('成長快速升關', 'QUICK LEVEL-UP')) + '</button>' +
+      '</div></div></div>';
     document.body.appendChild(s);
     s.querySelector('.bkw-enter').addEventListener('click', open);
+    s.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-lab]') : null;
+      if (!b || !window.BKLab) return;
+      e.preventDefault();
+      window.BKLab.open(b.getAttribute('data-lab'));
+    });
   }
 
   try { buildHomeCard(); renderAll(); renderLog(); quickHTML(); } catch (e) {}
-  window.BKWorld = { open: open, close: close, state: S };
+  window.BKWorld = {
+    open: open, close: close, state: S,
+    render: renderAll, say: say, tab: tab, send: send,
+    place: place, blueprint: blueprint, counts: counts, save: save,
+    COLS: COLS, ROWS: ROWS, CELLS: CELLS
+  };
+
+  /* Enhancement layers are plain, readable assets. Load them in order so the
+     obfuscated HTML pages and the game engine stay completely untouched. */
+  (function () {
+    ['character-cast.js', 'learning-lab.js', 'open-world.js'].forEach(function (f) {
+      var s = document.createElement('script');
+      s.src = u(f);
+      s.async = false;
+      s.setAttribute('data-bk-enhancement', f);
+      (document.head || document.body).appendChild(s);
+    });
+  })();
 }());
