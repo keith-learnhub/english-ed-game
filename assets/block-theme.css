@@ -1005,3 +1005,85 @@ body.role-teacher .bk-hud{display:none}
 @media (prefers-reduced-motion:reduce){
   .bk3d-card[data-open],.bklab-col .bar,.bkw-exp-tile,.bkw-exp-pano>i{transition:none;animation:none}
 }
+
+
+/* ============================================================
+   ORIGINAL 3D BUILDER PASS — floating-isle home + raised build board
+   CSS-only depth treatment; placement, accessibility and saves unchanged.
+   ============================================================ */
+.bkw-entry-photo{
+  position:relative;isolation:isolate;overflow:hidden;min-height:340px;
+  background-position:center 52%;border:3px solid rgba(255,255,255,.94);
+  box-shadow:0 10px 0 rgba(65,53,119,.15),0 24px 48px rgba(53,43,91,.2),inset 0 0 0 1px rgba(255,255,255,.42);
+  transform:perspective(1000px) rotateY(-2deg) rotateX(1deg);transform-style:preserve-3d;
+  transition:transform .35s ease,box-shadow .35s ease
+}
+.bkw-entry-photo::before{
+  content:"";position:absolute;inset:28% 0 0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 0%,rgba(31,31,74,.08) 32%,rgba(22,24,57,.74) 100%)
+}
+.bkw-entry-photo:hover{transform:perspective(1000px) rotateY(0) rotateX(0) translateY(-4px);box-shadow:0 14px 0 rgba(65,53,119,.12),0 30px 56px rgba(53,43,91,.25)}
+.bkw-entry-world-badge,.bkw-entry-world-title,.bkw-entry-scene-hint{position:absolute;z-index:2;color:#fff;font-weight:900;text-shadow:0 2px 8px rgba(24,20,61,.62)}
+.bkw-entry-world-badge{left:18px;top:18px;padding:8px 13px;border:1px solid rgba(255,255,255,.7);border-radius:999px;background:rgba(48,38,105,.52);backdrop-filter:blur(8px);font-size:11px;letter-spacing:1.5px}
+.bkw-entry-world-badge span{color:#ffe58b}
+.bkw-entry-world-title{left:22px;right:22px;bottom:52px;font-size:clamp(23px,4vw,38px);line-height:1.12;letter-spacing:.3px}
+.bkw-entry-scene-hint{left:24px;bottom:22px;font-size:11px;letter-spacing:2px;color:#e8eaff}
+.bkw-entry-cube{position:absolute;z-index:1;width:42px;height:42px;border-radius:9px;transform:rotate(-12deg) skewY(-5deg);box-shadow:inset 5px 5px 0 rgba(255,255,255,.35),inset -6px -7px 0 rgba(23,32,75,.2),0 8px 0 rgba(31,26,72,.28),0 14px 24px rgba(31,26,72,.22);animation:bkwFloat 4s ease-in-out infinite}
+.bkw-entry-cube::after{content:"";position:absolute;left:5px;right:-5px;bottom:-8px;height:8px;border-radius:0 0 6px 6px;background:rgba(43,34,96,.52);transform:skewX(-36deg)}
+.bkw-entry-cube.cube-one{right:18%;top:18%;background:linear-gradient(145deg,#9be8dc,#25a890)}
+.bkw-entry-cube.cube-two{right:10%;top:34%;width:29px;height:29px;background:linear-gradient(145deg,#ffe28a,#ef9d39);animation-delay:-1.8s}
+@keyframes bkwFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+
+/* The board reads as a floating, gently tilted construction surface. */
+.bkw-gridwrap{
+  position:relative;isolation:isolate;margin:8px 5px 18px;padding:11px;
+  background:linear-gradient(150deg,#d7f4ff 0%,#b9dfff 48%,#d9c8ff 100%);
+  border:3px solid rgba(255,255,255,.95);border-radius:18px;
+  box-shadow:0 7px 0 #a6b4df,0 15px 26px rgba(55,61,112,.2),inset 0 2px 0 rgba(255,255,255,.9);
+  transform:perspective(1300px) rotateX(8deg) rotateY(-1deg);transform-origin:center top;transform-style:preserve-3d
+}
+.bkw-gridwrap::before{content:"";position:absolute;z-index:-1;left:5%;right:5%;bottom:-14px;height:14px;border-radius:0 0 14px 14px;background:linear-gradient(90deg,#7589c4,#a58bd8);transform:skewX(-9deg);filter:drop-shadow(0 7px 5px rgba(42,43,87,.2))}
+.bkw-grid{gap:3px;transform-style:preserve-3d}
+.bkw-cell{
+  position:relative;overflow:visible;border-radius:6px;
+  background:linear-gradient(145deg,rgba(255,255,255,.52),rgba(186,221,255,.34));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.58),inset 0 -3px 0 rgba(96,130,185,.1);
+  transition:transform .14s ease,filter .14s ease,box-shadow .14s ease;transform:translateZ(0)
+}
+.bkw-cell.filled{
+  z-index:1;border-radius:6px;
+  box-shadow:inset 4px 4px 0 rgba(255,255,255,.42),inset -4px -5px 0 rgba(0,0,0,.18),0 5px 0 rgba(42,48,93,.25),0 8px 12px rgba(38,42,86,.16);
+  transform:translateY(-3px) translateZ(4px)
+}
+.bkw-cell.filled:hover{z-index:3;transform:translateY(-7px) translateZ(8px) scale(1.06);filter:brightness(1.08);box-shadow:inset 4px 4px 0 rgba(255,255,255,.48),inset -4px -5px 0 rgba(0,0,0,.18),0 8px 0 rgba(42,48,93,.28),0 13px 17px rgba(38,42,86,.23)}
+.bkw-cell.ground{border-radius:5px;background:linear-gradient(145deg,#a4ed7d 0%,#58bb68 58%,#378d57 100%);box-shadow:inset 4px 4px 0 rgba(255,255,255,.3),inset -4px -4px 0 rgba(0,0,0,.13),0 4px 0 #347c4c}
+.bkw-palette button{min-height:50px;border:2px solid rgba(255,255,255,.84);border-radius:14px;box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 4px 0 rgba(51,48,94,.19),0 7px 12px rgba(45,43,88,.1);transition:transform .14s,filter .14s}
+.bkw-palette button:hover{transform:translateY(-3px);filter:brightness(1.06)}
+.bkw-palette button.on{transform:translateY(-2px);box-shadow:0 0 0 3px var(--bk-yellow),0 6px 0 rgba(51,48,94,.2)}
+.bkw-scene{box-shadow:0 7px 0 rgba(55,44,115,.17),0 16px 26px rgba(48,42,95,.2);transform:perspective(900px) rotateY(2deg);transform-style:preserve-3d}
+.bkw-blueprint{box-shadow:0 5px 0 rgba(65,53,119,.12),0 12px 22px rgba(53,43,91,.12)}
+.bkw-enter{box-shadow:0 6px 0 var(--bk-play-d),0 12px 20px rgba(15,159,130,.2)}
+.bkw-enter:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.bkw-enter:active{transform:translateY(4px);box-shadow:0 2px 0 var(--bk-play-d)}
+.bkw-ov.night .bkw-gridwrap{box-shadow:0 7px 0 #38326f,0 15px 30px rgba(0,0,0,.36),inset 0 2px 0 rgba(255,255,255,.28)}
+@media(max-width:820px){
+  .bkw-entry-photo{min-height:250px;transform:none}
+  .bkw-gridwrap{transform:perspective(1100px) rotateX(5deg)}
+  .bkw-scene{transform:none}
+}
+@media(max-width:480px){
+  .bkw-entry-photo{min-height:220px}
+  .bkw-entry-world-badge{left:12px;top:12px;padding:6px 10px;font-size:9px}
+  .bkw-entry-world-title{left:16px;bottom:46px;font-size:24px}
+  .bkw-entry-scene-hint{left:18px;bottom:18px;font-size:9px;letter-spacing:1.3px}
+  .bkw-entry-cube{right:18%;top:19%;width:30px;height:30px}
+  .bkw-entry-cube.cube-two{right:9%;top:34%;width:22px;height:22px}
+  .bkw-gridwrap{margin:7px 0 16px;padding:7px;transform:none}
+  .bkw-grid{gap:2px}
+  .bkw-cell.filled{transform:translateY(-2px)}
+  .bkw-palette{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+  .bkw-entry-cube{animation:none}
+  .bkw-entry-photo,.bkw-cell,.bkw-palette button{transition:none}
+}
