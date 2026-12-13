@@ -404,6 +404,14 @@
     '.bkq-badge-happy{display:inline-block;padding:3px 9px;border-radius:999px;background:linear-gradient(90deg,#ffe07a,#ffb15c);color:#6e3a00;font-size:12px;font-weight:900;margin-bottom:6px}',
     '.bkq-petpill{cursor:pointer;text-align:center;padding:6px 10px;border-radius:16px;background:#faf7ff;border:2px solid #ebe4ff;transition:transform .12s}',
     '.bkq-petpill:hover{transform:translateY(-2px);border-color:#b59cff}',
+    '.bkq-banner{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:100001;background:linear-gradient(135deg,#2c2550,#4a3696);color:#fff;border:2px solid rgba(255,255,255,.35);border-radius:18px;padding:11px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 16px 36px rgba(25,18,70,.42);font-family:"Baloo 2","Noto Sans TC",system-ui,sans-serif;max-width:min(540px,94vw);animation:bkqPop .3s}',
+    '.bkq-banner img{width:40px;height:40px;border-radius:12px;object-fit:cover;background:#efe9ff;border:2px solid #ffd34d;flex:none}',
+    '.bkq-banner .bt{flex:1;font-size:13.5px;line-height:1.35;font-weight:700}',
+    '.bkq-banner .bt b{display:block;font-size:14px;color:#ffe07a}',
+    '.bkq-banner button{border:0;border-radius:10px;padding:7px 10px;font-weight:900;font-size:12px;font-family:inherit;background:#ffd34d;color:#4a2c00;cursor:pointer;white-space:nowrap}',
+    '.bkq-trainpill{position:fixed;left:86px;top:12px;z-index:99990;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#fff,#f4eeff);border:2px solid #c6b5ff;border-radius:999px;padding:4px 12px 4px 5px;box-shadow:0 6px 16px rgba(40,25,100,.25);cursor:pointer;font-family:"Baloo 2","Noto Sans TC",system-ui,sans-serif;color:#2c2550;font-size:12.5px;font-weight:800;transition:transform .12s}',
+    '.bkq-trainpill:hover{transform:translateY(-2px)}',
+    '.bkq-trainpill img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#efe9ff;border:2px solid #8b6cf0}',
     '@media (max-width:640px){.bkq-opts{grid-template-columns:1fr}.bkq-por{width:110px;height:130px}.bkq-por img,.bkq-por .em{width:96px;height:96px;bottom:18px}.bkq-enemy{font-size:60px}.bkq-enemy img{width:96px;height:96px}.bkq-head h2{font-size:18px}.bkq-chip{display:none}}',
     'img[data-a="blademaster"]{filter:hue-rotate(35deg) saturate(1.4)}img[data-a="druid"]{filter:hue-rotate(-60deg) saturate(1.3)}img[data-a="paladin"]{filter:sepia(.55) saturate(1.8) hue-rotate(-12deg)}img[data-a="pet_bird2"]{filter:saturate(1.5) hue-rotate(-20deg)}',
     '@media (prefers-reduced-motion:reduce){.bkq-por img,.bkq-enemy{animation:none}}'
@@ -508,8 +516,11 @@
     body.querySelector('[data-go]').addEventListener('click', function () {
       var name = body.querySelector('.bkq-input').value.trim() || T('小勇者', 'Hero');
       P = { name: name, cls: 'apprentice', lv: 1, xp: 0, coins: 25, food: 2, pet: { sp: sel, lv: 1, xp: 0, love: 0, hunger: 85, mood: 85, clean: 95, lastDecay: Date.now() }, grades: {}, created: Date.now() };
+      var pend = takePending();
+      if (pend) { P.coins += pend.coins || 0; addXp(pend.xp || 0); addPetXp(pend.petXp || 0); }
       ensureNurture(); save();
-      toast(T('🎉 歡迎，' + name + '！揀年級開始闖關', '🎉 Welcome, ' + name + '! Pick a grade to start'));
+      toast(pend ? T('🎉 歡迎，' + name + '！已領取之前儲落嘅 +' + pend.xp + ' XP / +' + pend.coins + ' 🪙', '🎉 Welcome, ' + name + '! Claimed saved +' + pend.xp + ' XP / +' + pend.coins + ' 🪙')
+        : T('🎉 歡迎，' + name + '！揀年級開始闖關', '🎉 Welcome, ' + name + '! Pick a grade to start'));
       show('quest');
     });
   }
@@ -1175,5 +1186,108 @@
     .observe(document.documentElement, { childList: true, subtree: true });
   scanRename();
 
-  window.BKQuest = { open: open, close: close, data: function () { load(); return P; }, _battle: function () { return battle; } };
+  /* =====================================================================
+   * SHARED WORLD BRIDGE (Training Ground + Arena rewards & avatars)
+   * ===================================================================== */
+  var PEND_KEY = 'bkq_pending_v1';
+  function takePending() {
+    try {
+      var d = JSON.parse(localStorage.getItem(PEND_KEY) || 'null');
+      if (d && (d.xp || d.coins || d.petXp)) { localStorage.removeItem(PEND_KEY); return d; }
+    } catch (e) {}
+    return null;
+  }
+  function imgUrl(n) { return BASE + 'quest/' + (ART_FALLBACK[n] || n) + '.jpg'; }
+  function avatarInfo() {
+    load();
+    if (!P) return null;
+    var c = CLASSES[P.cls], ps = PETS[P.pet.sp], stg = petStage(P.pet);
+    return {
+      name: P.name, cls: P.cls, clsName: clsName(P.cls, P.lv >= LEGEND_LV), lv: P.lv, legend: P.lv >= LEGEND_LV,
+      heroKey: c.img, heroUrl: imgUrl(c.img),
+      petSp: P.pet.sp, petStage: stg, petKey: ps.imgs[stg], petUrl: imgUrl(ps.imgs[stg]), petName: petName(P.pet),
+      coins: P.coins
+    };
+  }
+  function showRewardBanner(title, detail, goTab) {
+    var old = document.querySelector('.bkq-banner'); if (old) old.remove();
+    var info = avatarInfo();
+    var b = document.createElement('div'); b.className = 'bkq-banner';
+    b.innerHTML = (info ? '<img src="' + info.heroUrl + '" alt="">' : '<span style="font-size:28px">⚔️</span>') +
+      '<div class="bt"><b>' + esc(title) + '</b>' + esc(detail) + '</div>' +
+      '<button type="button">' + (info ? T('🐾 養寵物', '🐾 Pet Care') : T('✨ 建角色', '✨ Create Hero')) + '</button>';
+    b.querySelector('button').addEventListener('click', function () { b.remove(); open(info ? (goTab || 'pet') : 'quest'); });
+    document.body.appendChild(b);
+    setTimeout(function () { if (b.parentNode) b.remove(); }, 6500);
+  }
+  function grantReward(opts) {
+    opts = opts || {};
+    var xp = Math.max(0, Math.round(opts.xp || 0)), coins = Math.max(0, Math.round(opts.coins || 0)), pxp = Math.max(0, Math.round(opts.petXp || 0));
+    var src = opts.source || T('冒險者訓練場', 'Training Ground');
+    if (!xp && !coins && !pxp) return null;
+    load();
+    if (!P) {
+      var cur = { xp: 0, coins: 0, petXp: 0 };
+      try { cur = JSON.parse(localStorage.getItem(PEND_KEY) || 'null') || cur; } catch (e) {}
+      cur.xp += xp; cur.coins += coins; cur.petXp += pxp;
+      try { localStorage.setItem(PEND_KEY, JSON.stringify(cur)); } catch (e) {}
+      showRewardBanner('⚔️ ' + src + T('獎勵已暫存！', ' reward saved!'), '+' + xp + ' XP · +' + coins + ' 🪙' + T('（建立 RPG 角色即領取）', ' (Create your hero to claim)'), 'quest');
+      return { pending: true, xp: xp, coins: coins, petXp: pxp };
+    }
+    ensureNurture();
+    P.coins += coins;
+    var ups = addXp(xp), evo = addPetXp(pxp);
+    save();
+    if (ov && !ov.classList.contains('hide')) chips();
+    refreshTrainPill();
+    var extra = (ups.length ? ' · 🎉 LV ' + P.lv + '!' : '') + (evo ? ' · 🌟 ' + T('寵物進化！', 'Pet evolved!') : '');
+    showRewardBanner('⚔️ ' + src + T('獎勵', ' Reward'), '+' + xp + ' XP · +' + coins + ' 🪙 · 🐾 +' + pxp + extra, 'pet');
+    return { lv: P.lv, ups: ups, evo: evo, xp: xp, coins: coins, petXp: pxp };
+  }
+
+  /* ---------- Training Ground hook on single-player exercise pages ---------- */
+  var trainPill = null, lastTrainAt = 0;
+  function refreshTrainPill() {
+    if (!trainPill) return;
+    var info = avatarInfo();
+    if (info) {
+      trainPill.innerHTML = '<img src="' + info.heroUrl + '" alt=""><span>🏋️ LV' + info.lv + ' · 🪙' + info.coins + '</span>';
+    } else {
+      trainPill.innerHTML = '<span style="font-size:18px;padding-left:4px">🏋️</span><span>' + T('訓練場 · 建 RPG 角色', 'Training · RPG Hero') + '</span>';
+    }
+  }
+  function hookTrainingGround() {
+    if (typeof window.finishLesson !== 'function' || window.finishLesson.__bkqTrain) return;
+    var orig = window.finishLesson;
+    var wrapped = function () {
+      var ret = orig.apply(this, arguments);
+      var now = Date.now();
+      if (now - lastTrainAt > 3000) {
+        lastTrainAt = now;
+        var isBoss = false;
+        try { isBoss = !!(window.L && window.L.id === 'final'); } catch (e) {}
+        grantReward({ xp: isBoss ? 25 : 15, coins: isBoss ? 20 : 12, petXp: isBoss ? 12 : 8, source: T('冒險者訓練場', 'Training Ground') });
+      }
+      return ret;
+    };
+    wrapped.__bkqTrain = true;
+    window.finishLesson = wrapped;
+    if (!trainPill) {
+      trainPill = document.createElement('button');
+      trainPill.type = 'button';
+      trainPill.className = 'bkq-trainpill';
+      trainPill.title = T('冒險者訓練場：完成練習會賺取 RPG XP 同金幣，撳呢度去寵物育成屋／主線闖關', 'Training Ground: earn RPG XP & coins here — tap for Pet Care / Quest');
+      trainPill.addEventListener('click', function () { open(avatarInfo() ? 'pet' : 'quest'); });
+      document.body.appendChild(trainPill);
+      refreshTrainPill();
+    }
+  }
+  window.addEventListener('load', hookTrainingGround);
+  setTimeout(hookTrainingGround, 800);
+
+  window.BKQuest = {
+    open: open, close: close, data: function () { load(); return P; },
+    avatarInfo: avatarInfo, grantReward: grantReward, imgUrl: imgUrl,
+    _battle: function () { return battle; }
+  };
 })();

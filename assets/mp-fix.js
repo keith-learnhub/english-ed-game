@@ -127,4 +127,150 @@
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden && typeof tick === 'function' && ROOM) tick();
   });
+
+  /* ---------- 4. Arena RPG Bridge (Hero + Pet avatars & shared XP/coins) ---------- */
+  var ART_FB = { blademaster: 'sword', druid: 'cleric', paladin: 'knight', pet_bird2: 'pet_bird1' };
+  function qImg(k) { return 'assets/quest/' + (ART_FB[k] || k) + '.jpg'; }
+  function readRpgBadge() {
+    if (window.BKQuest && typeof window.BKQuest.avatarInfo === 'function') {
+      var info = window.BKQuest.avatarInfo();
+      if (info) return { name: info.name, cls: info.cls, clsName: info.clsName, lv: info.lv, legend: info.legend, heroKey: info.heroKey, petKey: info.petKey, petName: info.petName, coins: info.coins };
+    }
+    try {
+      var p = JSON.parse(localStorage.getItem('bkq_rpg_v1') || 'null');
+      if (!p || !p.cls) return null;
+      var stg = !p.pet ? 0 : p.pet.lv >= 6 ? 2 : p.pet.lv >= 2 ? 1 : 0;
+      var pImgs = { dragon: ['pet_egg', 'pet_dragon1', 'pet_dragon2'], bird: ['pet_egg', 'pet_bird1', 'pet_bird2'], cat: ['pet_egg', 'pet_cat1', 'pet_cat2'] };
+      var pk = (pImgs[p.pet && p.pet.sp] || pImgs.dragon)[stg];
+      return { name: p.name, cls: p.cls, lv: p.lv || 1, legend: (p.lv || 1) >= 20, heroKey: p.cls, petKey: pk, coins: p.coins || 0 };
+    } catch (e) { return null; }
+  }
+
+  var style = document.createElement('style');
+  style.textContent =
+    '.mp-rpg-av{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;margin-right:4px}' +
+    '.mp-rpg-av img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#efe9ff;border:2px solid #a68cff}' +
+    '.mp-rpg-av img.pet{width:22px;height:22px;border-color:#ffd34d;margin-left:-8px}' +
+    '.mp-rpg-av img.leg{border-color:#ffd34d;box-shadow:0 0 8px rgba(255,211,77,.8)}' +
+    '.mp-rpg-lv{font-size:11px;font-weight:900;background:rgba(166,140,255,.28);color:#ffe07a;padding:1px 6px;border-radius:99px;margin-left:4px}' +
+    '.mp-arena-card{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 14px;margin:0 0 14px;color:#fff;flex-wrap:wrap}' +
+    '.mp-arena-card img{width:46px;height:46px;border-radius:14px;object-fit:cover;background:#efe9ff;border:2px solid #ffd34d}' +
+    '.mp-arena-card img.pet{width:34px;height:34px;margin-left:-10px;border-color:#7bdcff}' +
+    '.mp-arena-card .info{flex:1;min-width:160px;font-size:13px;line-height:1.35}' +
+    '.mp-arena-card .info b{display:block;font-size:15px;color:#ffe07a}' +
+    '.mp-arena-card button{border:0;border-radius:10px;padding:7px 11px;font-weight:800;font-size:12px;background:#ffd34d;color:#3d2400;cursor:pointer}';
+  document.head.appendChild(style);
+
+  function renderArenaCard() {
+    var menu = document.getElementById('menuScreen');
+    if (!menu) return;
+    var card = menu.querySelector('.mp-arena-card');
+    if (!card) {
+      card = document.createElement('div');
+      card.className = 'mp-arena-card';
+      menu.insertBefore(card, menu.firstChild);
+    }
+    var b = readRpgBadge();
+    if (b) {
+      var nameEl = document.getElementById('meName');
+      if (nameEl && !nameEl.value.trim() && b.name) nameEl.value = b.name;
+      card.innerHTML =
+        '<div style="display:flex;align-items:flex-end"><img src="' + qImg(b.heroKey) + '" alt=""><img class="pet" src="' + qImg(b.petKey) + '" alt=""></div>' +
+        '<div class="info"><b>🏟️ 冒險者競技場 · ' + (b.name || '') + ' (LV ' + b.lv + ')</b>入房同排行榜會顯示你嘅 RPG 角色同寵物，打完送 XP 同金幣返去養寵物！</div>' +
+        '<button type="button" data-open-pet>🐾 寵物育成屋</button>';
+      card.querySelector('[data-open-pet]').addEventListener('click', function () {
+        if (window.BKQuest) window.BKQuest.open('pet');
+      });
+    } else {
+      card.innerHTML =
+        '<div style="font-size:32px">🏟️</div>' +
+        '<div class="info"><b>冒險者競技場（聯機對戰）</b>快節奏搶答！打完一樣有 RPG XP 同金幣獎勵，建立角色仲可以帶住自己隻寵物出戰。</div>' +
+        '<button type="button" data-open-quest>✨ 建立 RPG 角色</button>';
+      card.querySelector('[data-open-quest]').addEventListener('click', function () {
+        if (window.BKQuest) window.BKQuest.open('quest');
+      });
+    }
+  }
+  window.addEventListener('DOMContentLoaded', renderArenaCard);
+  window.addEventListener('load', renderArenaCard);
+  setTimeout(renderArenaCard, 600);
+
+  // Sync my RPG badge into the room record once per room
+  var syncedRoom = null, rewardedRoom = null;
+  var drive2 = drive;
+  drive = async function () {
+    if (state && ROOM && state.students && state.students[PID]) {
+      if (syncedRoom !== ROOM) {
+        var b = readRpgBadge();
+        if (b) {
+          syncedRoom = ROOM;
+          var payload = { heroKey: b.heroKey, petKey: b.petKey, lv: b.lv, legend: !!b.legend };
+          state.students[PID].rpg = payload;
+          fput(MP + '/' + ROOM + '/students/' + PID + '/rpg', payload);
+        }
+      }
+      if (state.status === 'end' && rewardedRoom !== ROOM) {
+        rewardedRoom = ROOM;
+        var me = state.students[PID];
+        var sc = (me && me.score) || 0;
+        var xp = 15 + Math.min(35, Math.floor(sc / 300));
+        var coins = 15 + Math.min(35, Math.floor(sc / 300));
+        if (window.BKQuest && typeof window.BKQuest.grantReward === 'function') {
+          window.BKQuest.grantReward({ xp: xp, coins: coins, petXp: 12, source: '冒險者競技場' });
+        }
+      }
+    }
+    return drive2();
+  };
+
+  function rpgAvHtml(st) {
+    if (!st || !st.rpg || !st.rpg.heroKey) return '';
+    return '<span class="mp-rpg-av"><img class="' + (st.rpg.legend ? 'leg' : '') + '" src="' + qImg(st.rpg.heroKey) + '" alt="">' +
+      (st.rpg.petKey ? '<img class="pet" src="' + qImg(st.rpg.petKey) + '" alt="">' : '') + '</span>';
+  }
+
+  // Upgrade player list in the room to show RPG hero + pet
+  if (typeof renderPlayers === 'function') {
+    var origRenderPlayers = renderPlayers;
+    renderPlayers = function () {
+      origRenderPlayers();
+      if (!state || !state.students) return;
+      var box = document.getElementById('playersList');
+      if (!box) return;
+      var list = Object.keys(state.students).map(function (k) { return state.students[k]; });
+      if (!list.length) return;
+      box.innerHTML = list.map(function (s) {
+        var av = rpgAvHtml(s);
+        var lvTag = s.rpg && s.rpg.lv ? '<span class="mp-rpg-lv">LV' + s.rpg.lv + '</span>' : '';
+        var icon = av || ('<span class="e">' + (s.wear ? s.wear : '') + (CHARS[s.char] ? CHARS[s.char].e : '🎮') + '</span>');
+        return '<div class="pl">' + icon + '<span>' + esc(s.name) + lvTag + '</span><span style="color:#ffd43b">' + (s.score || 0) + '分</span></div>';
+      }).join('');
+    };
+  }
+
+  // Upgrade end-of-match leaderboard with RPG avatars too
+  if (typeof renderStage === 'function') {
+    var origRenderStage = renderStage;
+    renderStage = function () {
+      origRenderStage();
+      if (!state || state.status !== 'end' || !state.students) return;
+      var stg = document.getElementById('stage');
+      if (!stg || stg.querySelector('.mp-rpg-lb')) return;
+      var list = Object.keys(state.students).map(function (k) { return state.students[k]; })
+        .sort(function (a, b) { return (b.score || 0) - (a.score || 0); });
+      var anyRpg = list.some(function (s) { return s.rpg && s.rpg.heroKey; });
+      if (!anyRpg) return;
+      var lb = document.createElement('div');
+      lb.className = 'mp-rpg-lb';
+      lb.style.cssText = 'margin:12px auto 0;max-width:440px;display:flex;flex-direction:column;gap:6px;text-align:left';
+      lb.innerHTML = list.map(function (s, idx) {
+        var med = ['🥇', '🥈', '🥉'][idx] || ((idx + 1) + '.');
+        return '<div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);padding:7px 12px;border-radius:12px">' +
+          '<b style="width:24px">' + med + '</b>' + (rpgAvHtml(s) || '<span style="font-size:20px">' + (CHARS[s.char] ? CHARS[s.char].e : '🎮') + '</span>') +
+          '<span style="flex:1;font-weight:800">' + esc(s.name) + (s.rpg && s.rpg.lv ? '<span class="mp-rpg-lv">LV' + s.rpg.lv + '</span>' : '') + '</span>' +
+          '<b style="color:#ffd43b">' + (s.score || 0) + '分</b></div>';
+      }).join('');
+      stg.appendChild(lb);
+    };
+  }
 })();
