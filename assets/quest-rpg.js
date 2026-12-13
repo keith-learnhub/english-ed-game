@@ -223,7 +223,13 @@
   /* =====================================================================
    * SAVE DATA + NURTURING STATE + DAILY GOALS
    * ===================================================================== */
-  var KEY = 'bkq_rpg_v1';
+  var KEY_BASE = 'bkq_rpg_v1';
+  /* 每個學生名一份獨立進度；未有名就用舊 key */
+  function skey() {
+    var n = '';
+    try { n = (window.BKMode && window.BKMode.getName) ? window.BKMode.getName() : ''; } catch (e) {}
+    return KEY_BASE + (n ? '_' + String(n).replace(/[^\w\u4e00-\u9fff]/g, '_') : '');
+  }
   var P = null;
   function todayKey() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function clamp100(v) { return Math.max(0, Math.min(100, Math.round(v))); }
@@ -252,11 +258,33 @@
   function petEnergy(pet) { return pet ? Math.round(((pet.hunger || 0) + (pet.mood || 0) + (pet.clean || 0)) / 3) : 0; }
   function petHappy(pet) { return petEnergy(pet) >= 75; }
   function load() {
-    try { P = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { P = null; }
+    try { P = JSON.parse(localStorage.getItem(skey()) || 'null'); } catch (e) { P = null; }
+    /* 第一次用名字：把舊（未分名）進度搬去呢個名 */
+    try {
+      if (!P && skey() !== KEY_BASE) {
+        var legacy = JSON.parse(localStorage.getItem(KEY_BASE) || 'null');
+        if (legacy && legacy.cls) { P = legacy; localStorage.setItem(skey(), JSON.stringify(P)); }
+      }
+    } catch (e) {}
     if (P && (!P.cls || !CLASSES[P.cls])) P = null;
     ensureNurture();
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+  function save() {
+    try { localStorage.setItem(skey(), JSON.stringify(P)); } catch (e) {}
+    /* 同步去共用記錄模組（學生名／排行榜／老師報告） */
+    try {
+      if (window.BKMode) {
+        var ps = [];
+        try { Object.keys(P.pets || {}).forEach(function (k) { var pt = P.pets[k] || {}; ps.push({ sp: k, lv: pt.lv || 0 }); }); } catch (e2) {}
+        var cn = '';
+        try { if (CLASSES[P.cls]) cn = CLASSES[P.cls].zh; } catch (e3) {}
+        window.BKMode.record('quest', {
+          lv: P.lv || 0, xp: P.xp || 0, stars: totalStars(),
+          coins: P.coins || 0, cls: cn, pets: ps
+        });
+      }
+    } catch (e) {}
+  }
   function gradeData(id) { return (P.grades[id] = P.grades[id] || { stars: [] }); }
   function totalStars() { var n = 0; Object.keys(P.grades).forEach(function (k) { (P.grades[k].stars || []).forEach(function (s) { n += s || 0; }); }); return n; }
   function nodeOpen(gd, i) { return i === 0 || (gd.stars[i - 1] || 0) > 0; }
@@ -923,7 +951,7 @@
       var n = prompt(T('新名字', 'New name'), P.name); if (n && n.trim()) { P.name = n.trim().slice(0, 12); save(); renderHero(); }
     });
     body.querySelector('[data-reset]').addEventListener('click', function () {
-      if (confirm(T('真係要刪除角色、寵物同所有進度，重新開始？', 'Delete your hero, pet and all progress?'))) { P = null; try { localStorage.removeItem(KEY); } catch (e) {} show('quest'); }
+      if (confirm(T('真係要刪除角色、寵物同所有進度，重新開始？', 'Delete your hero, pet and all progress?'))) { P = null; try { localStorage.removeItem(skey()); } catch (e) {} show('quest'); }
     });
   }
   function skillRow(s) {
@@ -1106,10 +1134,14 @@
 
   /* ---------- open / close ---------- */
   function open(t) {
-    build(); load();
+    build();
+    function go() { load(); show(t || 'quest'); }
+    try {
+      if (window.BKMode && window.BKMode.ensure) window.BKMode.ensure('quest').then(go, go);
+      else go();
+    } catch (e) { go(); }
     ov.classList.remove('hide');
     document.documentElement.style.overflow = 'hidden';
-    show(t || 'quest');
   }
   function close() {
     if (battle && !confirm(T('離開呢關？今關進度唔會保存。', 'Leave this stage? Progress will be lost.'))) return;
@@ -1290,4 +1322,13 @@
     avatarInfo: avatarInfo, grantReward: grantReward, imgUrl: imgUrl,
     _battle: function () { return battle; }
   };
+
+  /* 載入共用記錄模組（學生名／排行榜／老師報告） */
+  (function loadModeRecord() {
+    if (window.BKMode) return;
+    var sc2 = document.createElement('script');
+    sc2.src = BASE + 'mode-record.js';
+    sc2.async = false;
+    (document.head || document.body).appendChild(sc2);
+  })();
 })();

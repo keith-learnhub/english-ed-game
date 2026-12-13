@@ -1020,6 +1020,12 @@ body.role-teacher .bk-hud{display:none}
 .bkw-entry-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
 .bkw-enter.small{flex:1 1 auto;padding:11px 13px;font-size:14px;border-radius:13px;letter-spacing:0}
 .bkw-explore{overflow:auto;max-height:62vh;padding-right:4px}
+
+.bkw-exp-start{
+  background:linear-gradient(135deg,#eef4ff,#f6ecff);border:2px solid #d9c8ff;border-radius:12px;
+  padding:9px 12px;font-size:12.5px;font-weight:700;line-height:1.6;color:var(--bk-ink);margin-bottom:10px
+}
+.bkw-exp-start b{color:var(--bk-brand)}
 .bkw-exp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .bkw-exp-head h3{font-size:16px;font-weight:900;color:var(--bk-ink);margin:4px 0 0}
 .bkw-exp-head>span{font-size:12px;font-weight:900;color:var(--bk-brand);white-space:nowrap}
