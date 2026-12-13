@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body>
+<script>window.__errs=[];window.onerror=function(m,s,l){window.__errs.push(String(m).slice(0,60));};</script>
+<script src="assets/site-login.js"></script>
+<script>
+// 預先建立一個有密碼嘅帳號（模擬註冊過）
+(function(){
+  function sha256(str){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function(h){return Array.prototype.map.call(new Uint8Array(h),function(b){return('0'+b.toString(16)).slice(-2);}).join('');}); }
+  // 1234 嘅 sha256
+  sha256('1234').then(function(h){
+    localStorage.setItem('bkmode_accounts_v1', JSON.stringify([{name:'Chan Tai Man',grade:'P5',pw:h}]));
+    localStorage.setItem('bkmode_name_v1','Chan Tai Man');
+    localStorage.setItem('bkmode_grade_v1','P5');
+    location.hash='#reload';
+    location.reload();
+  });
+})();
+</script>
+</body></html>
