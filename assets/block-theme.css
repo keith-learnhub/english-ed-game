@@ -806,6 +806,79 @@ body.role-teacher .bk-hud{display:none}
 .bkcast-msg.sir .bkcast-bubble{background:#fff5df;border-color:#f0d08a}
 .bkcast-msg.bit .bkcast-bubble{background:#e6f8f2;border-color:#b5e5d6}
 .bkcast-msg.nova .bkcast-bubble{background:#fff9e6;border-color:#f0d08a}
+/* 遊戲入面全部角色 */
+.bkcast-av.king{background:linear-gradient(160deg,#ffb0b0,#a11a1a)}
+.bkcast-av.panda{background:linear-gradient(160deg,#e8e8ee,#7a7a8a)}
+.bkcast-av.fox{background:linear-gradient(160deg,#ffcf9a,#d2691e)}
+.bkcast-av.frog{background:linear-gradient(160deg,#b8f0a8,#3d8b2f)}
+.bkcast-av.lion{background:linear-gradient(160deg,#ffe3a0,#c98a12)}
+.bkcast-av.rabbit{background:linear-gradient(160deg,#fff2f6,#c98aa8)}
+.bkcast-av.swordman{background:linear-gradient(160deg,#cfd6e8,#6b7290)}
+.bkcast-av.mage{background:linear-gradient(160deg,#d9b8ff,#7a3fc0)}
+.bkcast-av.druid{background:linear-gradient(160deg,#c8f0c0,#3f8f4a)}
+.bkcast-av.rider{background:linear-gradient(160deg,#9fe8e2,#0f8f88)}
+.bkcast-av.paladin{background:linear-gradient(160deg,#ffe9b0,#c99a20)}
+.bkcast-av.dragon{background:linear-gradient(160deg,#ffc9a0,#c0392b)}
+.bkcast-av.bird{background:linear-gradient(160deg,#cfe4ff,#3b6fc0)}
+.bkcast-av.lioncat{background:linear-gradient(160deg,#ffe6b8,#c98a12)}
+.bkcast-av.apprentice{background:linear-gradient(160deg,#e8dcc0,#a88f5a)}
+.bkcast-av.cleric{background:linear-gradient(160deg,#e8f4ff,#6aa8e8)}
+.bkcast-av.knight{background:linear-gradient(160deg,#d6e0f0,#5a7290)}
+.bkcast-av.blade{background:linear-gradient(160deg,#e0e0f0,#7a6aa8)}
+.bkcast-av.berserk{background:linear-gradient(160deg,#ffc9a0,#c0392b)}
+.bkcast-av.archmage{background:linear-gradient(160deg,#d9c8ff,#7a3fc0)}
+.bkcast-av.starsage{background:linear-gradient(160deg,#cfe4ff,#3b6fc0)}
+.bkcast-av.saint{background:linear-gradient(160deg,#fff2c0,#e0b84a)}
+.bkcast-av.frogking{background:linear-gradient(160deg,#c8f0a0,#3f8f2f)}
+.bkcast-av.cloud{background:linear-gradient(160deg,#eef4ff,#a8b8d0)}
+.bkcast-av.slime{background:linear-gradient(160deg,#d0f0c8,#4f9f4a)}
+.bkcast-av.lantern{background:linear-gradient(160deg,#ffe0a0,#e07a20)}
+.bkcast-av.ogre{background:linear-gradient(160deg,#c8e8a8,#4f8f3f)}
+.bkcast-av.grademon{background:linear-gradient(160deg,#d8c8ff,#7a4fb0)}
+.bkcast-av.golem{background:linear-gradient(160deg,#e0e0e8,#808890)}
+.bkcast-av.guardian{background:linear-gradient(160deg,#c0e8b0,#3f7f3f)}
+.bkcast-av.mistdragon{background:linear-gradient(160deg,#cfe0e8,#4f7f90)}
+.bkcast-msg.apprentice .bkcast-bubble{background:#f6f0e0;border-color:#d8c8a0}
+.bkcast-msg.cleric .bkcast-bubble{background:#eef6ff;border-color:#b8d8f0}
+.bkcast-msg.knight .bkcast-bubble{background:#eef2f8;border-color:#c3cddd}
+.bkcast-msg.blade .bkcast-bubble{background:#f0eff8;border-color:#c8c0e0}
+.bkcast-msg.berserk .bkcast-bubble{background:#fff0e6;border-color:#f0b090}
+.bkcast-msg.archmage .bkcast-bubble{background:#f6ecff;border-color:#d9b8ff}
+.bkcast-msg.starsage .bkcast-bubble{background:#eef4ff;border-color:#b8cdf0}
+.bkcast-msg.saint .bkcast-bubble{background:#fff8e0;border-color:#e8c46a}
+.bkcast-msg.frogking .bkcast-bubble{background:#ecfbe0;border-color:#b0e0a0}
+.bkcast-msg.cloud .bkcast-bubble{background:#f2f7ff;border-color:#c0cde0}
+.bkcast-msg.slime .bkcast-bubble{background:#ecfbe9;border-color:#b8e8b0}
+.bkcast-msg.lantern .bkcast-bubble{background:#fff4e0;border-color:#e8b870}
+.bkcast-msg.ogre .bkcast-bubble{background:#eefbe6;border-color:#b0d8a0}
+.bkcast-msg.grademon .bkcast-bubble{background:#f4ecff;border-color:#c8b0e8}
+.bkcast-msg.golem .bkcast-bubble{background:#f0f2f6;border-color:#c0c8d0}
+.bkcast-msg.guardian .bkcast-bubble{background:#ecfbe6;border-color:#a8d8a0}
+.bkcast-msg.mistdragon .bkcast-bubble{background:#eef7fa;border-color:#a8d0d8}
+.bkcast-msg.king .bkcast-bubble{background:#ffe9e9;border-color:#f0a8a8}
+.bkcast-msg.panda .bkcast-bubble{background:#f3f3f7;border-color:#cfcfdc}
+.bkcast-msg.fox .bkcast-bubble{background:#fff2e2;border-color:#e8b884}
+.bkcast-msg.frog .bkcast-bubble{background:#ecfbe6;border-color:#b0e0a0}
+.bkcast-msg.lion .bkcast-bubble{background:#fff6dd;border-color:#e8c46a}
+.bkcast-msg.rabbit .bkcast-bubble{background:#fff0f5;border-color:#f0b8d0}
+.bkcast-msg.swordman .bkcast-bubble{background:#eef0f7;border-color:#c3c9dd}
+.bkcast-msg.mage .bkcast-bubble{background:#f6ecff;border-color:#d9b8ff}
+.bkcast-msg.druid .bkcast-bubble{background:#eefbe9;border-color:#b8e8b0}
+.bkcast-msg.rider .bkcast-bubble{background:#e6fbf9;border-color:#9fe8e2}
+.bkcast-msg.paladin .bkcast-bubble{background:#fff7e0;border-color:#e8c46a}
+.bkcast-msg.dragon .bkcast-bubble{background:#fff0e6;border-color:#f0b090}
+.bkcast-msg.bird .bkcast-bubble{background:#eef4ff;border-color:#b8cdf0}
+.bkcast-msg.lioncat .bkcast-bubble{background:#fff4de;border-color:#e8c46a}
+.bkcast-crew{letter-spacing:-1px;font-size:11px;opacity:.95}
+/* AI 打字中（三點動畫） */
+.bkcast-dots{display:inline-flex;gap:4px;align-items:center;padding:2px 2px}
+.bkcast-dots i{
+  width:6px;height:6px;border-radius:50%;background:var(--bk-brand);opacity:.35;
+  animation:bkcastDot 1s infinite ease-in-out
+}
+.bkcast-dots i:nth-child(2){animation-delay:.15s}
+.bkcast-dots i:nth-child(3){animation-delay:.3s}
+@keyframes bkcastDot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
 .bkcast-msg.you{flex-direction:row-reverse;text-align:right}
 .bkcast-msg.you .bkcast-bubble{background:var(--bk-brand);border-color:var(--bk-brand);color:#fff}
 .bkcast-msg.you .bkcast-name{text-align:right;margin-right:2px}
