@@ -317,6 +317,8 @@
     '.bkq-head{display:flex;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(120deg,#7b5cf5,#b65cf0 55%,#f07fb0);color:#fff}',
     '.bkq-head h2{margin:0;font-size:22px;letter-spacing:.5px;text-shadow:0 2px 0 rgba(0,0,0,.15)}',
     '.bkq-head .sp{flex:1}',
+    '.bkq-report{border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:900;cursor:pointer;font-family:inherit;font-family:"Baloo 2","Noto Sans TC",system-ui,sans-serif}',
+    '.bkq-report:hover{background:rgba(255,255,255,.32)}',
     '.bkq-chip{background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:4px 10px;font-weight:800;font-size:13px;white-space:nowrap}',
     '.bkq-x{width:38px;height:38px;border-radius:12px;border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.2);color:#fff;font-size:20px;cursor:pointer}',
     '.bkq-tabs{display:flex;gap:6px;padding:10px 14px 0;background:#f4f0ff;border-bottom:1px solid #e3dcff;overflow-x:auto}',
@@ -478,6 +480,7 @@
     ov.innerHTML = '<div class="bkq-shell" role="dialog" aria-modal="true">' +
       '<div class="bkq-head"><h2>⚔️ ' + T('闖關冒險', 'Quest Adventure') + '</h2><div class="sp"></div>' +
       '<span class="bkq-chip" data-k="lv"></span><span class="bkq-chip" data-k="coin"></span><span class="bkq-chip" data-k="star"></span>' +
+      '<button type="button" class="bkq-report" aria-label="Teacher report">📊 ' + T('老師報告', 'Teacher Report') + '</button>' +
       '<button type="button" class="bkq-x" aria-label="Close">×</button></div>' +
       '<div class="bkq-tabs">' +
       '<button type="button" data-t="quest">🗺️ ' + T('闖關', 'Quest') + '</button>' +
@@ -487,6 +490,13 @@
       '</div><div class="bkq-body"></div></div>';
     document.body.appendChild(ov);
     body = ov.querySelector('.bkq-body');
+    ov.querySelector('.bkq-report').addEventListener('click', function () {
+      function go() { if (window.BKMode && window.BKMode.report) window.BKMode.report('quest'); }
+      if (window.BKMode) { go(); return; }
+      var sc = document.createElement('script');
+      sc.src = BASE + 'mode-record.js'; sc.async = false; sc.onload = go;
+      (document.head || document.body).appendChild(sc);
+    });
     ov.querySelector('.bkq-x').addEventListener('click', close);
     ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
     ov.querySelector('.bkq-tabs').addEventListener('click', function (e) {
