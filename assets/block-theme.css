@@ -27,11 +27,13 @@
   --radius:18px; --shadow:0 4px 0 #dcddea,0 12px 26px rgba(27,36,48,.08);
 }
 
-/* ---------- dot-grid background ---------- */
+/* ---------- 3D fighting scene background photo across all pages ---------- */
 .bk-hub,.bk-game,.bk-contact{
   background-color:var(--bk-cream);
-  background-image:radial-gradient(rgba(38,35,63,.07) 1.5px,transparent 1.5px);
-  background-size:24px 24px;
+  background-image:linear-gradient(180deg,rgba(244,242,255,.72),rgba(232,228,252,.80)),url("bg-battle-3d.jpg");
+  background-size:cover;
+  background-position:center top;
+  background-attachment:fixed;
   color:var(--bk-ink);
 }
 
@@ -245,12 +247,13 @@
 .bk-hub .quick button{background:var(--bk-cream);border:1px solid var(--bk-line);color:var(--bk-brand);border-radius:999px;font-weight:700}
 .bk-hub .chat-panel .inp button{background:var(--bk-brand)}
 
-/* ---- three original photos on the lobby cards ---- */
-.bk-home .card .em{
-  font-size:0;background-size:cover;background-position:center 44%;
+/* ---- original 3D photos on ALL lobby cards & ALL exercise hub cards ---- */
+.bk-home .card .em,.bk-hub .card .em{
+  background-size:cover;background-position:center 44%;
   box-shadow:inset 0 -10px 0 rgba(0,0,0,.14);
 }
-.bk-home .card .em::after{display:none}
+.bk-home .card .em{font-size:0}
+.bk-home .card .em::after,.bk-hub .card .em::after{display:none}
 .bk-home .card .em::before{
   position:absolute;left:14px;top:14px;z-index:2;
   width:54px;height:54px;border-radius:14px;background:rgba(255,255,255,.92);
@@ -260,12 +263,58 @@
 .bk-home .card:nth-child(1) .em{background-image:url("photo-primary.jpg");background-position:center 72%}
 .bk-home .card:nth-child(2) .em{background-image:url("photo-secondary.jpg")}
 .bk-home .card:nth-child(3) .em{background-image:url("photo-multiplayer.jpg")}
+.bk-home .card:nth-child(4) .em{background-image:url("photo-homework.jpg");background-position:center 50%}
+.bk-home .card:nth-child(5) .em{background-image:url("photo-listening.jpg");background-position:center 50%}
+.bk-home .card:nth-child(6) .em{background-image:url("photo-speaking.jpg");background-position:center 50%}
 .bk-home .card:nth-child(1) .em::before{content:"🔤"}
 .bk-home .card:nth-child(2) .em::before{content:"🎓"}
 .bk-home .card:nth-child(3) .em::before{content:"🎮"}
+.bk-home .card:nth-child(4) .em::before{content:"📚"}
+.bk-home .card:nth-child(5) .em::before{content:"🎧"}
+.bk-home .card:nth-child(6) .em::before{content:"🎤"}
+
+/* ---- 3D cover photos on EVERY Primary & Secondary exercise card ---- */
+.bk-hub:not(.bk-home) .card .top{position:relative}
+.bk-hub:not(.bk-home) .card .top::before{
+  content:"";display:block;width:100%;height:132px;
+  background-image:url("covers/pri-school.jpg");
+  background-size:cover;background-position:center 50%;
+  box-shadow:inset 0 -10px 0 rgba(0,0,0,.14);
+}
+.bk-hub:not(.bk-home) .card .em{
+  position:absolute;left:14px;top:14px;z-index:2;
+  width:54px;height:54px;border-radius:14px;padding:0;
+  background:rgba(255,255,255,.93)!important;
+  box-shadow:0 3px 0 rgba(27,36,48,.22);
+  display:grid;place-items:center;
+  font-size:28px;line-height:1;
+}
+.bk-hub:not(.bk-home) .card:has(a[href*="exam"]) .top::before{background-image:url("covers/exam-trophy.jpg")}
+.bk-hub:not(.bk-home) .card:has(a[href*="p1-ex1"]) .top::before,
+.bk-hub:not(.bk-home) .card:has(a[href*="p1-ex3"]) .top::before{background-image:url("covers/pri-school.jpg")}
+.bk-hub:not(.bk-home) .card:has(a[href*="p1-ex2"]) .top::before,
+.bk-hub:not(.bk-home) .card:has(a[href*="p3-ex1"]) .top::before{background-image:url("covers/pri-animals.jpg")}
+.bk-hub:not(.bk-home) .card:has(a[href*="p2-ex1"]) .top::before,
+.bk-hub:not(.bk-home) .card:has(a[href*="p2-ex2"]) .top::before,
+.bk-hub:not(.bk-home) .card:has(a[href*="p5-ex1"]) .top::before{background-image:url("covers/pri-city.jpg")}
+.bk-hub:not(.bk-home) .card:has(a[href*="p2-ex3"]) .top::before,
+.bk-hub:not(.bk-home) .card:has(a[href*="p3-ex2"]) .top::before,
+.bk-hub:not(.bk-home) .card:has(a[href*="p4-ex1"]) .top::before,
+.bk-hub:not(.bk-home) .card:has(a[href*="p4-ex3"]) .top::before{background-image:url("covers/pri-food.jpg")}
+.bk-hub:not(.bk-home) .card:has(a[href*="p3-ex3"]) .top::before,
+.bk-hub:not(.bk-home) .card:has(a[href*="p4-ex2"]) .top::before,
+.bk-hub:not(.bk-home) .card:has(a[href*="p5-ex2"]) .top::before,
+.bk-hub:not(.bk-home) .card:has(a[href*="p5-ex3"]) .top::before,
+.bk-hub:not(.bk-home) .card:has(a[href*="p6-ex1"]) .top::before,
+.bk-hub:not(.bk-home) .card:has(a[href*="p6-ex2"]) .top::before,
+.bk-hub:not(.bk-home) .card:has(a[href*="p6-ex3"]) .top::before{background-image:url("covers/pri-space.jpg")}
+.bk-hub:not(.bk-home) .card:has(a[href*="f1-"]) .top::before{background-image:url("covers/sec-campus.jpg")}
+.bk-hub:not(.bk-home) .card:has(a[href*="f2-"]) .top::before{background-image:url("covers/sec-earth.jpg")}
+.bk-hub:not(.bk-home) .card:has(a[href*="f3-"]) .top::before{background-image:url("covers/sec-debate.jpg")}
+
 @media (max-width:480px){
-  .bk-home .card .em{height:112px}
-  .bk-home .card .em::before{width:44px;height:44px;font-size:24px}
+  .bk-home .card .em,.bk-hub:not(.bk-home) .card .top::before{height:112px}
+  .bk-home .card .em::before,.bk-hub:not(.bk-home) .card .em{width:44px;height:44px;font-size:24px}
 }
 
 /* ============================================================
@@ -273,6 +322,8 @@
    ============================================================ */
 .bk-mp{
   background-color:#191535;
+  background-image:linear-gradient(180deg,rgba(20,16,52,.72),rgba(20,16,52,.82)),url("bg-battle-3d.jpg");
+  background-size:cover;background-position:center;background-attachment:fixed;
   background-image:radial-gradient(rgba(255,255,255,.06) 1.5px,transparent 1.5px),linear-gradient(160deg,rgba(70,44,150,.62),rgba(38,30,84,.62));
   background-size:24px 24px,100% 100%;
   background-attachment:fixed;

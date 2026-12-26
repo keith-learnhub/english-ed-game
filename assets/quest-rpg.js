@@ -14,9 +14,32 @@
 
   var SCRIPT = document.currentScript;
   var BASE = SCRIPT && SCRIPT.src ? SCRIPT.src.replace(/[^\/]*$/, '') : 'assets/';
-  // Art still to be generated falls back to a tinted version of a related picture.
-  var ART_FALLBACK = { blademaster: 'sword', druid: 'cleric', paladin: 'knight', pet_bird2: 'pet_bird1' };
+  function ensureQuest3D(cb) {
+    if (window.BKQuest3D) { if (cb) cb(window.BKQuest3D); return; }
+    var id = 'bk-quest-3d-sc';
+    var sc = document.getElementById(id);
+    if (!sc) {
+      sc = document.createElement('script');
+      sc.id = id;
+      sc.src = BASE + 'quest-3d.js';
+      sc.async = false;
+      (document.head || document.body).appendChild(sc);
+    }
+    if (cb) {
+      sc.addEventListener('load', function () { if (window.BKQuest3D) cb(window.BKQuest3D); }, { once: true });
+    }
+  }
+  ensureQuest3D();
+  // All 13 hero classes, 7 pet forms, 11 stage monsters, 9 grade bosses & guide crew have dedicated clay-3D JPEGs.
+  var ART_FALLBACK = {};
   function img(n) { return BASE + 'quest/' + (ART_FALLBACK[n] || n) + '.jpg" data-a="' + n; }
+  var MOB_IMGS = {
+    '🟢': 'mob_slime', '💩': 'mob_poo', '🐛': 'mob_bug', '🐌': 'mob_snail',
+    '🦂': 'mob_scorpion', '🐍': 'mob_snake', '🦀': 'mob_crab',
+    '👻': 'mob_ghost', '🦉': 'mob_owl', '🐺': 'mob_wolf', '🦊': 'mob_fox'
+  };
+  function bossImgKey(gid) { return 'boss_' + String(gid || 'p1').toLowerCase(); }
+  function mobImgKey(em) { return MOB_IMGS[em] || 'mob_slime'; }
   var EN = false;
   try { EN = localStorage.getItem('site_lang') === 'en'; } catch (e) {}
   function T(zh, en) { return EN ? en : zh; }
@@ -293,14 +316,14 @@
    * ORIGINAL SITE CREW (吳SIR / 屎屎人 / Mimi 喵老師 / Bit 機械仔)
    * ===================================================================== */
   var CREW = {
-    sir:  { zh: '吳SIR · 冒險導師', en: 'Mr Ng · Guild Master', img: 'wusir.jpg', bg: '#ede6ff', bd: '#a68cff' },
-    poo:  { zh: '屎屎人 · 新手陪練員', en: 'Poo Pal · Rookie Buddy', e: '💩', bg: '#fff3e0', bd: '#f0b26a' },
-    mimi: { zh: 'Mimi · 新手小助手', en: 'Mimi · Rookie Helper', e: '🐱', bg: '#ffe8f4', bd: '#f28bc0' },
-    bit:  { zh: 'Bit · 轉職訓練官', en: 'Bit · Class Trainer', e: '🤖', bg: '#e3f7f2', bd: '#56c7a8' }
+    sir:  { zh: '吳SIR · 冒險導師', en: 'Mr Ng · Guild Master', img: 'wusir.jpg', e: '🧑‍🏫', bg: '#ede6ff', bd: '#a68cff' },
+    poo:  { zh: '屎屎人 · 新手陪練員', en: 'Poo Pal · Rookie Buddy', img: 'quest/crew_poo.jpg', e: '💩', bg: '#fff3e0', bd: '#f0b26a' },
+    mimi: { zh: 'Mimi · 新手小助手', en: 'Mimi · Rookie Helper', img: 'quest/crew_mimi.jpg', e: '🐱', bg: '#ffe8f4', bd: '#f28bc0' },
+    bit:  { zh: 'Bit · 轉職訓練官', en: 'Bit · Class Trainer', img: 'quest/crew_bit.jpg', e: '🤖', bg: '#e3f7f2', bd: '#56c7a8' }
   };
   function crewBubble(who, zh, en) {
     var c = CREW[who] || CREW.sir;
-    var av = c.img ? '<img src="' + BASE + c.img + '" alt="" onerror="this.outerHTML=\'🧑‍🏫\'">' : c.e;
+    var av = c.img ? '<img src="' + BASE + c.img + '" alt="" onerror="this.outerHTML=\'' + (c.e || '🧑‍🏫') + '\'">' : c.e;
     return '<div class="bkq-crew" style="background:' + c.bg + ';border-color:' + c.bd + '">' +
       '<div class="bkq-cav">' + av + '</div>' +
       '<div class="bkq-ctxt"><b>' + T(c.zh, c.en) + '</b><span>' + esc(T(zh, en || zh)) + '</span></div></div>';
@@ -335,13 +358,24 @@
     '.bkq-btn.orange{background:linear-gradient(180deg,#ffb15c,#f0802a);box-shadow:0 5px 0 #c35f12,0 10px 16px rgba(220,120,30,.25)}',
     '.bkq-btn.ghost{background:#fff;color:#6a4ae2;box-shadow:0 5px 0 #d9cffc}',
     '.bkq-btn[disabled]{filter:grayscale(1);opacity:.55;cursor:default}',
-    /* portrait on a 3D pedestal */
-    '.bkq-por{position:relative;width:150px;height:170px;flex:none}',
-    '.bkq-por img,.bkq-por .em{position:absolute;left:50%;bottom:22px;width:130px;height:130px;transform:translateX(-50%);border-radius:28px;object-fit:cover;box-shadow:0 10px 18px rgba(60,40,140,.25);animation:bkqFloat 3s ease-in-out infinite;background:#efe9ff}',
-    '.bkq-por .em{display:flex;align-items:center;justify-content:center;font-size:70px}',
-    '.bkq-por:after{content:"";position:absolute;left:50%;bottom:0;width:120px;height:30px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#fff,#cfc2ff 60%,#a996f0);box-shadow:0 6px 0 #8f7ae0,0 12px 16px rgba(60,40,140,.25)}',
-    '.bkq-por.legend img{box-shadow:0 0 0 4px #ffd34d,0 0 24px 6px rgba(255,200,60,.65),0 10px 18px rgba(60,40,140,.25)}',
-    '.bkq-por.sm{width:96px;height:110px}.bkq-por.sm img,.bkq-por.sm .em{width:82px;height:82px;bottom:16px;border-radius:20px;font-size:44px}.bkq-por.sm:after{width:80px;height:20px}',
+    /* seamless background-keyed clay-3D portrait standing directly on glowing 3D pedestal */
+    '.bkq-por{position:relative;width:156px;height:176px;flex:none;cursor:pointer;filter:drop-shadow(0 12px 14px rgba(60,40,140,.22))}',
+    '.bkq-por .bkq-pstage{position:absolute;inset:0 0 14px 0;z-index:2;display:flex;align-items:center;justify-content:center}',
+    '.bkq-por img,.bkq-por .em{position:absolute;left:50%;bottom:14px;width:142px;height:142px;transform:translateX(-50%);border-radius:34px;object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.06) contrast(1.04);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 58%,transparent 76%);mask-image:radial-gradient(circle at 50% 50%,#000 58%,transparent 76%);animation:bkqFloat 3s ease-in-out infinite;z-index:2}',
+    '.bkq-por .em{display:flex;align-items:center;justify-content:center;font-size:70px;mix-blend-mode:normal;filter:none;-webkit-mask-image:none;mask-image:none}',
+    '.bkq-por:after{content:"";position:absolute;left:50%;bottom:2px;width:124px;height:30px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#fff,#d8ccff 58%,#a996f0);box-shadow:0 6px 0 #8f7ae0,0 12px 16px rgba(60,40,140,.25);z-index:1}',
+    '.bkq-por.mode3d:after{display:none}',
+    '.bkq-por.legend:before{content:"";position:absolute;left:50%;bottom:20px;width:144px;height:144px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,215,70,.42),rgba(255,180,30,0) 70%);box-shadow:0 0 26px rgba(255,200,50,.55);pointer-events:none;z-index:1}',
+    '.bkq-por.sm{width:98px;height:112px}.bkq-por.sm img,.bkq-por.sm .em{width:88px;height:88px;bottom:10px;border-radius:22px;font-size:44px}.bkq-por.sm:after{width:80px;height:20px}.bkq-por.sm.legend:before{width:90px;height:90px;bottom:14px}',
+    '.bkq-3dtog{position:absolute;right:-2px;top:0;z-index:4;border:1.5px solid #d9cffc;background:rgba(255,255,255,.92);color:#5a46c8;border-radius:999px;padding:2px 7px;font-size:10.5px;font-weight:900;font-family:inherit;cursor:pointer;box-shadow:0 3px 8px rgba(60,40,140,.16);transition:transform .12s}',
+    '.bkq-3dtog:hover{transform:scale(1.07);background:#7b5cf5;color:#fff;border-color:#7b5cf5}',
+    '.bkq-por.sm .bkq-3dtog{padding:1px 5px;font-size:9.5px;right:-4px;top:-2px}',
+    '.bkq-gimg{width:76px;height:76px;margin:0 auto;display:block;object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.06) contrast(1.04) drop-shadow(0 6px 8px rgba(60,40,140,.18));-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 76%);mask-image:radial-gradient(circle,#000 58%,transparent 76%)}',
+    '.bkq-node .cube{overflow:hidden;position:relative}',
+    '.bkq-node .cube img{width:72px;height:72px;border-radius:16px;object-fit:cover}',
+    '.bkq-node .cube i{position:absolute;right:4px;bottom:3px;font-style:normal;font-size:14px;background:rgba(255,255,255,.88);border-radius:8px;padding:0 4px;line-height:1.3}',
+    '.bkq-bav{width:46px;height:46px;border-radius:14px;object-fit:cover;background:#efe9ff;border:2px solid #fff;box-shadow:0 4px 10px rgba(30,20,80,.22);flex:none}',
+    '.bkq-bav.pet{width:36px;height:36px;border-radius:11px;margin-left:-10px}',
     '@keyframes bkqFloat{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-6px)}}',
     '.bkq-bar{height:14px;border-radius:99px;background:#e6e0ff;box-shadow:inset 0 2px 3px rgba(60,40,140,.18);overflow:hidden}',
     '.bkq-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7bdcff,#7b5cf5);box-shadow:inset 0 2px 0 rgba(255,255,255,.5);transition:width .6s}',
@@ -406,9 +440,10 @@
     '.bkq-tree{position:relative;overflow-x:auto;padding:6px 0}',
     '.bkq-tree svg{position:absolute;left:0;top:0;pointer-events:none}',
     '.bkq-trow{display:flex;justify-content:space-around;margin:0 0 34px;position:relative;z-index:1;min-width:760px}',
-    '.bkq-tnode{width:86px;text-align:center;cursor:pointer;font-size:12px;font-weight:900}',
+    '.bkq-tnode{width:86px;text-align:center;cursor:pointer;font-size:12px;font-weight:900;position:relative}',
     '.bkq-tnode img{width:72px;height:72px;border-radius:18px;object-fit:cover;background:#efe9ff;box-shadow:0 5px 0 #d4c8ff;border:3px solid #fff;display:block;margin:0 auto 4px}',
-    '.bkq-tnode.lock img{filter:grayscale(1) brightness(1.1);opacity:.55}',
+    '.bkq-tnode.lock img{filter:none;opacity:.88;border-color:#e2dafc}',
+    '.bkq-tnode.lock:before{content:"🔒";position:absolute;right:4px;top:-3px;z-index:2;font-size:11px;background:#fff;border:1.5px solid #dcd3ff;border-radius:999px;padding:1px 4px;box-shadow:0 2px 6px rgba(60,40,140,.18)}',
     '.bkq-tnode.me img{border-color:#ffcf3d;box-shadow:0 0 0 3px #ffcf3d,0 0 18px rgba(255,200,60,.7)}',
     '.bkq-tnode.path img{border-color:#7b5cf5}',
     '.bkq-tnode .lv{display:block;color:#9a8fd0;font-size:11px}',
@@ -443,7 +478,6 @@
     '.bkq-trainpill:hover{transform:translateY(-2px)}',
     '.bkq-trainpill img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#efe9ff;border:2px solid #8b6cf0}',
     '@media (max-width:640px){.bkq-opts{grid-template-columns:1fr}.bkq-por{width:110px;height:130px}.bkq-por img,.bkq-por .em{width:96px;height:96px;bottom:18px}.bkq-enemy{font-size:60px}.bkq-enemy img{width:96px;height:96px}.bkq-head h2{font-size:18px}.bkq-chip{display:none}}',
-    'img[data-a="blademaster"]{filter:hue-rotate(35deg) saturate(1.4)}img[data-a="druid"]{filter:hue-rotate(-60deg) saturate(1.3)}img[data-a="paladin"]{filter:sepia(.55) saturate(1.8) hue-rotate(-12deg)}img[data-a="pet_bird2"]{filter:saturate(1.5) hue-rotate(-20deg)}',
     '@media (prefers-reduced-motion:reduce){.bkq-por img,.bkq-enemy{animation:none}}'
   ].join('\n');
   document.head.appendChild(css);
@@ -451,15 +485,78 @@
   /* =====================================================================
    * UI
    * ===================================================================== */
-  var ov = null, body = null, tab = 'quest', battle = null;
+  var ov = null, body = null, tab = 'quest', battle = null, battle3D = null;
 
   function portrait(id, legend, small) {
     var c = CLASSES[id];
-    return '<div class="bkq-por' + (legend ? ' legend' : '') + (small ? ' sm' : '') + '"><img src="' + img(c.img) + '" alt="' + esc(clsName(id)) + '" onerror="this.outerHTML=\'<div class=em>🧑‍🎓</div>\'"></div>';
+    var sz = small ? 96 : 156;
+    return '<div class="bkq-por' + (legend ? ' legend' : '') + (small ? ' sm' : '') + '" data-3d-kind="hero" data-3d-cls="' + esc(id) + '" data-3d-leg="' + (legend ? '1' : '0') + '" data-3d-sz="' + sz + '"><img src="' + img(c.img) + '" alt="' + esc(clsName(id)) + '" onerror="this.outerHTML=\'<div class=em>🧑‍🎓</div>\'"></div>';
   }
   function petPortrait(pet, small) {
     var s = PETS[pet.sp];
-    return '<div class="bkq-por' + (small ? ' sm' : '') + '"><img src="' + img(s.imgs[petStage(pet)]) + '" alt="" onerror="this.outerHTML=\'<div class=em>🥚</div>\'"></div>';
+    var sz = small ? 96 : 156;
+    return '<div class="bkq-por' + (small ? ' sm' : '') + '" data-3d-kind="pet" data-3d-sp="' + esc(pet.sp) + '" data-3d-stg="' + petStage(pet) + '" data-3d-sz="' + sz + '"><img src="' + img(s.imgs[petStage(pet)]) + '" alt="" onerror="this.outerHTML=\'<div class=em>🥚</div>\'"></div>';
+  }
+  function enemyPortrait(mob, isBoss, gid, small) {
+    var sz = small ? 96 : 156;
+    var art = isBoss ? bossImgKey(gid) : mobImgKey(mob);
+    return '<div class="bkq-por' + (small ? ' sm' : '') + '" data-3d-kind="enemy" data-3d-mob="' + esc(mob) + '" data-3d-boss="' + (isBoss ? '1' : '0') + '" data-3d-gid="' + esc(gid || 'P1') + '" data-3d-sz="' + sz + '"><img src="' + img(art) + '" alt="" onerror="this.outerHTML=\'<div class=em>' + esc(mob || '👾') + '</div>\'"></div>';
+  }
+  function hydrate3DPortraits(root) {
+    if (!root) return;
+    root.querySelectorAll('[data-3d-kind]').forEach(function (el) {
+      if (el.__bk3dDone) return;
+      el.__bk3dDone = true;
+      var artHtml = el.innerHTML;
+      var kind = el.getAttribute('data-3d-kind');
+      var sz = +el.getAttribute('data-3d-sz') || 140;
+      var in3D = false;
+
+      el.addEventListener('click', function (ev) {
+        if (ev.target && ev.target.classList && ev.target.classList.contains('bkq-3dtog')) return;
+        if (in3D && el.__bk3dCtrl && el.__bk3dCtrl.react) el.__bk3dCtrl.react();
+        el.classList.remove('bkq-hit'); void el.offsetWidth; el.classList.add('bkq-hit');
+      });
+
+      var isNavPill = !!el.closest('[data-gopet],.bkq-choice');
+      if (isNavPill) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bkq-3dtog';
+      btn.textContent = '🔄 3D';
+      btn.title = T('切換可旋轉 3D 模型／彩色原畫', 'Toggle rotatable 3D model / original colorful art');
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        if (!in3D) {
+          in3D = true;
+          el.classList.add('mode3d');
+          var stg = document.createElement('div');
+          stg.className = 'bkq-pstage';
+          el.innerHTML = '';
+          el.appendChild(stg);
+          el.appendChild(btn);
+          btn.textContent = '🎨 ' + T('原畫', 'Art');
+          ensureQuest3D(function (Q3D) {
+            if (!in3D) return;
+            if (kind === 'hero') {
+              el.__bk3dCtrl = Q3D.mountPortrait(stg, { kind: 'hero', cls: el.getAttribute('data-3d-cls'), legend: el.getAttribute('data-3d-leg') === '1', width: sz, height: sz });
+            } else if (kind === 'pet') {
+              el.__bk3dCtrl = Q3D.mountPortrait(stg, { kind: 'pet', species: el.getAttribute('data-3d-sp'), stage: +el.getAttribute('data-3d-stg') || 0, width: sz, height: sz });
+            } else if (kind === 'enemy') {
+              el.__bk3dCtrl = Q3D.mountPortrait(stg, { kind: 'enemy', mob: el.getAttribute('data-3d-mob'), isBoss: el.getAttribute('data-3d-boss') === '1', gradeId: el.getAttribute('data-3d-gid') || 'P1', width: sz, height: sz });
+            }
+          });
+        } else {
+          in3D = false;
+          el.__bk3dCtrl = null;
+          el.classList.remove('mode3d');
+          el.innerHTML = artHtml;
+          el.appendChild(btn);
+          btn.textContent = '🔄 3D';
+        }
+      });
+      el.appendChild(btn);
+    });
   }
   function toast(msg) {
     var t = document.createElement('div'); t.className = 'bkq-toast'; t.textContent = msg;
@@ -470,6 +567,7 @@
     var m = document.createElement('div'); m.className = 'bkq-modal';
     m.innerHTML = '<div class="bkq-card">' + html + '</div>';
     ov.querySelector('.bkq-shell').appendChild(m);
+    hydrate3DPortraits(m);
     return m;
   }
 
@@ -520,11 +618,12 @@
     tab = t || tab;
     ov.querySelectorAll('.bkq-tabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-t') === tab); });
     chips();
-    if (!P && tab !== 'growth') return renderCreate();
+    if (!P && tab !== 'growth') { renderCreate(); hydrate3DPortraits(body); return; }
     if (tab === 'quest') renderGrades();
     else if (tab === 'hero') renderHero();
     else if (tab === 'pet') renderPet();
     else renderGrowth();
+    hydrate3DPortraits(body);
     body.scrollTop = 0;
   }
 
@@ -611,7 +710,7 @@
       '<p class="bkq-p">' + T('每個年級 7 關：學字 → 文法 → 閱讀 → 打大佬。一關一關解鎖，每關最多 3 粒星。家長可以同小朋友一齊玩。', 'Each grade has 7 stages: Words → Grammar → Reading → Boss. Unlock one by one, up to 3 stars each. Parents can play along.') + '</p>' +
       '<div class="bkq-grades">' + GRADES.map(function (g) {
         var gd = gradeData(g.id), n = gd.stars.filter(function (s) { return s > 0; }).length, st = gd.stars.reduce(function (a, b) { return a + (b || 0); }, 0);
-        return '<div class="bkq-card bkq-grade" data-g="' + g.id + '"><b>' + g.be + '</b><div class="bkq-h" style="margin:6px 0 2px">' + g.id + ' ' + T(g.zh, '') + '</div>' +
+        return '<div class="bkq-card bkq-grade" data-g="' + g.id + '"><img class="bkq-gimg" src="' + img(bossImgKey(g.id)) + '" alt="" onerror="this.outerHTML=\'<b>' + g.be + '</b>\'"><div class="bkq-h" style="margin:4px 0 2px">' + g.id + ' ' + T(g.zh, '') + '</div>' +
           '<div class="bkq-p" style="margin:0 0 6px;font-size:12px">' + T(g.tip[0], g.tip[1]) + '</div>' +
           '<div class="bkq-bar" style="height:10px"><i style="width:' + (n / NODES.length * 100) + '%"></i></div>' +
           '<div style="font-size:12px;font-weight:800;margin-top:4px">' + n + '/' + NODES.length + ' · ⭐ ' + st + '</div></div>';
@@ -642,14 +741,19 @@
   var NODE_COL = { vocab: 'linear-gradient(160deg,#4fd6a6,#1f9e78)', gram: 'linear-gradient(160deg,#9b7cff,#6a4ae2)', read: 'linear-gradient(160deg,#ffb15c,#f0802a)', boss: 'linear-gradient(160deg,#ff7b9c,#e0405f)' };
   function renderMap(gid) {
     var g = GRADES.filter(function (x) { return x.id === gid; })[0], gd = gradeData(gid);
+    var isRookie = g.id === 'P1' || g.id === 'P2';
     body.innerHTML = '<button type="button" class="bkq-btn ghost" data-back>← ' + T('年級', 'Grades') + '</button>' +
-      '<div class="bkq-card" style="margin-top:12px"><div class="bkq-h">' + g.be + ' ' + g.id + ' ' + T(g.zh, '') + ' — ' + T('闖關路線', 'Quest route') + '</div>' +
+      '<div class="bkq-card" style="margin-top:12px"><div class="bkq-h" style="display:flex;align-items:center;gap:8px"><img class="bkq-bav" src="' + img(bossImgKey(g.id)) + '" alt=""><span>' + g.id + ' ' + T(g.zh, '') + ' — ' + T('闖關路線', 'Quest route') + '</span></div>' +
       '<p class="bkq-p">👨‍👩‍👧 ' + T('家長小貼士：', 'Parent tip: ') + T(g.tip[0], g.tip[1]) + T('。可以一齊讀題、估答案，再睇錯咗邊度。', '. Read questions together and talk about mistakes.') + '</p>' +
       '<div class="bkq-map">' + NODES.map(function (n, i) {
         var open = nodeOpen(gd, i), s = gd.stars[i] || 0;
+        var stageMob = isRookie ? (i % 2 === 0 ? '🟢' : '💩') : MOBS[n.k === 'boss' ? 'vocab' : n.k][i % 4];
+        var stageArt = n.k === 'boss' ? bossImgKey(g.id) : mobImgKey(stageMob);
         return (i ? '<span class="bkq-arrow">➜</span>' : '') +
           '<div class="bkq-node' + (open ? '' : ' lock') + '" data-i="' + i + '">' +
-          '<div class="cube" style="background:' + NODE_COL[n.k] + '">' + (open ? (n.k === 'boss' ? g.be : n.e) : '🔒') + '</div>' +
+          '<div class="cube" style="background:' + NODE_COL[n.k] + '">' +
+          '<img src="' + img(stageArt) + '" alt="" onerror="this.outerHTML=\'' + (n.k === 'boss' ? g.be : n.e) + '\'">' +
+          '<i>' + (open ? n.e : '🔒') + '</i></div>' +
           '<div class="nm">' + (i + 1) + '. ' + T(n.zh, n.en) + '</div>' +
           '<div class="st">' + '⭐'.repeat(s) + '<span style="opacity:.25">' + '⭐'.repeat(3 - s) + '</span></div></div>';
       }).join('') + '</div></div>';
@@ -664,7 +768,7 @@
   }
 
   /* ---------- battle ---------- */
-  function stopBattle() { if (battle && battle.timer) clearInterval(battle.timer); battle = null; }
+  function stopBattle() { if (battle && battle.timer) clearInterval(battle.timer); battle = null; battle3D = null; }
 
   function startBattle(g, idx) {
     stopBattle();
@@ -693,16 +797,26 @@
     b.tMax = b.tLeft = (b.g.id[0] === 'F' ? 30 : 25);
     var mn = MOB_NAMES[b.mob];
     var bossName = b.node.k === 'boss' ? T(b.g.boss[0], b.g.boss[1]) : (mn ? T(mn[0], mn[1]) + ' · ' : '') + T(b.node.zh, b.node.en);
+    var foeArt = b.node.k === 'boss' ? bossImgKey(b.g.id) : mobImgKey(b.mob);
+    var petArt = P.pet ? PETS[P.pet.sp].imgs[petStage(P.pet)] : null;
     body.innerHTML =
-      '<div class="bkq-arena">' +
-      '<div class="bkq-side" style="position:relative">' + portrait(P.cls, P.lv >= LEGEND_LV, true) +
+      '<div class="bkq-arena" style="display:flex;flex-direction:column;gap:10px;padding:12px">' +
+      '<div style="width:100%;position:relative">' +
+        '<div id="bkq3dStage" style="width:100%;height:255px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#1e1b4b,#312e81);box-shadow:0 8px 24px rgba(15,23,42,.35)"></div>' +
+        '<button type="button" class="bkq-sk" id="bkqCamBtn" style="position:absolute;top:10px;right:10px;z-index:5;background:rgba(15,23,42,.72);color:#fff;border:1px solid rgba(255,255,255,.35)">🎥 ' + T('切換 3D 視角', '3D Camera') + '</button>' +
+      '</div>' +
+      '<div style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">' +
+      '<div style="display:flex;align-items:center;gap:10px">' +
+      '<div style="display:flex;align-items:flex-end"><img class="bkq-bav" src="' + img(CLASSES[P.cls].img) + '" alt="">' + (petArt ? '<img class="bkq-bav pet" src="' + img(petArt) + '" alt="">' : '') + '</div>' +
+      '<div class="bkq-side" style="position:relative;align-items:flex-start">' +
       '<div class="bkq-hearts">' + '❤️'.repeat(b.hearts) + '<span style="opacity:.25">' + '🖤'.repeat(Math.max(0, b.maxHearts - b.hearts)) + '</span>' + (b.shields ? ' 🛡️' + b.shields : '') + '</div>' +
-      '<b style="font-size:13px">' + esc(P.name) + ' · LV' + P.lv + '</b></div>' +
-      '<div class="bkq-side">' + (petStage(P.pet) ? petPortrait(P.pet, true) : '') + '</div>' +
-      '<div class="bkq-side" style="position:relative" data-enemy><div class="bkq-enemy">' + b.mob + '</div>' +
+      '<b style="font-size:13px">' + esc(P.name) + ' · LV' + P.lv + ' (' + esc(clsName(P.cls, P.lv >= LEGEND_LV)) + ')' + (P.pet ? ' · 🐾' + esc(petName(P.pet)) : '') + '</b></div></div>' +
+      '<div style="display:flex;align-items:center;gap:10px">' +
+      '<div class="bkq-side" style="position:relative;align-items:flex-end" data-enemy><div class="bkq-enemy" style="display:none">' + b.mob + '</div>' +
       '<b style="font-size:14px">' + esc(bossName) + '</b>' +
-      '<div class="bkq-bar hp" style="width:140px"><i style="width:' + (b.hp / b.hpMax * 100) + '%"></i></div>' +
-      '<small style="font-weight:800">HP ' + b.hp + '/' + b.hpMax + '</small></div></div>' +
+      '<div class="bkq-bar hp" style="width:160px"><i style="width:' + (b.hp / b.hpMax * 100) + '%"></i></div>' +
+      '<small style="font-weight:800">HP ' + b.hp + '/' + b.hpMax + '</small></div>' +
+      '<img class="bkq-bav" src="' + img(foeArt) + '" alt=""></div></div></div>' +
       '<div class="bkq-card bkq-q">' +
       '<div data-bcrew>' + crewBubble(b.crewWho || 'sir', b.crewZh || '睇清楚題目，答啱就可以打低敵人！', b.crewEn || 'Read carefully — correct answers attack the enemy!') + '</div>' +
       (q.p ? '<div class="bkq-passage">📖 ' + esc(q.p) + '</div>' : '') +
@@ -724,6 +838,32 @@
     body.querySelector('[data-quit]').addEventListener('click', function () {
       var g = b.g; stopBattle(); renderMap(g.id);
     });
+    var stgHost = body.querySelector('#bkq3dStage');
+    var camBtn = body.querySelector('#bkqCamBtn');
+    if (stgHost && b.stageEl && b.stageCtrl) {
+      // Re-use the live 3D arena between questions so attack animations play through in sync.
+      stgHost.parentNode.replaceChild(b.stageEl, stgHost);
+      battle3D = b.stageCtrl;
+      if (camBtn) camBtn.onclick = function () { battle3D.cycleCamera(); };
+    } else if (stgHost) {
+      b.stageEl = stgHost;
+      ensureQuest3D(function (Q3D) {
+        if (battle !== b) return;
+        battle3D = b.stageCtrl = Q3D.mountBattleScene(b.stageEl, {
+          cls: P.cls,
+          legend: P.lv >= LEGEND_LV,
+          pet: P.pet ? P.pet.sp : null,
+          petStage: petStage(P.pet),
+          mob: b.mob,
+          isBoss: b.node.k === 'boss',
+          stageKind: b.node.k,
+          gradeId: b.g.id,
+          height: 245
+        });
+        var cb = body.querySelector('#bkqCamBtn');
+        if (cb && battle3D) cb.onclick = function () { battle3D.cycleCamera(); };
+      });
+    }
     if (b.timer) clearInterval(b.timer);
     b.timer = setInterval(function () {
       if (battle !== b || b.locked) return;
@@ -753,13 +893,13 @@
     var btn = body.querySelector('.bkq-sk[data-s="' + s + '"]');
     if (btn) { btn.textContent = SKILLS[s].e + ' ' + T(SKILLS[s].zh, SKILLS[s].en) + ' ×' + b.uses[s]; if (!b.uses[s]) btn.disabled = true; }
     if (s === 'hint') removeWrong(1);
-    else if (s === 'fireball') removeWrong(2);
-    else if (s === 'smash') { b.mult = Math.max(b.mult, 2); toast('💥 ' + T('下一擊 x2！', 'Next hit x2!')); }
-    else if (s === 'slash') { b.mult = Math.max(b.mult, 3); toast('⚡ ' + T('下一擊 x3！', 'Next hit x3!')); }
-    else if (s === 'heal') { b.hearts = Math.min(b.maxHearts, b.hearts + 1); refreshHearts(); toast('💚 +1 ❤️'); }
-    else if (s === 'timestop') { b.tLeft += 15; b.tMax += 15; toast('⏳ +15s'); }
+    else if (s === 'fireball') { removeWrong(2); if (battle3D) battle3D.playSkillVfx('fireball'); }
+    else if (s === 'smash') { b.mult = Math.max(b.mult, 2); if (battle3D) battle3D.playSkillVfx('smash'); toast('💥 ' + T('下一擊 x2！', 'Next hit x2!')); }
+    else if (s === 'slash') { b.mult = Math.max(b.mult, 3); if (battle3D) battle3D.playSkillVfx('slash'); toast('⚡ ' + T('下一擊 x3！', 'Next hit x3!')); }
+    else if (s === 'heal') { b.hearts = Math.min(b.maxHearts, b.hearts + 1); refreshHearts(); if (battle3D) battle3D.playSkillVfx('heal'); toast('💚 +1 ❤️'); }
+    else if (s === 'timestop') { b.tLeft += 15; b.tMax += 15; if (battle3D) battle3D.playSkillVfx('timestop'); toast('⏳ +15s'); }
     else if (s === 'charge') { b.skipXp = true; answer(b.q.opts.indexOf(b.q.a), true); }
-    else if (s === 'breath') { b.hp = Math.max(0, b.hp - 3); floatDmg('-3 🐉', '#ff8a2a'); refreshEnemy(); if (b.hp <= 0) { b.locked = true; setTimeout(function () { endBattle(true); }, 700); } }
+    else if (s === 'breath') { b.hp = Math.max(0, b.hp - 3); if (battle3D) battle3D.playSkillVfx('breath', { hpRatio: b.hp / b.hpMax }); floatDmg('-3 🐉', '#ff8a2a'); refreshEnemy(); if (b.hp <= 0) { if (battle3D) battle3D.playVictory(); b.locked = true; setTimeout(function () { endBattle(true); }, 1200); } }
   }
   function refreshHearts() {
     var h = body.querySelector('.bkq-hearts'), b = battle;
@@ -782,8 +922,19 @@
       var dmg = 1 * b.mult;
       if (has(P, 'rage') && b.hearts === 1) dmg *= 2;
       b.mult = 1;
-      if (petStage(P.pet) && P.pet.sp === 'dragon') { b.petHits++; if (b.petHits % 3 === 0) dmg += petStage(P.pet) === 2 ? 2 : 1; }
+      var petProc = false;
+      if (petStage(P.pet) && P.pet.sp === 'dragon') { b.petHits++; if (b.petHits % 3 === 0) { dmg += petStage(P.pet) === 2 ? 2 : 1; petProc = true; } }
       b.hp = Math.max(0, b.hp - dmg);
+      if (battle3D) {
+        battle3D.playHeroAttack({
+          mult: dmg,
+          streak: b.streak,
+          petAssist: !!(petStage(P.pet) >= 1 && (petProc || b.streak >= 2)),
+          hpRatio: b.hp / b.hpMax,
+          skill: dmg >= 3 ? 'slash' : null
+        });
+        if (b.hp <= 0) setTimeout(function () { if (battle3D) battle3D.playVictory(); }, 450);
+      }
       floatDmg('-' + dmg + (skipped ? ' 🐎' : ''));
       b.crewWho = b.streak >= 3 ? 'poo' : (petStage(P.pet) && b.right % 2 === 0 ? 'mimi' : 'sir');
       b.crewZh = b.streak >= 3 ? ('🔥 連啱 ' + b.streak + ' 題！屎屎人都幫你拍爛手掌～') : (b.crewWho === 'mimi' ? (petName(P.pet) + ' 喺隔離幫你打氣，好叻呀！') : '答啱！繼續保持呢個節奏！');
@@ -798,9 +949,15 @@
       refreshEnemy();
     } else {
       b.wrong++; b.streak = 0;
-      if (b.shields > 0) { b.shields--; toast('🛡️ ' + T('盾牌擋咗！', 'Blocked by shield!')); }
+      var blocked = b.shields > 0;
+      if (blocked) { b.shields--; toast('🛡️ ' + T('盾牌擋咗！', 'Blocked by shield!')); }
       else b.hearts--;
-      if (b.hearts <= 0 && b.revive > 0) { b.revive--; b.hearts = 1; toast('✨ ' + T('復活！', 'Revived!')); }
+      var willRevive = !blocked && b.hearts <= 0 && b.revive > 0;
+      if (battle3D) {
+        battle3D.playEnemyAttack({ blocked: blocked, revived: willRevive });
+        if (b.hearts <= 0 && !b.revive) setTimeout(function () { if (battle3D) battle3D.playDefeat(); }, 450);
+      }
+      if (willRevive) { b.revive--; b.hearts = 1; toast('✨ ' + T('復活！', 'Revived!')); }
       b.crewWho = 'poo';
       b.crewZh = '唔緊要！答錯我唔會笑你，睇下綠色嗰個先係啱答案，下一題報仇！';
       b.crewEn = 'No worries! Check the green answer and get the next one!';
@@ -808,7 +965,7 @@
       refreshHearts();
       var me = body.querySelector('.bkq-arena .bkq-por'); if (me) { me.classList.remove('bkq-hit'); void me.offsetWidth; me.classList.add('bkq-hit'); }
     }
-    var wait = correct ? 750 : 1600;
+    var wait = (b.hp <= 0 || b.hearts <= 0) ? 1500 : correct ? 800 : 1600;
     setTimeout(function () {
       if (battle !== b) return;
       if (b.hp <= 0) return endBattle(true);
@@ -1013,6 +1170,7 @@
       crewBubble('poo', '記得每日返嚟摸下佢、餵下佢，元氣滿滿先打得贏大魔王㗎！', 'Come back daily to pat and feed it — a happy pet helps you beat bosses!') + '</div></div>';
     function bounce() {
       var por = body.querySelector('.bkq-por'); if (!por) return;
+      if (por.__bk3dCtrl && por.__bk3dCtrl.react) por.__bk3dCtrl.react();
       por.classList.remove('bkq-hit'); void por.offsetWidth; por.classList.add('bkq-hit');
     }
     body.querySelectorAll('[data-act]').forEach(function (btn) {
@@ -1086,7 +1244,21 @@
         return '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0"><b style="width:70px">' + T(s.zh, s.en) + '</b>' + [0, 1, 2].map(function (i) {
           return (i ? '<span class="bkq-arrow">➜</span>' : '') + '<div class="bkq-tnode" style="width:80px"><img src="' + img(s.imgs[i]) + '" alt="">' + T(s.names[i][0], s.names[i][1]) + '<span class="lv">Lv' + [1, PET_HATCH, PET_EVOLVE][i] + '</span></div>';
         }).join('') + '<small style="color:#6b6390;flex:1;min-width:160px">' + T(s.bonus[0], s.bonus[1]) + '</small></div>';
-      }).join('') + '</div>';
+      }).join('') + '</div>' +
+      '<div class="bkq-card" style="margin-top:14px"><div class="bkq-h">👾 ' + T('怪物與大魔王圖鑑（彩色原畫 · 撳 🔄 3D 可旋轉模型）', 'Enemies & Bosses Bestiary (Colorful Art · Tap 🔄 3D to spin)') + '</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px">' +
+      GRADES.map(function (g) {
+        return '<div style="text-align:center;background:#f8f5ff;border:1.5px solid #e4dcff;border-radius:14px;padding:8px">' +
+          '<div style="display:flex;justify-content:center">' + enemyPortrait(g.be, true, g.id, true) + '</div>' +
+          '<b style="display:block;font-size:12px;margin-top:4px">' + g.id + ' · ' + esc(T(g.boss[0], g.boss[1])) + '</b></div>';
+      }).join('') +
+      Object.keys(MOB_NAMES).map(function (em) {
+        var nm = MOB_NAMES[em];
+        return '<div style="text-align:center;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:14px;padding:8px">' +
+          '<div style="display:flex;justify-content:center">' + enemyPortrait(em, false, 'P1', true) + '</div>' +
+          '<b style="display:block;font-size:12px;margin-top:4px">' + esc(T(nm[0], nm[1])) + '</b></div>';
+      }).join('') +
+      '</div></div>';
 
     var info = body.querySelector('[data-lvinfo]');
     var showLv = function (lv) {
@@ -1139,6 +1311,7 @@
       c.skills.map(skillRow).join('') +
       (c.next ? '<p class="bkq-p" style="font-size:12px">➜ ' + T('可以轉職做：', 'Can become: ') + c.next.map(function (n) { return clsName(n); }).join(T('、', ', ')) + '</p>' : '<p class="bkq-p" style="font-size:12px">👑 ' + T('Lv20 成為「傳說·' + c.zh + '」', 'Lv20: Legend ' + c.en) + '</p>') +
       '</div></div>';
+    hydrate3DPortraits(host);
   }
   window.addEventListener('resize', function () { if (ov && !ov.classList.contains('hide') && tab === 'growth') drawTree(); });
 
