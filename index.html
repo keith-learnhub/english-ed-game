@@ -58,9 +58,27 @@ header .pill{display:inline-block;background:rgba(255,255,255,.22);border:1px so
 .card.soon .count{background:#c9c2b0;color:#fff}
 .card .go{margin-top:auto;text-align:center;background:var(--green);color:#fff;font-weight:800;border-radius:14px;padding:12px 18px;font-size:15px;box-shadow:0 4px 0 var(--green-d);margin-top:14px}
 .card.soon .go{background:#cfc9ba;box-shadow:0 4px 0 #b8b2a4}
-footer{text-align:center;color:var(--ink-soft);font-size:12px;margin-top:30px;line-height:1.9}
-footer b{color:var(--green-d)}
-.hint{background:var(--amber);border-radius:14px;padding:10px 14px;font-size:13px;color:#fff;font-weight:600;margin-top:18px;text-align:center}
+footer{text-align:center;color:#2e2a55;font-size:13px;margin-top:26px;line-height:2}
+footer .foot-wrap{background:rgba(255,255,255,.92);border:2px solid #dfd8fa;border-radius:22px;padding:18px 18px 16px;box-shadow:0 5px 0 rgba(109,74,226,.14),0 14px 30px rgba(45,25,100,.13);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+footer b{display:inline-block;color:#065f46;background:linear-gradient(180deg,#ecfdf5,#d1fae5);border:1px solid #a7f3d0;border-radius:8px;padding:0 7px;margin:0 1px;font-weight:800;line-height:1.55}
+footer .foot-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:13.5px}
+footer .foot-btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;border-radius:999px;padding:8px 16px;transition:transform .12s,box-shadow .12s,filter .12s}
+footer .foot-btn:hover{transform:translateY(-2px);filter:brightness(1.03)}
+footer .foot-btn:active{transform:translateY(2px)}
+.foot-fp{background:linear-gradient(180deg,#f5f3ff,#e9d5ff);color:#5b21b6;border:2px solid #c4b5fd;box-shadow:0 4px 0 #a78bfa,0 6px 14px rgba(91,33,182,.14)}
+.foot-fp:active{box-shadow:0 1px 0 #a78bfa}
+.foot-fpr{background:linear-gradient(180deg,#ecfdf5,#bbf7d0);color:#065f46;border:2px solid #86efac;box-shadow:0 4px 0 #34d399,0 6px 14px rgba(6,95,70,.14)}
+.foot-fpr:active{box-shadow:0 1px 0 #34d399}
+.foot-fc{background:linear-gradient(180deg,#fff7ed,#fed7aa);color:#9a4a00;border:2px solid #fdba74;box-shadow:0 4px 0 #fb923c,0 6px 14px rgba(154,74,0,.14)}
+.foot-fc:active{box-shadow:0 1px 0 #fb923c}
+.foot-fr{background:linear-gradient(180deg,#fff1f2,#fecdd3);color:#9f1239;border:2px solid #fda4af;box-shadow:0 4px 0 #fb7185,0 6px 14px rgba(159,18,57,.14)}
+.foot-fr:active{box-shadow:0 1px 0 #fb7185}
+.foot-ft{background:linear-gradient(180deg,#eff6ff,#bfdbfe);color:#1d4ed8;border:2px solid #93c5fd;box-shadow:0 4px 0 #60a5fa,0 6px 14px rgba(29,78,216,.14)}
+.foot-ft:active{box-shadow:0 1px 0 #60a5fa}
+.hint{background:var(--amber);border-radius:14px;padding:10px 14px;font-size:13px;color:#4a3410;font-weight:700;margin-top:18px;text-align:center;line-height:1.85}
+.hint a{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#6d28d9,#5b21b6);color:#fff;font-weight:900;text-decoration:none;border-radius:999px;padding:4px 14px;margin-left:4px;border:2px solid #4c1d95;box-shadow:0 3px 0 #3b0764,0 5px 12px rgba(91,33,182,.25);transition:transform .12s,filter .12s;vertical-align:middle}
+.hint a:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.hint a:active{transform:translateY(2px);box-shadow:0 1px 0 #3b0764}
 
 .music-fab{position:fixed;top:12px;right:12px;z-index:90;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;cursor:pointer;backdrop-filter:blur(4px)}
 .contact-fab{position:fixed;right:16px;bottom:84px;z-index:95;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;border:none;font-size:24px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25)}
@@ -169,17 +187,19 @@ footer b{color:var(--green-d)}
 
 <div class="hint">📱 iPhone／iPad：分享 →「加入主畫面」；Android：選單 →「加到主螢幕」，就會好似 App 咁用。</div>
 
-  <div class="hint" style="margin-top:14px">✅ <b>100% 免費開放</b> · 建議每日玩 15 分鐘 · 🎁 打贏大佬即獲遊戲獎勵（課堂同學截圖可向吳Sir換小禮物） · 👨‍👩‍👧 <a href="parents.html" style="color:#fff;text-decoration:underline;font-weight:800">家長須知與進度報告</a></div>
+  <div class="hint" style="margin-top:14px">✅ <b>100% 免費開放</b> · 建議每日玩 15 分鐘 · 🎁 打贏大佬即獲遊戲獎勵（課堂同學截圖可向吳Sir換小禮物） · <a href="parents.html">👨‍👩‍👧 家長須知與進度報告</a></div>
 
   <footer>
-    每個遊戲都支援 <b>師生登入</b>、<b>自動儲存成績</b>、<b>錯題庫</b> 同 <b>家長報告</b>。<br>
-    小學同中學英文，一個網址搞掂。<br>
-    <div style="margin-top:10px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13px">
-      <a href="parents.html" style="color:#fff;text-decoration:underline;font-weight:800">👨‍👩‍👧 家長須知與報告</a>
-      <a href="privacy.html" style="color:#fff;text-decoration:underline;font-weight:800">🔒 私隱政策聲明</a>
-      <a href="contact.html" style="color:#fff;text-decoration:underline;font-weight:800">📬 聯絡吳Sir</a>
-      <a href="contact.html?type=reset" style="color:#fff;text-decoration:underline;font-weight:800">🔑 忘記密碼</a>
-      <a href="teacher.html" style="color:#fff;text-decoration:underline;font-weight:800">👩‍🏫 老師版</a>
+    <div class="foot-wrap">
+      每個遊戲都支援 <b>師生登入</b>、<b>自動儲存成績</b>、<b>錯題庫</b> 同 <b>家長報告</b>。<br>
+      小學同中學英文，一個網址搞掂。
+      <div class="foot-links">
+        <a class="foot-btn foot-fp" href="parents.html">👨‍👩‍👧 家長須知與報告</a>
+        <a class="foot-btn foot-fpr" href="privacy.html">🔒 私隱政策聲明</a>
+        <a class="foot-btn foot-fc" href="contact.html">📬 聯絡吳Sir</a>
+        <a class="foot-btn foot-fr" href="contact.html?type=reset">🔑 忘記密碼</a>
+        <a class="foot-btn foot-ft" href="teacher.html">👩‍🏫 老師版</a>
+      </div>
     </div>
   </footer>
 </div>
