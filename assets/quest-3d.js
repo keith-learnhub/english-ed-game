@@ -38,12 +38,47 @@
     });
   }
 
+  function loadClassicThree(url) {
+    return new Promise(function (resolve, reject) {
+      if (global.THREE && global.THREE.WebGLRenderer) return resolve(global.THREE);
+      var sc = document.createElement('script');
+      sc.src = url;
+      sc.async = true;
+      sc.onload = function () {
+        if (global.THREE && global.THREE.WebGLRenderer) resolve(global.THREE);
+        else reject(new Error('THREE global missing after script load'));
+      };
+      sc.onerror = function () { reject(new Error('script load error: ' + url)); };
+      (document.head || document.body).appendChild(sc);
+    });
+  }
+
   function loadThree() {
     if (THREE) return Promise.resolve(THREE);
+    if (global.THREE && global.THREE.WebGLRenderer) {
+      THREE = global.THREE;
+      return Promise.resolve(THREE);
+    }
     if (!loadingPromise) {
+      var isFile = false;
+      try { isFile = location.protocol === 'file:'; } catch (_) {}
+      if (isFile) {
+        loadingPromise = loadClassicThree(BASE + 'vendor/three.global.min.js').then(function (mod) {
+          THREE = mod;
+          return THREE;
+        });
+        return loadingPromise;
+      }
       var i = 0;
       var next = function (lastErr) {
-        if (i >= THREE_URLS.length) return Promise.reject(lastErr || new Error('three.js unavailable'));
+        if (i >= THREE_URLS.length) {
+          return loadClassicThree(BASE + 'vendor/three.global.min.js').then(function (mod) {
+            THREE = mod;
+            return THREE;
+          }, function () {
+            return Promise.reject(lastErr || new Error('three.js unavailable'));
+          });
+        }
         var url = THREE_URLS[i++];
         return importWithTimeout(url, 7000).then(function (mod) {
           if (!mod || !mod.WebGLRenderer) throw new Error('bad three.js module: ' + url);
@@ -695,13 +730,35 @@
       return root;
     }
 
+    var WILD_PALS = {
+      slime: ['🟢', 0x34d399], fox: ['🦊', 0xf97316], owl: ['🦉', 0xa78bfa], wolf: ['🐺', 0x38bdf8],
+      ghost: ['👻', 0xc084fc], crab: ['🦀', 0xfb7185], snail: ['🐌', 0xfbbf24], poo: ['💩', 0xf59e0b],
+      bug: ['🐛', 0x4ade80], snake: ['🐍', 0x10b981], scorpion: ['🦂', 0xf43f5e]
+    };
     var body = new THREE.Group();
     root.add(body);
-    var sc = stage === 2 ? 1.18 : 0.94;
+    var sc = stage >= 3 ? 1.32 : (stage === 2 ? 1.18 : 0.94);
     body.scale.setScalar(sc);
     var wingL = null, wingR = null;
 
-    if (species === 'dragon') {
+    if (WILD_PALS[species]) {
+      var wp = WILD_PALS[species];
+      var wildMesh = createEnemy(wp[0], false, 'P1');
+      var wSc = stage >= 3 ? 0.86 : (stage === 2 ? 0.74 : 0.58);
+      wildMesh.scale.setScalar(wSc / sc);
+      body.add(wildMesh);
+      if (wildMesh.userData) {
+        wingL = wildMesh.userData.wingL || null;
+        wingR = wildMesh.userData.wingR || null;
+      }
+      // Friendly Tamed Star-Crest & Evolution Halo
+      var crestMat = mat(0xfde047, { emissive: wp[1], emissiveIntensity: 0.75 });
+      addStar3D(body, 0.085, 0.36, crestMat, 0, 0.78, 0.06);
+      if (stage >= 2) {
+        var ring = addMesh(body, new THREE.TorusGeometry(0.38, 0.028, 10, 24), mat(wp[1], { emissive: wp[1], emissiveIntensity: 0.65 }), 0, 0.06, 0, Math.PI / 2, 0, 0);
+        void ring;
+      }
+    } else if (species === 'dragon') {
       // Coral-Orange Chibi Dragon with Cream Belly, Snout, Horns & Flame Tail (pet_dragon1.jpg & pet_dragon2.jpg)
       var dMat = mat(0xf07148, { clearcoat: 0.55, rough: 0.32 });
       var bellyMat = mat(0xfef3c7, { rough: 0.42 });
@@ -726,7 +783,7 @@
       // Tail + Glowing Flame Tip
       addMesh(body, new THREE.ConeGeometry(0.1, 0.42, 10), dMat, 0, 0.24, -0.32, -Math.PI * 0.42, 0, 0);
       addMesh(body, new THREE.ConeGeometry(0.085, 0.2, 8), mat(0xfef08a, { emissive: 0xf97316, emissiveIntensity: 0.95 }), 0, 0.36, -0.52, 0.2, 0, 0);
-      if (stage === 2) {
+      if (stage >= 2) {
         wingL = addMesh(body, new THREE.BoxGeometry(0.42, 0.04, 0.26), mat(0xfb923c, { clearcoat: 0.5 }), -0.36, 0.44, -0.06, 0, 0, 0.32);
         wingR = addMesh(body, new THREE.BoxGeometry(0.42, 0.04, 0.26), mat(0xfb923c, { clearcoat: 0.5 }), 0.36, 0.44, -0.06, 0, 0, -0.32);
       }
@@ -793,7 +850,16 @@
       body.add(cHead);
       // Curled tail (+ lion tuft at stage 2)
       addMesh(body, new THREE.CylinderGeometry(0.042, 0.042, 0.34, 8), cMat, 0, 0.42, -0.32, -0.55, 0, 0);
-      if (stage === 2) addMesh(body, new THREE.SphereGeometry(0.075, 10, 10), mat(0xfbd3a4), 0, 0.58, -0.42);
+      if (stage >= 2) addMesh(body, new THREE.SphereGeometry(0.075, 10, 10), mat(0xfbd3a4), 0, 0.58, -0.42);
+    }
+
+    // Stage 3 Awakened Radiant Halo + Orbiting Star Gems for ALL species!
+    if (stage >= 3) {
+      var awMat = mat(0xfde047, { emissive: 0xf59e0b, emissiveIntensity: 0.9 });
+      addMesh(body, new THREE.TorusGeometry(0.24, 0.026, 10, 24), awMat, 0, 0.96, 0, Math.PI / 2, 0, 0);
+      addMesh(body, new THREE.TorusGeometry(0.46, 0.022, 10, 28), mat(0x38bdf8, { emissive: 0x38bdf8, emissiveIntensity: 0.7 }), 0, 0.04, 0, Math.PI / 2, 0, 0);
+      addStar3D(body, 0.08, 0.35, awMat, -0.42, 0.52, 0.12);
+      addStar3D(body, 0.08, 0.35, awMat, 0.42, 0.52, 0.12);
     }
 
     root.userData = { kind: 'pet', species: species, stage: stage, body: body, wingL: wingL, wingR: wingR };
@@ -1184,7 +1250,21 @@
 
         hostEl.__bkReact = function () { reactUntil = performance.now() + 900; };
 
+        // Evict oldest portrait viewer if nearing browser WebGL context cap (~16)
+        var nonBattle = activeInstances.filter(function (x) { return x !== currentBattleScene && document.body.contains(x.canvas); });
+        while (nonBattle.length >= 9) {
+          var victim = nonBattle.shift();
+          var idxV = activeInstances.indexOf(victim);
+          if (idxV >= 0) activeInstances.splice(idxV, 1);
+          if (victim.restoreHtml && victim.host && document.body.contains(victim.host)) {
+            victim.host.innerHTML = victim.restoreHtml;
+          }
+          releaseRenderer(victim.renderer);
+        }
+
         activeInstances.push({
+          host: hostEl,
+          restoreHtml: prevHtml,
           canvas: renderer.domElement,
           renderer: renderer,
           update: function (t) {

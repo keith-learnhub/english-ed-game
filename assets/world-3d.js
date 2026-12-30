@@ -30,10 +30,10 @@
    * PHYSICS
    * ===================================================================== */
   var STRUCT = { wall: 1, window: 1, door: 1, roof: 1, bridge: 1 };          // bond sideways
-  var LOAD = { wall: 1, window: 1, door: 1, roof: 1, bridge: 1, crystal: 1 }; // can carry weight
+  var LOAD = { wall: 1, window: 1, door: 1, roof: 1, bridge: 1, crystal: 1, pethouse: 1 }; // can carry weight
   var HOUSE = { wall: 1, window: 1, door: 1 };
   var NB4 = [[0, -1], [-1, 0], [1, 0], [0, 1]];
-  var SOFT = { lamp: 1, flower: 1 }; // too soft to carry anything; falling blocks crush them
+  var SOFT = { lamp: 1, flower: 1, petbowl: 1 }; // too soft to carry anything; falling blocks crush them
   var HEAVY = { wall: 1, window: 1, door: 1, roof: 1, bridge: 1, crystal: 1, portal: 1, water: 1 };
   function crushes(k, under) { return SOFT[under] || (under === 'tree' && HEAVY[k]); }
 
@@ -131,33 +131,33 @@
   }
 
   var REASON = {
-    window: ['🪟 窗要裝喺牆入面！先喺旁邊或者下面起好牆，再放窗（或者直接撳一格牆，將佢換成窗）。',
+    window: ['🪟 窗要裝在牆裡面！先在旁邊或者下面起好牆，再放窗（或者直接按一格牆，將他換成窗）。',
              '🪟 A window must sit in a wall! Build a wall beside or below it first — or tap a wall block to swap it for a window.',
-             '窗要裝喺牆度', 'Windows go in walls'],
-    roof:   ['🔺 屋頂要有屋撐住：放喺牆、門、窗或者屋頂上面，屋簷最多伸出 2 格。',
+             '窗戶需安裝在牆上', 'Windows go in walls'],
+    roof:   ['🔺 屋頂要有屋撐住：放在牆、門、窗或者屋頂上面，屋簷最多伸出 2 格。',
              '🔺 A roof needs a house under it: put it on a wall, door, window or roof. Eaves can stick out 2 blocks.',
              '屋頂要有牆撐住', 'Roofs need a house below'],
-    door:   ['🚪 門要企喺地面，或者牆／橋上面，唔可以吊喺半空。',
+    door:   ['🚪 門要站在地面，或者牆／橋上面，不可以吊在半空。',
              '🚪 A door must stand on the ground or on a wall/bridge — it cannot hang in the air.',
-             '門要企喺地上', 'Doors stand on a floor'],
-    tree:   ['🌳 樹要種喺泥土度，只可以種喺最底嗰行草地上。',
+             '門要站在地上', 'Doors stand on a floor'],
+    tree:   ['🌳 樹木需種在泥土上，只可以種在最底那行草地上。',
              '🌳 Trees need soil — plant them on the bottom row, right on the grass.',
-             '樹要種喺草地', 'Trees need soil'],
-    flower: ['🌸 花要種喺草地上，或者放喺牆／屋頂／橋上面做花盆。',
+             '樹要種在草地', 'Trees need soil'],
+    flower: ['🌸 花要種在草地上，或者放在牆／屋頂／橋上面做花盆。',
              '🌸 Flowers grow on the grass, or in a pot on top of a wall, roof or bridge.',
-             '花要種喺草地或者花盆', 'Flowers need soil or a pot'],
-    water:  ['💧 水會向下流！要放喺地面、方塊或者水上面。',
+             '花要種在草地或者花盆', 'Flowers need soil or a pot'],
+    water:  ['💧 水會向下流！要放在地面、方塊或者水上面。',
              '💧 Water flows down! Put it on the ground, on a block or on more water.',
-             '水要有嘢承住', 'Water needs something under it'],
-    lamp:   ['⭐ 星燈要掛喺牆、屋頂、橋或者樹旁邊，或者放喺地上。',
+             '水要有東西承住', 'Water needs something under it'],
+    lamp:   ['⭐ 星燈要掛在牆、屋頂、橋或者樹旁邊，或者放在地上。',
              '⭐ Hang a star lamp next to a wall, roof, bridge or tree — or stand it on the ground.',
-             '星燈要掛喺牆邊', 'Hang lamps beside a wall'],
-    firm:   ['🧱 下面冇嘢撐住！要起喺地面或者其他方塊上面。牆最多凸出 3 格，橋可以伸 6 格。',
+             '星燈要掛在牆邊', 'Hang lamps beside a wall'],
+    firm:   ['🧱 下面沒有東西撐住！要起在地面或者其他方塊上面。牆最多凸出 3 格，橋可以伸 6 格。',
              '🧱 Nothing is holding it up! Build on the ground or on another block. Walls can stick out 3 blocks, bridges 6.',
-             '下面冇嘢撐住', 'Nothing holds it up'],
-    soft:   ['🧱 花、樹、水同雲都撐唔住重嘢，要起喺地面或者牆上面。',
+             '下面沒有東西撐住', 'Nothing holds it up'],
+    soft:   ['🧱 花、樹、水和雲都撐不住重東西，要起在地面或者牆上面。',
              '🧱 Flowers, trees, water and clouds cannot hold heavy blocks — build on the ground or on a wall.',
-             '下面太軟，撐唔住', 'Too soft to hold this']
+             '下面太軟，撐不住', 'Too soft to hold this']
   };
   var OK = { ok: true };
   function bad(key) { var R = REASON[key]; return { ok: false, key: key, msg: T(R[0], R[1]), short: T(R[2], R[3]) }; }
@@ -198,7 +198,8 @@
       case 'cloud': return OK;
       case 'tree': return bottom ? OK : bad('tree');
       case 'flower':
-        return (bottom || ((below === 'wall' || below === 'roof' || below === 'bridge') && strict[i])) ? OK : bad('flower');
+      case 'petbowl':
+        return (bottom || ((below === 'wall' || below === 'roof' || below === 'bridge' || below === 'pethouse') && strict[i])) ? OK : bad('flower');
       case 'water':
         return ((bottom || LOAD[below] || below === 'water') && loose[i]) ? OK : bad('water');
       case 'door':
@@ -280,7 +281,7 @@
       for (var i = 0; i < N; i++) s.grid[i] = g[i];
       window.BKPhysics.lastFall = { fall: res.fall, t: performance.now() };
       if (sayFall) {
-        sayOnce('bit', '💥 冇嘢撐住，上面啲方塊跌咗落嚟！呢個就係重力～' + (res.crushed ? '（下面啲花／樹／星燈俾壓扁咗）' : ''),
+        sayOnce('bit', '💥 沒有東西撐住，上方的方塊掉下來了！這個就是重力～' + (res.crushed ? '（下方的花／樹／星燈被壓扁了）' : ''),
           '💥 Nothing was holding them, so those blocks fell down! That is gravity.' + (res.crushed ? ' (Flowers/trees/lamps underneath got squashed.)' : ''));
       }
       pending = null; sayFall = false;
@@ -295,9 +296,9 @@
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
     while ((n = w.nextNode())) {
       var t = n.nodeValue;
-      if (t.indexOf('冇物理、重力') >= 0 || t.indexOf('no physics, gravity') >= 0) {
+      if (t.indexOf('沒有物理、重力') >= 0 || t.indexOf('no physics, gravity') >= 0) {
         n.nodeValue = t
-          .replace('方塊係裝飾性，冇物理、重力、電路或戰鬥', '方塊有重力同支撐規則（窗要裝喺牆度、屋頂要有屋撐、樹要種喺草地，冇嘢撐住就會跌落嚟），冇電路或戰鬥')
+          .replace('方塊是裝飾性，沒有物理、重力、電路或戰鬥', '方塊有重力和支撐規則（窗戶需安裝在牆上、屋頂要有屋撐、樹要種在草地，沒有東西撐住就會掉下來），沒有電路或戰鬥')
           .replace('blocks are cosmetic with no physics, gravity, circuits or combat', 'blocks follow gravity and support rules (windows go in walls, roofs need a house, trees need soil, unsupported blocks fall); no circuits or combat');
       }
     }
@@ -554,6 +555,28 @@
         grp.add(mesh(box(0.88, 0.1, 0.34), M.portalFrame, 0, -0.45, 0));
         grp.add(mesh(cached('portalPlane', function () { return new THREE.PlaneGeometry(0.6, 0.76); }), M.swirl, 0, 0, 0, true));
         break;
+      case 'pethouse':
+        // Sculpted 3D Cozy Pet Cottage with pitched roof, warm cushion & golden star crest
+        var phWall = new THREE.MeshStandardMaterial({ color: '#fff1f2', roughness: 0.55 });
+        var phRoof = new THREE.MeshStandardMaterial({ color: '#fb7185', roughness: 0.42 });
+        var phDark = new THREE.MeshStandardMaterial({ color: '#3b1d5e', roughness: 0.8 });
+        grp.add(mesh(box(0.86, 0.58, 0.92), phWall, 0, -0.21, 0));
+        var prL = mesh(box(0.58, 0.1, 1.04), phRoof, -0.22, 0.19, 0); prL.rotation.z = 0.56; grp.add(prL);
+        var prR = mesh(box(0.58, 0.1, 1.04), phRoof, 0.22, 0.19, 0); prR.rotation.z = -0.56; grp.add(prR);
+        grp.add(mesh(box(0.36, 0.4, 0.12), phDark, 0, -0.28, 0.43));
+        grp.add(mesh(box(0.32, 0.08, 0.36), M.star, 0, -0.45, 0.4));
+        grp.add(mesh(starGeo(), M.star, 0, 0.38, 0.48, true));
+        break;
+      case 'petbowl':
+        // Sculpted 3D Golden Pet Feeder Bowl + bobbing glossy red 3D Apple
+        var bwGold = new THREE.MeshStandardMaterial({ color: '#fbbf24', roughness: 0.3, metalness: 0.3 });
+        var bwRed = new THREE.MeshStandardMaterial({ color: '#ef4444', roughness: 0.25 });
+        grp.add(mesh(cached('bowlCyl', function () { return new THREE.CylinderGeometry(0.32, 0.24, 0.18, 16); }), bwGold, 0, -0.41, 0));
+        var ap = mesh(cached('appleSph', function () { return new THREE.SphereGeometry(0.17, 14, 12); }), bwRed, 0, -0.24, 0);
+        var lf2 = mesh(box(0.08, 0.1, 0.04), M.leaves, 0.04, -0.06, 0);
+        var apGrp = new THREE.Group(); apGrp.add(ap, lf2);
+        grp.add(apGrp); grp.userData.spin = apGrp;
+        break;
       default:
         grp.add(mesh(box(1, 1, 1), M.brick));
     }
@@ -630,7 +653,7 @@
     var canvas = renderer.domElement;
     canvas.className = 'bk3d-canvas';
     canvas.style.display = ''; // Three.js sets display:block inline; let CSS decide
-    canvas.setAttribute('aria-label', T('3D 建造視圖：拖動旋轉，撳方塊放置', '3D build view: drag to rotate, tap to build'));
+    canvas.setAttribute('aria-label', T('3D 建造視圖：拖動旋轉，按方塊放置', '3D build view: drag to rotate, tap to build'));
 
     var bar = document.createElement('div');
     bar.className = 'bk3d-bar';
@@ -640,7 +663,7 @@
       '<button type="button" class="bk3d-nav" data-a="r" title="Rotate right">▶</button>';
     var hint = document.createElement('div');
     hint.className = 'bk3d-hint';
-    hint.textContent = T('🖐️ 撳格仔放方塊 · 拖動轉少少鏡頭 · 有重力㗎！',
+    hint.textContent = T('🖐️ 按格子放方塊 · 拖動轉少少鏡頭 · 有重力！',
       '🖐️ Tap to build · drag to tilt the view · gravity is on!');
     var tip = document.createElement('div');
     tip.className = 'bk3d-tip';
@@ -717,6 +740,60 @@
 
     var blocks = new THREE.Group();
     scene.add(blocks);
+
+    // Live 3D RPG Hero + 3D Pet Companions living on the grassy front lawn of your 3D Island!
+    var companions = new THREE.Group();
+    scene.add(companions);
+    var heroActor = null, petActor = null, actorSig = '', petX = 1.6, petDir = 1, petJumpUntil = 0;
+
+    function ensureQuest3dForIsland(cb) {
+      if (window.BKQuest3D && window.BKQuest3D.createPet) {
+        window.BKQuest3D.loadThree().then(function () { cb(window.BKQuest3D); }).catch(function () {});
+        return;
+      }
+      var scId = 'bk-quest-3d-sc';
+      var s3 = document.getElementById(scId);
+      if (!s3) {
+        s3 = document.createElement('script');
+        s3.id = scId;
+        s3.src = BASE + 'quest-3d.js';
+        s3.async = true;
+        (document.head || document.body).appendChild(s3);
+      }
+      s3.addEventListener('load', function () {
+        if (window.BKQuest3D) window.BKQuest3D.loadThree().then(function () { cb(window.BKQuest3D); }).catch(function () {});
+      }, { once: true });
+    }
+
+    function syncIslandCompanions() {
+      var info = (window.BKQuest && window.BKQuest.avatarInfo) ? window.BKQuest.avatarInfo() : null;
+      var cls = info ? info.cls : 'apprentice';
+      var leg = info ? !!info.legend : false;
+      var sp = info ? info.petSp : 'dragon';
+      var stg = info ? Math.max(1, info.petStage || 1) : 1;
+      var sig = cls + ':' + leg + ':' + sp + ':' + stg;
+      if (sig === actorSig && petActor) return;
+      actorSig = sig;
+      ensureQuest3dForIsland(function (Q3D) {
+        while (companions.children.length) companions.remove(companions.children[0]);
+        try {
+          heroActor = Q3D.createHero(cls, leg);
+          heroActor.scale.setScalar(0.85);
+          heroActor.position.set(-3.4, 0.02, 2.55);
+          heroActor.rotation.y = 0.35;
+          heroActor.userData.isIslandHero = true;
+          companions.add(heroActor);
+
+          petActor = Q3D.createPet(sp, stg);
+          petActor.scale.setScalar(0.92);
+          petActor.position.set(petX, 0.02, 2.75);
+          petActor.userData.isIslandPet = true;
+          companions.add(petActor);
+        } catch (err) { console.warn('[world-3d] companion spawn skipped', err); }
+      });
+    }
+    syncIslandCompanions();
+    window.addEventListener('bkq-updated', syncIslandCompanions);
 
     var B = {
       wrap: wrap, renderer: renderer, scene: scene, camera: camera, canvas: canvas,
@@ -846,6 +923,41 @@
       delete pts[e.pointerId];
       if (pinch) { if (Object.keys(pts).length < 2) pinch = null; down = null; return; }
       if (down && !down.moved && e.type === 'pointerup') {
+        // Check if student tapped their 3D Pet or 3D Hero on the island lawn!
+        if (companions.children.length) {
+          var rcC = canvas.getBoundingClientRect();
+          ndc.set(((e.clientX - rcC.left) / rcC.width) * 2 - 1, -((e.clientY - rcC.top) / rcC.height) * 2 + 1);
+          ray.setFromCamera(ndc, camera);
+          var cHits = ray.intersectObjects(companions.children, true);
+          if (cHits.length) {
+            var hitObj = cHits[0].object, isHeroTap = false;
+            while (hitObj && hitObj !== companions) {
+              if (hitObj.userData && hitObj.userData.isIslandHero) isHeroTap = true;
+              hitObj = hitObj.parent;
+            }
+            petJumpUntil = performance.now() + 950;
+            var px0 = petActor ? petActor.position.x : 0, pz0 = petActor ? petActor.position.z : 2.7;
+            var heartMat = new THREE.MeshBasicMaterial({ color: '#fb7185', transparent: true, opacity: 0.95 });
+            for (var hi = 0; hi < 10; hi++) {
+              var hm = new THREE.Mesh(box(0.14, 0.14, 0.14), heartMat.clone());
+              var ha = (hi / 10) * Math.PI * 2;
+              hm.position.set(px0 + Math.cos(ha) * 0.25, 0.85, pz0 + Math.sin(ha) * 0.25);
+              scene.add(hm);
+              B.fx.push({ m: hm, t0: performance.now(), vx: Math.cos(ha) * 1.3, vy: 2.1, vz: Math.sin(ha) * 1.3 });
+            }
+            try {
+              if (window.BKQuest && window.BKQuest.grantSilent) window.BKQuest.grantSilent({ xp: 2, coins: 2, petXp: 4 });
+              if (isHeroTap && window.BKQuest && window.BKQuest.open) {
+                window.BKQuest.open('pet');
+              } else if (W() && W().say) {
+                W().say('mimi', '🐾 你在 3D 浮島摸了寵物一下！（寵物 XP+4 · 🪙+2）再按英雄或者上方「🐾 3D 寵物」可以打開育成屋餵食及洗澡！',
+                  '🐾 You patted your 3D pet on the island! (Pet XP+4 · 🪙+2) Tap your Hero or the 🐾 3D PET tab to open Pet Care!');
+              }
+            } catch (e3) {}
+            down = null;
+            return;
+          }
+        }
         var p = pick(e);
         if (p) {
           var res = tryPlace(p.i);
@@ -1027,6 +1139,30 @@
         deco.forEach(function (d) { d.position.x += d.userData.drift * 0.016; if (d.position.x > 42) d.position.x = -42; });
         mi1.position.y = 3.5 + Math.sin(t * 0.6) * 0.25;
         mi2.position.y = 6.5 + Math.sin(t * 0.5 + 1) * 0.2;
+        if (heroActor) {
+          heroActor.position.y = 0.02 + Math.abs(Math.sin(t * 2.4)) * 0.05;
+          heroActor.rotation.y = 0.32 + Math.sin(t * 0.8) * 0.18;
+        }
+        if (petActor) {
+          // Walk happily along the grassy lawn — gravitating toward any pethouse / petbowl built!
+          var targetMin = -2.2, targetMax = 4.6;
+          if (s && s.grid) {
+            for (var gi = 0; gi < N; gi++) {
+              if (s.grid[gi] === 'pethouse' || s.grid[gi] === 'petbowl') {
+                var gx = cellX(gi % COLS);
+                targetMin = gx - 1.4; targetMax = gx + 1.4;
+                break;
+              }
+            }
+          }
+          petX += petDir * 0.018;
+          if (petX > targetMax) { petX = targetMax; petDir = -1; }
+          if (petX < targetMin) { petX = targetMin; petDir = 1; }
+          petActor.position.x = petX;
+          var isJumping = now < petJumpUntil;
+          petActor.position.y = 0.02 + (isJumping ? Math.abs(Math.sin(t * 13)) * 0.55 : Math.abs(Math.sin(t * 5.2)) * 0.11);
+          petActor.rotation.y = isJumping ? (petActor.rotation.y + 0.18) : (petDir > 0 ? Math.PI * 0.42 : -Math.PI * 0.42);
+        }
       }
       renderer.render(scene, camera);
     };
@@ -1057,8 +1193,24 @@
   var mounted = false, loading = null;
   function load3D() {
     if (THREE) return Promise.resolve();
+    if (window.THREE && window.THREE.WebGLRenderer) {
+      THREE = window.THREE;
+      requestAnimationFrame(loop);
+      return Promise.resolve();
+    }
     if (!loading) {
-      loading = import(BASE + 'vendor/three.module.min.js').then(function (mod) {
+      var p = (window.BKQuest3D && window.BKQuest3D.loadThree)
+        ? window.BKQuest3D.loadThree()
+        : import(BASE + 'vendor/three.module.min.js');
+      loading = p.catch(function () {
+        return new Promise(function (resolve, reject) {
+          var sc3 = document.createElement('script');
+          sc3.src = BASE + 'vendor/three.global.min.js';
+          sc3.onload = function () { window.THREE ? resolve(window.THREE) : reject(new Error('no THREE')); };
+          sc3.onerror = reject;
+          (document.head || document.body).appendChild(sc3);
+        });
+      }).then(function (mod) {
         THREE = mod;
         requestAnimationFrame(loop);
       });

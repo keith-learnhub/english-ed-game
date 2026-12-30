@@ -1,6 +1,6 @@
 /* quest-rpg.js — 闖關 (single-player quest RPG) + 成長圖表 (growth chart).
  *
- * - Pick a grade (P1–P6, F1–F3) and clear stages: 學字 → 文法 → 閱讀 → 打大佬.
+ * - Pick a grade (P1–P6, F1–F3) and clear stages: 學字 → 文法 → 閱讀 → 挑戰頭目.
  * - Your own character levels up, changes class at Lv5 and Lv12 (class tree),
  *   becomes 傳說 at Lv20, and learns skills that really work in battle.
  * - Raise a pet: egg → baby → evolved; feed it with coins; it helps in battle.
@@ -52,40 +52,40 @@
    * CLASSES & SKILLS
    * ===================================================================== */
   var SKILLS = {
-    hint:     { e: '💡', zh: '提示', en: 'Hint', type: 'active', uses: 1, d: ['刪走 1 個錯嘅答案', 'Remove 1 wrong answer'] },
-    smash:    { e: '💥', zh: '重擊', en: 'Smash', type: 'active', uses: 1, d: ['下一題答啱，傷害 x2', 'Next correct answer deals x2 damage'] },
-    combo:    { e: '⚔️', zh: '連擊', en: 'Combo', type: 'passive', d: ['連續答啱 3 題或以上，XP +50%', '3+ correct in a row: +50% XP'] },
-    fireball: { e: '🔥', zh: '火球', en: 'Fireball', type: 'active', uses: 1, d: ['刪走 2 個錯嘅答案', 'Remove 2 wrong answers'] },
+    hint:     { e: '💡', zh: '提示', en: 'Hint', type: 'active', uses: 1, d: ['刪走 1 個錯的答案', 'Remove 1 wrong answer'] },
+    smash:    { e: '💥', zh: '重擊', en: 'Smash', type: 'active', uses: 1, d: ['下一題答對，傷害 x2', 'Next correct answer deals x2 damage'] },
+    combo:    { e: '⚔️', zh: '連擊', en: 'Combo', type: 'passive', d: ['連續答對 3 題或以上，XP +50%', '3+ correct in a row: +50% XP'] },
+    fireball: { e: '🔥', zh: '火球', en: 'Fireball', type: 'active', uses: 1, d: ['刪走 2 個錯的答案', 'Remove 2 wrong answers'] },
     wisdom:   { e: '📘', zh: '博學', en: 'Wisdom', type: 'passive', d: ['所有 XP +15%', '+15% XP'] },
-    heal:     { e: '💚', zh: '治療', en: 'Heal', type: 'active', uses: 1, d: ['回復 1 粒心', 'Restore 1 heart'] },
+    heal:     { e: '💚', zh: '治療', en: 'Heal', type: 'active', uses: 1, d: ['回復 1 顆心', 'Restore 1 heart'] },
     bless:    { e: '🙏', zh: '祝福', en: 'Blessing', type: 'passive', d: ['寵物 XP +30%', 'Pet XP +30%'] },
-    shield:   { e: '🛡️', zh: '盾牌', en: 'Shield', type: 'passive', d: ['每關第 1 次答錯唔扣心', 'First mistake each stage costs no heart'] },
-    charge:   { e: '🐎', zh: '衝鋒', en: 'Charge', type: 'active', uses: 1, d: ['跳過 1 題，當答啱（冇 XP）', 'Skip 1 question as correct (no XP)'] },
-    slash:    { e: '⚡', zh: '一閃', en: 'Flash Slash', type: 'active', uses: 1, d: ['下一題答啱，傷害 x3', 'Next correct answer deals x3 damage'] },
-    rage:     { e: '😤', zh: '狂怒', en: 'Rage', type: 'passive', d: ['剩 1 粒心時，傷害同 XP x2', 'At 1 heart: x2 damage and XP'] },
+    shield:   { e: '🛡️', zh: '盾牌', en: 'Shield', type: 'passive', d: ['每關第 1 次答錯不扣心', 'First mistake each stage costs no heart'] },
+    charge:   { e: '🐎', zh: '衝鋒', en: 'Charge', type: 'active', uses: 1, d: ['跳過 1 題，當答對（沒有 XP）', 'Skip 1 question as correct (no XP)'] },
+    slash:    { e: '⚡', zh: '一閃', en: 'Flash Slash', type: 'active', uses: 1, d: ['下一題答對，傷害 x3', 'Next correct answer deals x3 damage'] },
+    rage:     { e: '😤', zh: '狂怒', en: 'Rage', type: 'passive', d: ['剩 1 顆心時，傷害和 XP x2', 'At 1 heart: x2 damage and XP'] },
     timestop: { e: '⏳', zh: '時間停止', en: 'Time Stop', type: 'active', uses: 1, d: ['今題多 15 秒', '+15 seconds on this question'] },
     starluck: { e: '🌟', zh: '星運', en: 'Star Luck', type: 'passive', d: ['金幣 x2', 'x2 coins'] },
-    revive:   { e: '✨', zh: '復活', en: 'Revive', type: 'passive', d: ['每關 1 次：冇晒心時以 1 粒心復活', 'Once per stage: revive with 1 heart'] },
+    revive:   { e: '✨', zh: '復活', en: 'Revive', type: 'passive', d: ['每關 1 次：沒有完心時以 1 顆心復活', 'Once per stage: revive with 1 heart'] },
     nature:   { e: '🌿', zh: '自然之友', en: 'Nature Friend', type: 'passive', d: ['寵物 XP x2，餵食半價', 'Pet XP x2, food half price'] },
     breath:   { e: '🐉', zh: '龍息', en: 'Dragon Breath', type: 'active', uses: 1, d: ['即時對敵人造成 3 點傷害', 'Deal 3 damage instantly'] },
-    holy:     { e: '🔰', zh: '聖盾', en: 'Holy Shield', type: 'passive', d: ['每關頭 2 次答錯唔扣心', 'First 2 mistakes each stage cost no heart'] },
+    holy:     { e: '🔰', zh: '聖盾', en: 'Holy Shield', type: 'passive', d: ['每關頭 2 次答錯不扣心', 'First 2 mistakes each stage cost no heart'] },
     legend:   { e: '👑', zh: '傳說之力', en: 'Legend Power', type: 'passive', d: ['所有主動技能每關多用 1 次', 'All active skills +1 use per stage'] }
   };
 
   // tier 0 → 1 (Lv5) → 2 (Lv12) → 傳說 (Lv20)
   var CLASSES = {
-    apprentice:  { tier: 0, zh: '見習冒險者', en: 'Apprentice', img: 'apprentice', color: '#b8a27a', next: ['sword', 'mage', 'cleric', 'knight'], skills: ['hint'], hp: 3, grow: [3, 3, 3, 3], role: ['萬事起頭，咩都學少少', 'A little of everything'] },
-    sword:       { tier: 1, zh: '劍士', en: 'Swordsman', img: 'sword', color: '#8b6cf0', from: 'apprentice', next: ['blademaster', 'berserker'], skills: ['smash', 'combo'], hp: 3, grow: [3, 5, 3, 2], role: ['攻擊型：連續答啱就愈打愈勁', 'Attacker: streaks make you stronger'] },
-    mage:        { tier: 1, zh: '魔法師', en: 'Mage', img: 'mage', color: '#b05cf0', from: 'apprentice', next: ['archmage', 'starsage'], skills: ['fireball', 'wisdom'], hp: 3, grow: [2, 2, 2, 6], role: ['智慧型：刪走錯答案，XP 多啲', 'Smart: remove wrong answers, more XP'] },
-    cleric:      { tier: 1, zh: '牧師', en: 'Cleric', img: 'cleric', color: '#3fbf9a', from: 'apprentice', next: ['saint', 'druid'], skills: ['heal', 'bless'], hp: 3, grow: [5, 2, 3, 4], role: ['守護型：識回血，寵物大得快', 'Support: heals, pets grow faster'] },
-    knight:      { tier: 1, zh: '騎士', en: 'Knight', img: 'knight', color: '#4c9be8', from: 'apprentice', next: ['dragonrider', 'paladin'], skills: ['shield', 'charge'], hp: 4, grow: [4, 3, 5, 2], role: ['防守型：答錯都唔怕', 'Defender: mistakes hurt less'] },
+    apprentice:  { tier: 0, zh: '見習冒險者', en: 'Apprentice', img: 'apprentice', color: '#b8a27a', next: ['sword', 'mage', 'cleric', 'knight'], skills: ['hint'], hp: 3, grow: [3, 3, 3, 3], role: ['萬事起頭，什麼都學少少', 'A little of everything'] },
+    sword:       { tier: 1, zh: '劍士', en: 'Swordsman', img: 'sword', color: '#8b6cf0', from: 'apprentice', next: ['blademaster', 'berserker'], skills: ['smash', 'combo'], hp: 3, grow: [3, 5, 3, 2], role: ['攻擊型：連續答對就愈打愈勁', 'Attacker: streaks make you stronger'] },
+    mage:        { tier: 1, zh: '魔法師', en: 'Mage', img: 'mage', color: '#b05cf0', from: 'apprentice', next: ['archmage', 'starsage'], skills: ['fireball', 'wisdom'], hp: 3, grow: [2, 2, 2, 6], role: ['智慧型：刪走錯答案，XP 多一點', 'Smart: remove wrong answers, more XP'] },
+    cleric:      { tier: 1, zh: '牧師', en: 'Cleric', img: 'cleric', color: '#3fbf9a', from: 'apprentice', next: ['saint', 'druid'], skills: ['heal', 'bless'], hp: 3, grow: [5, 2, 3, 4], role: ['守護型：會回血，寵物大得快', 'Support: heals, pets grow faster'] },
+    knight:      { tier: 1, zh: '騎士', en: 'Knight', img: 'knight', color: '#4c9be8', from: 'apprentice', next: ['dragonrider', 'paladin'], skills: ['shield', 'charge'], hp: 4, grow: [4, 3, 5, 2], role: ['防守型：答錯都不怕', 'Defender: mistakes hurt less'] },
     blademaster: { tier: 2, zh: '劍聖', en: 'Blade Master', img: 'blademaster', color: '#7a5af0', from: 'sword', skills: ['slash'], hp: 3, grow: [3, 7, 3, 2], role: ['一刀定勝負', 'One perfect strike'] },
     berserker:   { tier: 2, zh: '狂戰士', en: 'Berserker', img: 'berserker', color: '#f08a3c', from: 'sword', skills: ['rage'], hp: 4, grow: [5, 6, 2, 1], role: ['愈危險愈勁', 'Stronger when in danger'] },
     archmage:    { tier: 2, zh: '大魔導師', en: 'Archmage', img: 'archmage', color: '#8a46d8', from: 'mage', skills: ['timestop'], hp: 3, grow: [2, 2, 2, 8], role: ['控制時間', 'Controls time'] },
-    starsage:    { tier: 2, zh: '星詠者', en: 'Star Sage', img: 'starsage', color: '#3b4fb8', from: 'mage', skills: ['starluck'], hp: 3, grow: [3, 2, 3, 7], role: ['星星同金幣大豐收', 'Rich in stars and coins'] },
-    saint:       { tier: 2, zh: '聖者', en: 'Saint', img: 'saint', color: '#e0b84a', from: 'cleric', skills: ['revive'], hp: 4, grow: [6, 2, 4, 5], role: ['跌低都可以再企返起身', 'Always gets back up'] },
-    druid:       { tier: 2, zh: '森林祭司', en: 'Druid', img: 'druid', color: '#4fae5a', from: 'cleric', skills: ['nature'], hp: 3, grow: [5, 3, 3, 5], role: ['寵物最好嘅朋友', "A pet's best friend"] },
-    dragonrider: { tier: 2, zh: '飛龍騎士', en: 'Dragon Rider', img: 'dragonrider', color: '#2fa7a0', from: 'knight', skills: ['breath'], hp: 4, grow: [4, 6, 4, 2], role: ['騎龍噴火打大佬', 'Rides a dragon to beat bosses'] },
+    starsage:    { tier: 2, zh: '星詠者', en: 'Star Sage', img: 'starsage', color: '#3b4fb8', from: 'mage', skills: ['starluck'], hp: 3, grow: [3, 2, 3, 7], role: ['星星和金幣大豐收', 'Rich in stars and coins'] },
+    saint:       { tier: 2, zh: '聖者', en: 'Saint', img: 'saint', color: '#e0b84a', from: 'cleric', skills: ['revive'], hp: 4, grow: [6, 2, 4, 5], role: ['跌倒都可以再重新站起來', 'Always gets back up'] },
+    druid:       { tier: 2, zh: '森林祭司', en: 'Druid', img: 'druid', color: '#4fae5a', from: 'cleric', skills: ['nature'], hp: 3, grow: [5, 3, 3, 5], role: ['寵物最好的朋友', "A pet's best friend"] },
+    dragonrider: { tier: 2, zh: '飛龍騎士', en: 'Dragon Rider', img: 'dragonrider', color: '#2fa7a0', from: 'knight', skills: ['breath'], hp: 4, grow: [4, 6, 4, 2], role: ['騎龍噴火挑戰頭目', 'Rides a dragon to beat bosses'] },
     paladin:     { tier: 2, zh: '聖騎士', en: 'Paladin', img: 'paladin', color: '#d9a640', from: 'knight', skills: ['holy'], hp: 5, grow: [5, 3, 7, 2], role: ['最強防守', 'The strongest defence'] }
   };
   var TIER_LV = [1, 5, 12];
@@ -117,36 +117,44 @@
    * PETS
    * ===================================================================== */
   var PETS = {
-    dragon: { zh: '火龍', en: 'Fire Dragon', imgs: ['pet_egg', 'pet_dragon1', 'pet_dragon2'], names: [['神秘蛋', 'Mystery Egg'], ['火蜥仔', 'Fire Lizard'], ['小火龍', 'Young Dragon']], bonus: ['對敵人傷害 +1（每 3 題）', '+1 damage every 3 answers'] },
-    bird:   { zh: '星鳥', en: 'Star Bird', imgs: ['pet_egg', 'pet_bird1', 'pet_bird2'], names: [['神秘蛋', 'Mystery Egg'], ['藍雀仔', 'Blue Chick'], ['星光鳳', 'Star Phoenix']], bonus: ['XP +10%（進化後 +20%）', '+10% XP (+20% evolved)'] },
-    cat:    { zh: '獅貓', en: 'Lion Cat', imgs: ['pet_egg', 'pet_cat1', 'pet_cat2'], names: [['神秘蛋', 'Mystery Egg'], ['奶貓仔', 'Kitten'], ['小獅王', 'Lion Cub']], bonus: ['金幣 +20%（進化後 +40%）', '+20% coins (+40% evolved)'] }
+    dragon: { zh: '火龍', en: 'Fire Dragon', elem: '🔥', imgs: ['pet_egg', 'pet_dragon1', 'pet_dragon2', 'pet_dragon2'], names: [['神秘蛋', 'Mystery Egg'], ['火蜥仔', 'Fire Lizard'], ['小火龍', 'Young Dragon'], ['烈焰聖龍', 'Blaze Dragon']], bonus: ['對敵人傷害 +1（每 3 題）', '+1 damage every 3 answers'] },
+    bird:   { zh: '星鳥', en: 'Star Bird', elem: '✨', imgs: ['pet_egg', 'pet_bird1', 'pet_bird2', 'pet_bird2'], names: [['神秘蛋', 'Mystery Egg'], ['藍雀仔', 'Blue Chick'], ['星光鳳', 'Star Phoenix'], ['天穹神凰', 'Celestial Phoenix']], bonus: ['XP +10%（進化後 +20%）', '+10% XP (+20% evolved)'] },
+    cat:    { zh: '獅貓', en: 'Lion Cat', elem: '⚡', imgs: ['pet_egg', 'pet_cat1', 'pet_cat2', 'pet_cat2'], names: [['神秘蛋', 'Mystery Egg'], ['奶貓仔', 'Kitten'], ['小獅王', 'Lion Cub'], ['黃金聖獅', 'Golden Leo']], bonus: ['金幣 +20%（進化後 +40%）', '+20% coins (+40% evolved)'] },
+    fox:    { zh: '火焰狐', en: 'Flame Fox', elem: '🔥', wild: true, mob: '🦊', imgs: ['pet_egg', 'mob_fox', 'mob_fox', 'mob_fox'], names: [['星靈蛋', 'Star Egg'], ['小火狐', 'Fox Kit'], ['赤焰靈狐', 'Blaze Fox'], ['九尾星狐', 'Astral Nine-Tails']], bonus: ['連擊 XP +15% · 火系協同', '+15% Streak XP · Flame Assist'] },
+    owl:    { zh: '博學梟', en: 'Scholar Owl', elem: '🌿', wild: true, mob: '🦉', imgs: ['pet_egg', 'mob_owl', 'mob_owl', 'mob_owl'], names: [['星靈蛋', 'Star Egg'], ['圓圓梟', 'Owlet'], ['智者貓頭鷹', 'Sage Owl'], ['星辰大賢梟', 'Starlight Arch-Owl']], bonus: ['閱讀／文法 XP +20%', '+20% Reading & Grammar XP'] },
+    wolf:   { zh: '疾風狼', en: 'Gale Wolf', elem: '❄️', wild: true, mob: '🐺', imgs: ['pet_egg', 'mob_wolf', 'mob_wolf', 'mob_wolf'], names: [['星靈蛋', 'Star Egg'], ['蒼狼仔', 'Wolf Pup'], ['疾風銀狼', 'Silver Wolf'], ['極光狼王', 'Aurora Fenrir']], bonus: ['暴擊傷害 +1 · 速度加成', '+1 Crit Damage · Gale Speed'] },
+    slime:  { zh: '翡翠萊姆', en: 'Jade Slime', elem: '🌿', wild: true, mob: '🟢', imgs: ['pet_egg', 'mob_slime', 'mob_slime', 'mob_slime'], names: [['星靈蛋', 'Star Egg'], ['綠果凍', 'Jelly Drop'], ['翡翠史萊姆', 'Jade Slime'], ['皇冠史萊姆王', 'King Emerald Slime']], bonus: ['過關額外回復 ❤️ · 親密 +25%', 'Extra ❤️ heal · +25% Bond'] },
+    ghost:  { zh: '星夜靈', en: 'Starlight Wisp', elem: '🌙', wild: true, mob: '👻', imgs: ['pet_egg', 'mob_ghost', 'mob_ghost', 'mob_ghost'], names: [['星靈蛋', 'Star Egg'], ['小星魂', 'Mini Wisp'], ['幻夜小精靈', 'Night Spirit'], ['月影星君', 'Lunar Phantom']], bonus: ['首題答錯免傷護盾 · XP +12%', '1st Mistake Shield · +12% XP'] },
+    crab:   { zh: '珊瑚蟹', en: 'Coral Crab', elem: '💧', wild: true, mob: '🦀', imgs: ['pet_egg', 'mob_crab', 'mob_crab', 'mob_crab'], names: [['星靈蛋', 'Star Egg'], ['泡泡蟹', 'Bubble Crab'], ['紅珊瑚甲蟹', 'Coral General'], ['深海晶甲王', 'Ocean Fortress']], bonus: ['金幣 +25% · 硬甲守護', '+25% Coins · Coral Armor'] },
+    snail:  { zh: '寶石蝸', en: 'Gem Snail', elem: '💧', wild: true, mob: '🐌', imgs: ['pet_egg', 'mob_snail', 'mob_snail', 'mob_snail'], names: [['星靈蛋', 'Star Egg'], ['露珠蝸', 'Dew Snail'], ['彩晶蝸牛', 'Crystal Snail'], ['星鑽螺旋王', 'Diamond Helix']], bonus: ['金幣 +30% · 尋寶加成', '+30% Coins · Treasure Finder'] },
+    poo:    { zh: '泥泥仔', en: 'Choco Pal', elem: '🌍', wild: true, mob: '💩', imgs: ['pet_egg', 'mob_poo', 'mob_poo', 'mob_poo'], names: [['星靈蛋', 'Star Egg'], ['開心泥泥', 'Happy Muddy'], ['朱古力泥怪', 'Choco Buddy'], ['黃金幸運泥王', 'Golden Lucky King']], bonus: ['幸運金幣 +35% · 搞笑打氣', '+35% Lucky Coins · Cheer Boost'] }
   };
-  var PET_HATCH = 2, PET_EVOLVE = 6, PET_MAX = 10;
-  function petStage(pet) { return !pet ? 0 : pet.lv >= PET_EVOLVE ? 2 : pet.lv >= PET_HATCH ? 1 : 0; }
-  function petNeed(lv) { return 30 + lv * 10; }
-  function petName(pet) { var s = PETS[pet.sp]; return pet.nick || T(s.names[petStage(pet)][0], s.names[petStage(pet)][1]); }
+  var PET_HATCH = 2, PET_EVOLVE = 6, PET_AWAKEN = 9, PET_MAX = 12;
+  function petStage(pet) { return !pet ? 0 : pet.lv >= PET_AWAKEN ? 3 : pet.lv >= PET_EVOLVE ? 2 : pet.lv >= PET_HATCH ? 1 : 0; }
+  function petNeed(lv) { return 25 + lv * 10; }
+  function petName(pet) { var s = PETS[pet.sp] || PETS.dragon, st = petStage(pet); return pet.nick || T(s.names[st][0], s.names[st][1]); }
 
   /* =====================================================================
    * GRADES & QUESTIONS
    * ===================================================================== */
   var GRADES = [
     { id: 'P1', zh: '小一', boss: ['泡泡青蛙王', 'Bubble Frog King'], be: '🐸', tip: ['顏色、動物、家人、簡單句子', 'Colours, animals, family, simple sentences'],
-      words: 'apple 蘋果|ball 波|cat 貓|dog 狗|egg 雞蛋|fish 魚|red 紅色|blue 藍色|book 書|pen 筆|mother 媽媽|father 爸爸|happy 開心|big 大|small 細|bird 雀仔',
+      words: 'apple 蘋果|ball 球|cat 貓|dog 狗|egg 雞蛋|fish 魚|red 紅色|blue 藍色|book 書|pen 筆|mother 媽媽|father 爸爸|happy 開心|big 大|small 小|bird 小鳥',
       gram: [['This ___ a cat.', 'is', 'are', 'am', 'be'], ['I ___ a boy.', 'am', 'is', 'are', 'be'], ['___ apple', 'an', 'a', 'two', 'the'], ['They ___ my friends.', 'are', 'is', 'am', 'be'], ['I have two ___.', 'pens', 'pen', 'penes', 'a pen'], ['___ is your name?', 'What', 'Who', 'Where', 'How'], ['She ___ happy.', 'is', 'are', 'am', 'have'], ['I ___ a dog.', 'have', 'has', 'am', 'is']],
       read: [['Tom has a red ball. He plays with his dog in the park. The dog is big and brown.', [['What colour is the ball?', 'Red', 'Blue', 'Brown', 'Green'], ['Who does Tom play with?', 'His dog', 'His cat', 'His mother', 'His bird'], ['Where do they play?', 'In the park', 'At school', 'At home', 'In the kitchen']]],
              ['I am May. I am six. I like apples. My mother likes fish.', [['How old is May?', 'Six', 'Five', 'Seven', 'Eight'], ['What does May like?', 'Apples', 'Fish', 'Eggs', 'Milk'], ['Who likes fish?', 'Her mother', 'Her father', 'May', 'Her cat']]]] },
     { id: 'P2', zh: '小二', boss: ['雲朵怪', 'Cloud Monster'], be: '☁️', tip: ['學校、食物、天氣、現在式', 'School, food, weather, present tense'],
-      words: 'bus 巴士|chair 椅|school 學校|teacher 老師|rabbit 兔仔|banana 香蕉|milk 牛奶|kitchen 廚房|park 公園|sing 唱歌|dance 跳舞|swim 游水|rainy 落雨|sunny 晴天|sister 姊妹|brother 兄弟',
+      words: 'bus 巴士|chair 椅|school 學校|teacher 老師|rabbit 兔子|banana 香蕉|milk 牛奶|kitchen 廚房|park 公園|sing 唱歌|dance 跳舞|swim 游泳|rainy 下雨的|sunny 晴朗的|sister 姊妹|brother 兄弟',
       gram: [['He ___ to school by bus.', 'goes', 'go', 'going', 'gone'], ['There ___ three rabbits.', 'are', 'is', 'am', 'be'], ['I like ___ bananas.', 'eating', 'eat', 'eats', 'ate'], ['It is ___ today. Take an umbrella.', 'rainy', 'sunny', 'hot', 'happy'], ['My sister can ___.', 'dance', 'dances', 'dancing', 'danced'], ['___ is the cat? It is under the chair.', 'Where', 'What', 'Who', 'When'], ['We ___ milk every day.', 'drink', 'drinks', 'drinking', 'drank'], ['The book is ___ the table.', 'on', 'at', 'to', 'of']],
       read: [['It is sunny today. Ann and her brother go to the park. Ann sings and her brother swims in the pool.', [['How is the weather?', 'Sunny', 'Rainy', 'Windy', 'Cold'], ['What does Ann do?', 'She sings', 'She swims', 'She dances', 'She reads'], ['Who swims?', 'Her brother', 'Ann', 'Her sister', 'Her teacher']]],
              ['Miss Lee is my teacher. She is tall. She has a black bag. She likes bananas.', [['Who is Miss Lee?', 'A teacher', 'A doctor', 'A student', 'A mother'], ['What colour is her bag?', 'Black', 'Red', 'White', 'Pink'], ['What does she like?', 'Bananas', 'Apples', 'Milk', 'Fish']]]] },
     { id: 'P3', zh: '小三', boss: ['功課史萊姆', 'Homework Slime'], be: '🟢', tip: ['職業、時間、日子、過去式入門', 'Jobs, time, days, simple past'],
-      words: 'library 圖書館|playground 操場|breakfast 早餐|hungry 肚餓|thirsty 口渴|Monday 星期一|January 一月|doctor 醫生|nurse 護士|firefighter 消防員|umbrella 雨傘|birthday 生日|vegetable 蔬菜|homework 功課|weekend 週末|cousin 表親',
+      words: 'library 圖書館|playground 操場|breakfast 早餐|hungry 肚子餓|thirsty 口渴|Monday 星期一|January 一月|doctor 醫生|nurse 護士|firefighter 消防員|umbrella 雨傘|birthday 生日|vegetable 蔬菜|homework 功課|weekend 週末|cousin 表親',
       gram: [['I ___ to the library yesterday.', 'went', 'go', 'goes', 'going'], ['She is ___. She wants some water.', 'thirsty', 'hungry', 'tired', 'happy'], ['My birthday is ___ January.', 'in', 'on', 'at', 'to'], ['We have English ___ Monday.', 'on', 'in', 'at', 'by'], ['A ___ helps sick people.', 'doctor', 'firefighter', 'driver', 'cook'], ['___ you do your homework?', 'Did', 'Do', 'Does', 'Are'], ['He ___ breakfast at seven.', 'has', 'have', 'having', 'is'], ['How ___ apples are there?', 'many', 'much', 'old', 'long']],
       read: [['Last Saturday was Ben\'s birthday. His cousin came to his home. They ate a big cake and played in the playground.', [['When was Ben\'s birthday?', 'Last Saturday', 'Last Monday', 'Today', 'Next week'], ['Who came to his home?', 'His cousin', 'His teacher', 'His doctor', 'His nurse'], ['What did they eat?', 'A cake', 'Vegetables', 'Noodles', 'Fish']]],
              ['Kelly is hungry. She goes to the kitchen. She makes a sandwich with eggs and vegetables. Then she drinks some juice.', [['How does Kelly feel?', 'Hungry', 'Thirsty', 'Sad', 'Sleepy'], ['What does she make?', 'A sandwich', 'A cake', 'Soup', 'Rice'], ['What does she drink?', 'Juice', 'Milk', 'Tea', 'Water']]]] },
     { id: 'P4', zh: '小四', boss: ['節日燈籠妖', 'Lantern Spirit'], be: '🏮', tip: ['地方、節日、比較級、連接詞', 'Places, festivals, comparatives, connectives'],
-      words: 'hospital 醫院|supermarket 超級市場|museum 博物館|healthy 健康|dangerous 危險|festival 節日|lantern 燈籠|climb 攀爬|borrow 借|delicious 美味|expensive 貴|cheap 平|careful 小心|interesting 有趣|invite 邀請|practise 練習',
+      words: 'hospital 醫院|supermarket 超級市場|museum 博物館|healthy 健康|dangerous 危險|festival 節日|lantern 燈籠|climb 攀爬|borrow 借|delicious 美味|expensive 昂貴|cheap 便宜|careful 小心|interesting 有趣|invite 邀請|practise 練習',
       gram: [['This bag is ___ than that one.', 'cheaper', 'cheap', 'cheapest', 'more cheap'], ['It is ___ to play on the road.', 'dangerous', 'healthy', 'delicious', 'cheap'], ['I can ___ books from the library.', 'borrow', 'lend', 'buy', 'sell'], ['She was tired, ___ she went to bed early.', 'so', 'but', 'because', 'or'], ['Mid-Autumn Festival is ___ September or October.', 'in', 'on', 'at', 'by'], ['The museum is the ___ building in town.', 'biggest', 'bigger', 'big', 'most big'], ['You ___ be careful when you cross the road.', 'should', 'shouldn\'t', 'can\'t', 'don\'t'], ['He ___ the piano every day.', 'practises', 'practise', 'practising', 'practised to']],
       read: [['During the Mid-Autumn Festival, Lily and her family went to the park. They carried colourful lanterns and ate mooncakes. Lily\'s lantern was a rabbit.', [['Which festival was it?', 'Mid-Autumn Festival', 'Christmas', 'Easter', 'Chinese New Year'], ['What did they eat?', 'Mooncakes', 'Rice dumplings', 'Turkey', 'Chocolate eggs'], ['What shape was Lily\'s lantern?', 'A rabbit', 'A star', 'A fish', 'A car']]],
              ['Sam wants to be healthy. He eats fruit and vegetables every day. He does not eat too many sweets. He plays football after school.', [['What does Sam want?', 'To be healthy', 'To be rich', 'To be tall', 'To be a cook'], ['What does he not eat too much?', 'Sweets', 'Fruit', 'Vegetables', 'Rice'], ['When does he play football?', 'After school', 'Before school', 'At lunch', 'At night']]]] },
@@ -171,7 +179,7 @@
       read: [['A recent survey found that the majority of teenagers want to contribute to a sustainable future. Many joined campaigns to protect endangered animals. However, only a few changed their daily habits, such as bringing reusable bottles.', [['What do most teenagers want?', 'To contribute to a sustainable future', 'To buy more plastic', 'To stop studying', 'To travel more'], ['What did many of them join?', 'Campaigns to protect animals', 'Cooking classes', 'Gaming clubs', 'Sports teams'], ['What did only a few do?', 'Change their daily habits', 'Join campaigns', 'Answer the survey', 'Like animals']]],
              ['Dragon boat racing is a tradition passed from generation to generation. Today, it is still popular because it builds teamwork. Some people think it should be more convenient for young people to try it.', [['How is the tradition passed on?', 'From generation to generation', 'By the internet only', 'By law', 'It is not passed on'], ['Why is it still popular?', 'It builds teamwork', 'It is free', 'It is new', 'It is easy'], ['What do some people suggest?', 'Make it more convenient to try', 'Stop the races', 'Make boats bigger', 'Only adults can race']]]] },
     { id: 'F3', zh: '中三', boss: ['謬誤迷霧龍', 'Myth Mist Dragon'], be: '🐲', tip: ['議論文、分析觀點、進階文法', 'Argumentative writing, viewpoints, advanced grammar'],
-      words: 'controversial 具爭議|perspective 觀點|significant 重要|analyse 分析|criticism 批評|alternative 另一選擇|phenomenon 現象|inevitable 無可避免|legislation 立法|privacy 私隱|misleading 誤導|resilient 有韌力|empathy 同理心|ethical 道德|innovation 創新|accessible 容易使用',
+      words: 'controversial 具爭議性|perspective 觀點|significant 重要|analyse 分析|criticism 批評|alternative 另一選擇|phenomenon 現象|inevitable 無可避免|legislation 立法|privacy 隱私|misleading 誤導|resilient 有韌性|empathy 同理心|ethical 道德|innovation 創新|accessible 容易使用',
       gram: [['Had I known the truth, I ___ differently.', 'would have acted', 'will act', 'acted', 'would act'], ['Not only ___ late, but he also forgot his book.', 'was he', 'he was', 'he is', 'is he'], ['The issue is highly ___.', 'controversial', 'controversy', 'controversially', 'contrary'], ['It is high time we ___ action on climate change.', 'took', 'take', 'taking', 'will take'], ['Despite ___ tired, she kept working.', 'being', 'she was', 'be', 'was'], ['The headline was ___, so many readers were confused.', 'misleading', 'misled', 'mislead', 'misleads'], ['Online ___ should be protected by law.', 'privacy', 'private', 'privately', 'privatise'], ['Rarely ___ such a strange phenomenon.', 'have I seen', 'I have seen', 'I saw', 'saw I']],
       read: [['Social media is a controversial topic. Supporters say it makes information accessible and encourages innovation. Critics argue that misleading posts spread quickly and users lose privacy. Many experts believe stricter legislation is inevitable.', [['Why is social media controversial?', 'People have different views on it', 'Everyone hates it', 'It is very new', 'It is illegal'], ['What do critics worry about?', 'Misleading posts and privacy', 'Too many books', 'Expensive phones', 'Slow internet'], ['What do many experts believe?', 'Stricter laws will come', 'Social media will disappear', 'Privacy is not important', 'Posts are always true']]],
              ['Resilient people do not avoid problems; they analyse them and look for alternatives. Psychologists say empathy also matters: understanding others\' perspectives helps us solve conflicts in an ethical way.', [['What do resilient people do?', 'Analyse problems and find alternatives', 'Avoid all problems', 'Give up quickly', 'Blame others'], ['Why does empathy matter?', 'It helps solve conflicts', 'It makes us rich', 'It stops us thinking', 'It is a sport'], ['What does "perspectives" mean here?', 'Points of view', 'Glasses', 'Pictures', 'Problems']]]] }
@@ -181,14 +189,64 @@
   });
 
   function mkQ(q, right, wrongs, extra) { var o = { q: q, a: right, opts: shuffle([right].concat(wrongs.slice(0, 3))) }; if (extra) o.p = extra; return o; }
+  /* English-only definitions: English mode never shows Chinese and never leaks the answer. */
+  var WORD_DEF = {
+    apple: 'a round red or green fruit', ball: 'a round thing you throw or kick in games', cat: 'a small furry pet that says "meow"', dog: 'a pet that barks and wags its tail',
+    egg: 'a hen lays this; we can boil or fry it', fish: 'an animal that lives and swims in water', red: 'the colour of strawberries', blue: 'the colour of the sky on a sunny day',
+    book: 'you read stories in this', pen: 'you write with this', mother: 'your mum', father: 'your dad', happy: 'feeling glad and smiling', big: 'very large; not small',
+    small: 'little; not big', bird: 'an animal with feathers and wings that can fly',
+    bus: 'a big vehicle that carries many passengers', chair: 'you sit on this', school: 'the place where children learn', teacher: 'a person who teaches students',
+    rabbit: 'a small animal with long ears that hops', banana: 'a long yellow fruit', milk: 'a white drink that comes from cows', kitchen: 'the room where we cook food',
+    park: 'an outdoor place with grass and trees to play in', sing: 'to make music with your voice', dance: 'to move your body to music', swim: 'to move through water using your arms and legs',
+    rainy: 'with a lot of rain falling', sunny: 'bright, with lots of sunshine', sister: 'a girl who has the same parents as you', brother: 'a boy who has the same parents as you',
+    library: 'a place where you can borrow books', playground: 'an outdoor place at school for playing', breakfast: 'the first meal of the day', hungry: 'wanting to eat food',
+    thirsty: 'wanting to drink something', Monday: 'the day after Sunday', January: 'the first month of the year', doctor: 'a person who helps sick people get better',
+    nurse: 'a person who looks after patients in a hospital', firefighter: 'a person who puts out fires', umbrella: 'you hold this to stay dry in the rain', birthday: 'the day you were born, celebrated every year',
+    vegetable: 'a plant we eat, such as a carrot', homework: 'school work that you do at home', weekend: 'Saturday and Sunday', cousin: 'the child of your aunt or uncle',
+    hospital: 'a building where sick people are treated', supermarket: 'a large shop that sells food and many other things', museum: 'a building where you can see old or interesting objects', healthy: 'strong and well; not sick',
+    dangerous: 'likely to hurt you; not safe', festival: 'a special day or time of celebration', lantern: 'a light inside a paper or glass case', climb: 'to go up something using your hands and feet',
+    borrow: 'to take something and give it back later', delicious: 'tasting very good', expensive: 'costing a lot of money', cheap: 'costing little money',
+    careful: 'paying attention to avoid danger or mistakes', interesting: 'making you want to know more', invite: 'to ask someone to come to an event', practise: 'to do something again and again to get better',
+    environment: 'the natural world around us', recycle: 'to use old things again to make new things', pollution: 'dirty air, water or land', volunteer: 'a person who helps others without being paid',
+    celebrate: 'to do something special on a happy occasion', competition: 'an event where people try to win', journey: 'a trip from one place to another', passenger: 'a person travelling in a car, bus, train or plane',
+    souvenir: 'something you buy to remember a trip', temperature: 'how hot or cold something is', ingredient: 'one of the foods used to make a dish', instruction: 'words that tell you how to do something',
+    polite: 'speaking and acting with good manners', patient: 'able to wait calmly without getting angry', nervous: 'worried and a little scared', exciting: 'making you feel very eager and thrilled',
+    experience: 'knowledge or skill you get from doing things', responsible: 'able to be trusted to do the right thing', opportunity: 'a good chance to do something', graduate: 'to finish your studies at a school',
+    secondary: 'the level of school that comes after primary school', interview: 'a meeting where someone asks you questions', confident: 'sure that you can do something well', advantage: 'a good point that helps you',
+    disadvantage: 'a bad point that makes things harder', technology: 'computers, phones and other modern machines', communicate: 'to share ideas and information with others', imagine: 'to make a picture in your mind',
+    achieve: 'to succeed in doing something after trying hard', decision: 'a choice that you make', improve: 'to make or become better', encourage: 'to give someone support and confidence',
+    adolescent: 'a young person between a child and an adult', curriculum: 'all the subjects studied at a school', extracurricular: 'activities done outside normal lessons', timetable: 'a list showing when lessons or events happen',
+    consequence: 'a result of an action', priority: 'something more important than other things', routine: 'the usual way you do things every day', recommend: 'to suggest that something is good',
+    nutrition: 'the healthy food that your body needs', frequently: 'often; many times', schedule: 'a plan of times for activities', attitude: 'the way you think and feel about something',
+    ambition: 'a strong wish to achieve something', mature: 'behaving in a sensible, grown-up way', discipline: 'training to follow rules and control yourself', cooperate: 'to work together with others',
+    sustainable: 'able to continue without harming the environment', endangered: 'at risk of dying out', habitat: 'the natural home of an animal or plant', influence: 'the power to change how others think or act',
+    persuade: 'to make someone agree to do something', evidence: 'facts that show something is true', survey: 'a set of questions asked to many people', majority: 'more than half of a group',
+    contribute: 'to give something to help a cause', campaign: 'a series of actions to reach a goal', efficient: 'working well without wasting time or energy', convenient: 'easy and useful for you',
+    tradition: 'a custom passed down for many years', generation: 'people born at around the same time', appreciate: 'to be thankful for something', reliable: 'able to be trusted',
+    controversial: 'causing a lot of disagreement', perspective: 'a particular way of seeing something', significant: 'important, or large enough to notice', analyse: 'to examine something carefully in detail',
+    criticism: 'saying what is wrong with something', alternative: 'another possible choice', phenomenon: 'an event or fact that can be observed', inevitable: 'certain to happen; cannot be avoided',
+    legislation: 'laws made by a government', privacy: 'the right to keep your personal life to yourself', misleading: 'giving a wrong idea', resilient: 'able to recover quickly from difficulties',
+    empathy: 'understanding how other people feel', ethical: 'morally right', innovation: 'a new idea or invention', accessible: 'easy to reach or use'
+  };
+  function wordDef(word) { return WORD_DEF[word] || WORD_DEF[String(word).toLowerCase()] || ''; }
   function vocabQ(g) {
     var w = g.wl[rnd(g.wl.length)], others = shuffle(g.wl.filter(function (x) { return x !== w; })).slice(0, 3);
     var t = rnd(3);
-    if (t === 0) return mkQ('「' + w[0] + '」' + T(' 嘅意思係？', ' means…'), w[1], others.map(function (x) { return x[1]; }));
-    if (t === 1) return mkQ(T('「' + w[1] + '」英文係？', 'English for 「' + w[1] + '」?'), w[0], others.map(function (x) { return x[0]; }));
+    var word = w[0], L = word.length, def = wordDef(word);
+    if (EN) {
+      if (t === 2 && L >= 4) {
+        var s0 = 1 + rnd(L - 3), ans0 = word.substr(s0, 2), wr0 = [ans0[1] + ans0[0]], seen0 = {}, vw = 'aeiou', cs = 'bcdlmnprst';
+        seen0[ans0] = 1;
+        while (wr0.length < 6) { var f0 = (rnd(2) ? vw[rnd(5)] : cs[rnd(10)]) + (rnd(2) ? vw[rnd(5)] : cs[rnd(10)]); if (!seen0[f0]) { seen0[f0] = 1; wr0.push(f0); } }
+        wr0 = wr0.filter(function (x) { return x !== ans0; });
+        return mkQ('Missing letters: ' + word.slice(0, s0) + '__' + word.slice(s0 + 2) + (def ? '  (' + def + ')' : ''), ans0, wr0);
+      }
+      return mkQ('Which word means "' + (def || '?') + '"?', w[0], others.map(function (x) { return x[0]; }));
+    }
+    if (t === 0) return mkQ('「' + w[0] + '」的意思是？', w[1], others.map(function (x) { return x[1]; }));
+    if (t === 1) return mkQ('「' + w[1] + '」的英文是？', w[0], others.map(function (x) { return x[0]; }));
     // spelling: blank 2 letters
-    var word = w[0], L = word.length;
-    if (L < 4) return mkQ('「' + w[0] + '」' + T(' 嘅意思係？', ' means…'), w[1], others.map(function (x) { return x[1]; }));
+    if (L < 4) return mkQ('「' + w[0] + '」的意思是？', w[1], others.map(function (x) { return x[1]; }));
     var s = 1 + rnd(L - 3), ans = word.substr(s, 2);
     var fake = {}, vowels = 'aeiou', cons = 'bcdlmnprst';
     fake[ans] = 1;
@@ -198,7 +256,7 @@
       if (!fake[f]) { fake[f] = 1; wr.push(f); }
     }
     wr = wr.filter(function (x) { return x !== ans; });
-    return mkQ(T('「' + w[1] + '」漏咗邊兩個字母？', 'Missing letters for 「' + w[1] + '」?') + '  ' + word.slice(0, s) + '__' + word.slice(s + 2), ans, wr);
+    return mkQ('「' + w[1] + '」缺少了哪兩個字母？  ' + word.slice(0, s) + '__' + word.slice(s + 2), ans, wr);
   }
   function gramQ(g) { var x = g.gram[rnd(g.gram.length)]; return mkQ(x[0], x[1], x.slice(2)); }
   function readQs(g, n) {
@@ -212,7 +270,7 @@
     while (out.length < n) out.push(gen());
     return out;
   }
-  // 7 nodes per grade, following the route 學字 → 文法 → 閱讀 → 打大佬
+  // 7 nodes per grade, following the route 學字 → 文法 → 閱讀 → 挑戰頭目
   var NODES = [
     { k: 'vocab', zh: '學字 1', en: 'Words 1', e: '🔤', hp: 5 },
     { k: 'vocab', zh: '學字 2', en: 'Words 2', e: '🔤', hp: 6 },
@@ -220,7 +278,7 @@
     { k: 'gram',  zh: '文法 2', en: 'Grammar 2', e: '✏️', hp: 6 },
     { k: 'read',  zh: '閱讀 1', en: 'Reading 1', e: '📖', hp: 3 },
     { k: 'read',  zh: '閱讀 2', en: 'Reading 2', e: '📖', hp: 4 },
-    { k: 'boss',  zh: '打大佬', en: 'BOSS', e: '👑', hp: 10 }
+    { k: 'boss',  zh: '挑戰頭目', en: 'BOSS', e: '👑', hp: 10 }
   ];
   var MOBS = { vocab: ['🟢', '💩', '🐛', '🐌'], gram: ['🟢', '🦂', '🐍', '🦀'], read: ['👻', '🦉', '🐺', '🦊'] };
   var MOB_NAMES = {
@@ -230,7 +288,7 @@
     '🐌': ['慢吞吞蝸牛', 'Slow Snail'],
     '🦂': ['文法蠍子', 'Grammar Scorpion'],
     '🐍': ['時態小蛇', 'Tense Snake'],
-    '🦀': ['介詞蟹仔', 'Preposition Crab'],
+    '🦀': ['介詞小蟹', 'Preposition Crab'],
     '👻': ['閱讀小幽靈', 'Reading Ghost'],
     '🦉': ['書蟲貓頭鷹', 'Book Owl'],
     '🐺': ['句子小狼', 'Sentence Wolf'],
@@ -259,7 +317,11 @@
   function ensureNurture() {
     if (!P) return;
     P.grades = P.grades || {}; P.coins = P.coins || 0; P.food = P.food || 0;
+    if (P.crystals == null) P.crystals = 3;
     if (P.pet) {
+      P.pets = P.pets || {};
+      if (!P.pets[P.pet.sp]) P.pets[P.pet.sp] = P.pet;
+      else P.pets[P.pet.sp] = P.pet;
       var pet = P.pet, now = Date.now();
       if (pet.hunger == null) pet.hunger = 80;
       if (pet.mood == null) pet.mood = 80;
@@ -282,7 +344,7 @@
   function petHappy(pet) { return petEnergy(pet) >= 75; }
   function load() {
     try { P = JSON.parse(localStorage.getItem(skey()) || 'null'); } catch (e) { P = null; }
-    /* 第一次用名字：把舊（未分名）進度搬去呢個名 */
+    /* 第一次用名字：把舊（未分名）進度搬去這個名 */
     try {
       if (!P && skey() !== KEY_BASE) {
         var legacy = JSON.parse(localStorage.getItem(KEY_BASE) || 'null');
@@ -292,8 +354,47 @@
     if (P && (!P.cls || !CLASSES[P.cls])) P = null;
     ensureNurture();
   }
+  var FB_SAVE_BASE = 'https://p4englishe103-default-rtdb.firebaseio.com/students/_global/rpg_save/';
+  var cloudSaveTimer = null;
+  function cloudUserKey() {
+    var n = '';
+    try { n = (window.BKMode && window.BKMode.getName) ? window.BKMode.getName() : (localStorage.getItem('bkmode_name_v1') || ''); } catch (e) {}
+    return String(n || '').trim().replace(/[.#$\[\]\/\\]/g, '_').slice(0, 32);
+  }
+  function pushCloudSave() {
+    var uk = cloudUserKey();
+    if (!uk || !P) return;
+    clearTimeout(cloudSaveTimer);
+    cloudSaveTimer = setTimeout(function () {
+      try {
+        fetch(FB_SAVE_BASE + encodeURIComponent(uk) + '.json', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(P)
+        }).catch(function () {});
+      } catch (e) {}
+    }, 900);
+  }
+  function pullCloudSave(cb) {
+    var uk = cloudUserKey();
+    if (!uk) { if (cb) cb(false); return; }
+    try {
+      fetch(FB_SAVE_BASE + encodeURIComponent(uk) + '.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (rem) {
+          if (rem && rem.cls && CLASSES[rem.cls] && (Number(rem.updatedAt) || 0) > (Number(P && P.updatedAt) || 0)) {
+            P = rem;
+            ensureNurture();
+            try { localStorage.setItem(skey(), JSON.stringify(P)); } catch (e) {}
+            if (cb) cb(true);
+          } else if (cb) cb(false);
+        }).catch(function () { if (cb) cb(false); });
+    } catch (e) { if (cb) cb(false); }
+  }
   function save() {
+    if (P) P.updatedAt = Date.now();
     try { localStorage.setItem(skey(), JSON.stringify(P)); } catch (e) {}
+    pushCloudSave();
     /* 同步去共用記錄模組（學生名／排行榜／老師報告） */
     try {
       if (window.BKMode) {
@@ -519,23 +620,25 @@
       });
 
       var isNavPill = !!el.closest('[data-gopet],.bkq-choice');
-      if (isNavPill) return;
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'bkq-3dtog';
-      btn.textContent = '🔄 3D';
-      btn.title = T('切換可旋轉 3D 模型／彩色原畫', 'Toggle rotatable 3D model / original colorful art');
-      btn.addEventListener('click', function (ev) {
-        ev.stopPropagation();
-        if (!in3D) {
+      var auto3D = !el.classList.contains('sm') || isNavPill || !!el.closest('[data-clsinfo]');
+      var btn = null;
+      if (!isNavPill) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'bkq-3dtog';
+        btn.textContent = '🔄 3D';
+        btn.title = T('切換可旋轉 3D 模型／彩色原畫', 'Toggle rotatable 3D model / original colorful art');
+      }
+
+      function set3D(on) {
+        if (on && !in3D) {
           in3D = true;
           el.classList.add('mode3d');
           var stg = document.createElement('div');
           stg.className = 'bkq-pstage';
           el.innerHTML = '';
           el.appendChild(stg);
-          el.appendChild(btn);
-          btn.textContent = '🎨 ' + T('原畫', 'Art');
+          if (btn) { el.appendChild(btn); btn.textContent = '🎨 ' + T('原畫', 'Art'); }
           ensureQuest3D(function (Q3D) {
             if (!in3D) return;
             if (kind === 'hero') {
@@ -546,16 +649,23 @@
               el.__bk3dCtrl = Q3D.mountPortrait(stg, { kind: 'enemy', mob: el.getAttribute('data-3d-mob'), isBoss: el.getAttribute('data-3d-boss') === '1', gradeId: el.getAttribute('data-3d-gid') || 'P1', width: sz, height: sz });
             }
           });
-        } else {
+        } else if (!on && in3D) {
           in3D = false;
           el.__bk3dCtrl = null;
           el.classList.remove('mode3d');
           el.innerHTML = artHtml;
-          el.appendChild(btn);
-          btn.textContent = '🔄 3D';
+          if (btn) { el.appendChild(btn); btn.textContent = '🔄 3D'; }
         }
-      });
-      el.appendChild(btn);
+      }
+
+      if (btn) {
+        btn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          set3D(!in3D);
+        });
+        el.appendChild(btn);
+      }
+      if (auto3D) set3D(true);
     });
   }
   function toast(msg) {
@@ -575,6 +685,7 @@
     if (ov) return;
     ov = document.createElement('div');
     ov.className = 'bkq-ov hide';
+    ov.setAttribute('data-notr', '1');
     ov.innerHTML = '<div class="bkq-shell" role="dialog" aria-modal="true">' +
       '<div class="bkq-head"><h2>⚔️ ' + T('闖關冒險', 'Quest Adventure') + '</h2><div class="sp"></div>' +
       '<span class="bkq-chip" data-k="lv"></span><span class="bkq-chip" data-k="coin"></span><span class="bkq-chip" data-k="star"></span>' +
@@ -599,7 +710,7 @@
     ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
     ov.querySelector('.bkq-tabs').addEventListener('click', function (e) {
       var b = e.target.closest('button[data-t]'); if (!b) return;
-      if (battle && !confirm(T('離開呢關？今關進度唔會保存。', 'Leave this stage? Progress will be lost.'))) return;
+      if (battle && !confirm(T('離開這關？今關進度不會保存。', 'Leave this stage? Progress will be lost.'))) return;
       stopBattle(); show(b.getAttribute('data-t'));
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov && !ov.classList.contains('hide')) close(); });
@@ -631,18 +742,18 @@
   function renderCreate() {
     var sel = 'dragon';
     body.innerHTML = '<div class="bkq-card" style="max-width:760px;margin:0 auto;text-align:center">' +
-      '<div class="bkq-h">✨ ' + T('建立你嘅冒險者 · 育成開始！', 'Create your hero · Raising starts!') + '</div>' +
-      crewBubble('sir', '歡迎加入英文冒險小隊！我係吳SIR，我同屎屎人、Mimi、Bit 會陪住你一邊答英文題、一邊升級轉職同養大寵物。', 'Welcome! I am Mr Ng. Poo Pal, Mimi, Bit and I will help you level up, change class and raise your pet!') +
+      '<div class="bkq-h">✨ ' + T('建立你的冒險者 · 育成開始！', 'Create your hero · Raising starts!') + '</div>' +
+      crewBubble('sir', '歡迎加入英文冒險小隊！我是吳SIR，我和屎屎人、Mimi、Bit 會陪著你一邊答英文題、一邊升級轉職和養大寵物。', 'Welcome! I am Mr Ng. Poo Pal, Mimi, Bit and I will help you level up, change class and raise your pet!') +
       '<div style="display:flex;justify-content:center">' + portrait('apprentice') + '</div>' +
-      '<p><input class="bkq-input" maxlength="12" placeholder="' + T('你嘅名', 'Your name') + '"></p>' +
-      '<div class="bkq-h" style="margin-top:14px">🥚 ' + T('Mimi 喵老師送你一隻寵物蛋！揀一隻：', 'Mimi gives you a pet egg! Pick one:') + '</div>' +
-      '<div class="bkq-choices">' + Object.keys(PETS).map(function (k) {
+      '<p><input class="bkq-input" maxlength="12" placeholder="' + T('你的名', 'Your name') + '"></p>' +
+      '<div class="bkq-h" style="margin-top:14px">🥚 ' + T('Mimi 喵老師送你一隻寵物蛋！選一隻：', 'Mimi gives you a pet egg! Pick one:') + '</div>' +
+      '<div class="bkq-choices">' + Object.keys(PETS).filter(function (k) { return !PETS[k].wild; }).map(function (k) {
         var s = PETS[k];
         return '<div class="bkq-choice' + (k === sel ? ' on' : '') + '" data-sp="' + k + '">' +
           '<div style="display:flex;justify-content:center">' + petPortrait({ sp: k, lv: PET_EVOLVE }, true) + '</div>' +
           '<b>' + T(s.zh, s.en) + '</b><small>' + T(s.bonus[0], s.bonus[1]) + '</small></div>';
       }).join('') + '</div>' +
-      crewBubble('poo', '揀好就出發！答錯唔使驚，我負責搞笑同幫你打氣～', 'Pick one and let us go! Wrong answers are my cue to cheer you up!') +
+      crewBubble('poo', '選好就出發！答錯不用怕，我負責搞笑和幫你打氣～', 'Pick one and let us go! Wrong answers are my cue to cheer you up!') +
       '<button type="button" class="bkq-btn green" data-go>▶ ' + T('開始冒險', 'Start adventure') + '</button></div>';
     body.querySelectorAll('.bkq-choice').forEach(function (c) {
       c.addEventListener('click', function () {
@@ -656,8 +767,8 @@
       var pend = takePending();
       if (pend) { P.coins += pend.coins || 0; addXp(pend.xp || 0); addPetXp(pend.petXp || 0); }
       ensureNurture(); save();
-      toast(pend ? T('🎉 歡迎，' + name + '！已領取之前儲落嘅 +' + pend.xp + ' XP / +' + pend.coins + ' 🪙', '🎉 Welcome, ' + name + '! Claimed saved +' + pend.xp + ' XP / +' + pend.coins + ' 🪙')
-        : T('🎉 歡迎，' + name + '！揀年級開始闖關', '🎉 Welcome, ' + name + '! Pick a grade to start'));
+      toast(pend ? T('🎉 歡迎，' + name + '！已領取之前儲落的 +' + pend.xp + ' XP / +' + pend.coins + ' 🪙', '🎉 Welcome, ' + name + '! Claimed saved +' + pend.xp + ' XP / +' + pend.coins + ' 🪙')
+        : T('🎉 歡迎，' + name + '！選年級開始闖關', '🎉 Welcome, ' + name + '! Pick a grade to start'));
       show('quest');
     });
   }
@@ -667,9 +778,9 @@
     ensureNurture();
     var d = P.daily;
     var items = [
-      { id: 'c1', cur: d.clears, need: 1, zh: '今日過 1 關', en: 'Clear 1 stage', rw: '🪙+15 🍎+1', coins: 15, food: 1 },
+      { id: 'c1', cur: d.clears, need: 1, zh: '今天過 1 關', en: 'Clear 1 stage', rw: '🪙+15 🍎+1', coins: 15, food: 1 },
       { id: 'p1', cur: d.care, need: 1, zh: '照顧寵物 1 次', en: 'Care for pet once', rw: '🪙+15', coins: 15, food: 0 },
-      { id: 'r5', cur: d.right, need: 5, zh: '今日答啱 5 題', en: '5 correct answers', rw: '🪙+20 🍎+1', coins: 20, food: 1 }
+      { id: 'r5', cur: d.right, need: 5, zh: '今天答對 5 題', en: '5 correct answers', rw: '🪙+20 🍎+1', coins: 20, food: 1 }
     ];
     return '<div class="bkq-daily">' + items.map(function (it) {
       var done = it.cur >= it.need, claimed = !!d.claimed[it.id];
@@ -683,11 +794,11 @@
   }
   function hubCrewLine() {
     var pet = P.pet;
-    if (pet.hunger < 50) return crewBubble('mimi', petName(pet) + ' 肚餓喇（飽食 ' + pet.hunger + '%）！去「🐾 寵物育成屋」餵佢食啲嘢啦～', petName(pet) + ' is hungry (' + pet.hunger + '%)! Feed it in Pet Care!');
-    if (pet.clean < 55) return crewBubble('mimi', petName(pet) + ' 玩到污糟咗，去「🐾 寵物育成屋」同佢泡泡沖涼啦！', petName(pet) + ' needs a bubble bath in Pet Care!');
-    if (pet.mood < 55) return crewBubble('poo', petName(pet) + ' 有啲悶悶地，快啲去摸摸或者陪佢玩波啦！', petName(pet) + ' looks bored — go pat or play with it!');
-    if (petHappy(pet)) return crewBubble('sir', petName(pet) + ' 而家元氣滿滿（XP／金幣額外 +10%）！揀個年級一齊闖關啦。', petName(pet) + ' is super happy (+10% bonus XP & coins)! Pick a grade to quest.');
-    return crewBubble('bit', '答啱題目儲 XP 升 LV，Lv5 同 Lv12 可以轉職！去「📊 成長圖表」睇晒所有職業同技能。', 'Earn XP to level up — change class at Lv5 & Lv12! Check all skills in Growth Chart.');
+    if (pet.hunger < 50) return crewBubble('mimi', petName(pet) + ' 肚子餓了（飽食 ' + pet.hunger + '%）！去「🐾 寵物育成屋」餵牠吃點東西吧～', petName(pet) + ' is hungry (' + pet.hunger + '%)! Feed it in Pet Care!');
+    if (pet.clean < 55) return crewBubble('mimi', petName(pet) + ' 玩得弄髒了，去「🐾 寵物育成屋」和他泡泡浴吧！', petName(pet) + ' needs a bubble bath in Pet Care!');
+    if (pet.mood < 55) return crewBubble('poo', petName(pet) + ' 有點悶悶地，快點去摸摸或者陪他玩球吧！', petName(pet) + ' looks bored — go pat or play with it!');
+    if (petHappy(pet)) return crewBubble('sir', petName(pet) + ' 現在元氣滿滿（XP／金幣額外 +10%）！選個年級一起闖關吧。', petName(pet) + ' is super happy (+10% bonus XP & coins)! Pick a grade to quest.');
+    return crewBubble('bit', '答對題目累積 XP 升 LV，Lv5 和 Lv12 可以轉職！去「📊 成長圖表」看所有職業和技能。', 'Earn XP to level up — change class at Lv5 & Lv12! Check all skills in Growth Chart.');
   }
   function renderGrades() {
     ensureNurture();
@@ -706,8 +817,8 @@
       '</div></div></div>' +
       hubCrewLine() +
       dailyGoalsHtml() +
-      '<div class="bkq-h">🗺️ ' + T('揀年級闖關', 'Choose a grade') + '</div>' +
-      '<p class="bkq-p">' + T('每個年級 7 關：學字 → 文法 → 閱讀 → 打大佬。一關一關解鎖，每關最多 3 粒星。家長可以同小朋友一齊玩。', 'Each grade has 7 stages: Words → Grammar → Reading → Boss. Unlock one by one, up to 3 stars each. Parents can play along.') + '</p>' +
+      '<div class="bkq-h">🗺️ ' + T('選年級闖關', 'Choose a grade') + '</div>' +
+      '<p class="bkq-p">' + T('每個年級 7 關：學字 → 文法 → 閱讀 → 挑戰頭目。一關一關解鎖，每關最多 3 顆星。家長可以和小朋友一起玩。', 'Each grade has 7 stages: Words → Grammar → Reading → Boss. Unlock one by one, up to 3 stars each. Parents can play along.') + '</p>' +
       '<div class="bkq-grades">' + GRADES.map(function (g) {
         var gd = gradeData(g.id), n = gd.stars.filter(function (s) { return s > 0; }).length, st = gd.stars.reduce(function (a, b) { return a + (b || 0); }, 0);
         return '<div class="bkq-card bkq-grade" data-g="' + g.id + '"><img class="bkq-gimg" src="' + img(bossImgKey(g.id)) + '" alt="" onerror="this.outerHTML=\'<b>' + g.be + '</b>\'"><div class="bkq-h" style="margin:4px 0 2px">' + g.id + ' ' + T(g.zh, '') + '</div>' +
@@ -744,7 +855,7 @@
     var isRookie = g.id === 'P1' || g.id === 'P2';
     body.innerHTML = '<button type="button" class="bkq-btn ghost" data-back>← ' + T('年級', 'Grades') + '</button>' +
       '<div class="bkq-card" style="margin-top:12px"><div class="bkq-h" style="display:flex;align-items:center;gap:8px"><img class="bkq-bav" src="' + img(bossImgKey(g.id)) + '" alt=""><span>' + g.id + ' ' + T(g.zh, '') + ' — ' + T('闖關路線', 'Quest route') + '</span></div>' +
-      '<p class="bkq-p">👨‍👩‍👧 ' + T('家長小貼士：', 'Parent tip: ') + T(g.tip[0], g.tip[1]) + T('。可以一齊讀題、估答案，再睇錯咗邊度。', '. Read questions together and talk about mistakes.') + '</p>' +
+      '<p class="bkq-p">👨‍👩‍👧 ' + T('家長小貼士：', 'Parent tip: ') + T(g.tip[0], g.tip[1]) + T('。可以一起讀題、估答案，再看錯了哪裡。', '. Read questions together and talk about mistakes.') + '</p>' +
       '<div class="bkq-map">' + NODES.map(function (n, i) {
         var open = nodeOpen(gd, i), s = gd.stars[i] || 0;
         var stageMob = isRookie ? (i % 2 === 0 ? '🟢' : '💩') : MOBS[n.k === 'boss' ? 'vocab' : n.k][i % 4];
@@ -761,7 +872,7 @@
     body.querySelectorAll('.bkq-node').forEach(function (el) {
       el.addEventListener('click', function () {
         var i = +el.getAttribute('data-i');
-        if (!nodeOpen(gd, i)) return toast(T('🔒 先過咗上一關', '🔒 Clear the previous stage first'));
+        if (!nodeOpen(gd, i)) return toast(T('🔒 先過了上一關', '🔒 Clear the previous stage first'));
         startBattle(g, i);
       });
     });
@@ -784,7 +895,7 @@
       uses: uses, wrong: 0, right: 0, streak: 0, mult: 1, xpBonus: 0, removed: [], locked: false,
       mob: node.k === 'boss' ? g.be : rookieMob, petHits: 0, tLeft: 0, tMax: 0,
       crewWho: isRookie ? 'mimi' : 'sir',
-      crewZh: isRookie ? '新手教學：答啱英文題就可以攻擊得意史萊姆／小怪，仲可以撳下面「💡 提示」等技能幫手！' : '睇清楚題目，答啱就可以打低敵人、儲 XP 升級轉職！',
+      crewZh: isRookie ? '新手教學：答對英文題就可以攻擊得意史萊姆／小怪，還可以按下面「💡 提示」等技能幫手！' : '看清楚題目，答對就可以擊敗敵人、累積 XP 升級轉職！',
       crewEn: isRookie ? 'Tip: Answer correctly to attack the cute rookie slime! You can also tap skill buttons below!' : 'Read carefully — correct answers deal damage and earn XP!'
     };
     renderBattle();
@@ -818,7 +929,7 @@
       '<small style="font-weight:800">HP ' + b.hp + '/' + b.hpMax + '</small></div>' +
       '<img class="bkq-bav" src="' + img(foeArt) + '" alt=""></div></div></div>' +
       '<div class="bkq-card bkq-q">' +
-      '<div data-bcrew>' + crewBubble(b.crewWho || 'sir', b.crewZh || '睇清楚題目，答啱就可以打低敵人！', b.crewEn || 'Read carefully — correct answers attack the enemy!') + '</div>' +
+      '<div data-bcrew>' + crewBubble(b.crewWho || 'sir', b.crewZh || '看清楚題目，答對就可以擊敗敵人！', b.crewEn || 'Read carefully — correct answers attack the enemy!') + '</div>' +
       (q.p ? '<div class="bkq-passage">📖 ' + esc(q.p) + '</div>' : '') +
       '<div class="bkq-qt">' + esc(q.q) + '</div>' +
       '<div class="bkq-timer"><i style="width:100%"></i></div>' +
@@ -937,7 +1048,7 @@
       }
       floatDmg('-' + dmg + (skipped ? ' 🐎' : ''));
       b.crewWho = b.streak >= 3 ? 'poo' : (petStage(P.pet) && b.right % 2 === 0 ? 'mimi' : 'sir');
-      b.crewZh = b.streak >= 3 ? ('🔥 連啱 ' + b.streak + ' 題！屎屎人都幫你拍爛手掌～') : (b.crewWho === 'mimi' ? (petName(P.pet) + ' 喺隔離幫你打氣，好叻呀！') : '答啱！繼續保持呢個節奏！');
+      b.crewZh = b.streak >= 3 ? ('🔥 連正確 ' + b.streak + ' 題！屎屎人都幫你拍爛手掌～') : (b.crewWho === 'mimi' ? (petName(P.pet) + ' 在隔離幫你打氣，很棒呀！') : '答對！繼續保持這個節奏！');
       b.crewEn = b.streak >= 3 ? ('🔥 ' + b.streak + ' in a row! Poo Pal is cheering!') : (b.crewWho === 'mimi' ? (petName(P.pet) + ' is cheering for you!') : 'Correct! Keep it up!');
       var bc = body.querySelector('[data-bcrew]'); if (bc) bc.innerHTML = crewBubble(b.crewWho, b.crewZh, b.crewEn);
       if (!skipped) {
@@ -950,7 +1061,7 @@
     } else {
       b.wrong++; b.streak = 0;
       var blocked = b.shields > 0;
-      if (blocked) { b.shields--; toast('🛡️ ' + T('盾牌擋咗！', 'Blocked by shield!')); }
+      if (blocked) { b.shields--; toast('🛡️ ' + T('盾牌擋了！', 'Blocked by shield!')); }
       else b.hearts--;
       var willRevive = !blocked && b.hearts <= 0 && b.revive > 0;
       if (battle3D) {
@@ -959,7 +1070,7 @@
       }
       if (willRevive) { b.revive--; b.hearts = 1; toast('✨ ' + T('復活！', 'Revived!')); }
       b.crewWho = 'poo';
-      b.crewZh = '唔緊要！答錯我唔會笑你，睇下綠色嗰個先係啱答案，下一題報仇！';
+      b.crewZh = '不要緊！答錯我不會笑你，看下綠色那個先是正確答案，下一題報仇！';
       b.crewEn = 'No worries! Check the green answer and get the next one!';
       var bc2 = body.querySelector('[data-bcrew]'); if (bc2) bc2.innerHTML = crewBubble(b.crewWho, b.crewZh, b.crewEn);
       refreshHearts();
@@ -994,8 +1105,8 @@
     var b = battle; stopBattle();
     var g = b.g, gd = gradeData(g.id), prevStars = gd.stars[b.idx] || 0;
     if (!win) {
-      var m0 = modal('<div class="bkq-big">💦</div><div class="bkq-h">' + T('今次輸咗少少！', 'So close!') + '</div>' +
-        '<p class="bkq-p">' + T('答啱 ' + b.right + ' 題。寵物同角色都會等你再試！', b.right + ' correct. Your hero and pet are ready to try again!') + '</p>' +
+      var m0 = modal('<div class="bkq-big">💦</div><div class="bkq-h">' + T('今次輸了少少！', 'So close!') + '</div>' +
+        '<p class="bkq-p">' + T('答對 ' + b.right + ' 題。寵物和角色都會等你再試！', b.right + ' correct. Your hero and pet are ready to try again!') + '</p>' +
         '<button type="button" class="bkq-btn orange" data-r>🔁 ' + T('再試', 'Try again') + '</button> <button type="button" class="bkq-btn ghost" data-m>🗺️ ' + T('返地圖', 'Map') + '</button>');
       var consol = addXp(5); save(); chips();
       m0.querySelector('[data-r]').addEventListener('click', function () { m0.remove(); startBattle(g, b.idx); });
@@ -1031,10 +1142,10 @@
     var ups = addXp(xp), evo = addPetXp(pxp);
     save(); chips();
     var m = modal('<div class="bkq-big">' + '⭐'.repeat(stars) + '</div>' +
-      '<div class="bkq-h">' + (boss ? T('打低咗大佬！', 'Boss defeated!') : T('過關！', 'Stage clear!')) + '</div>' +
+      '<div class="bkq-h">' + (boss ? T('擊敗了頭目！', 'Boss defeated!') : T('過關！', 'Stage clear!')) + '</div>' +
       '<div style="display:flex;justify-content:center;gap:10px;align-items:flex-end">' + portrait(P.cls, P.lv >= LEGEND_LV, true) + petPortrait(P.pet, true) + '</div>' +
       '<p style="font-weight:900;font-size:17px">+' + xp + ' XP · +' + coins + ' 🪙 · 🐾 +' + pxp + (boss && !replay ? ' · 🍎 +2' : '') + (happyBonus ? ' <span class="bkq-tag p">✨元氣+10%</span>' : '') + (replay ? ' <small>(' + T('重玩 XP 減半', 'replay: half XP') + ')</small>' : '') + '</p>' +
-      crewBubble(boss ? 'sir' : 'mimi', boss ? '好勁呀！你打低咗大佬，記得拎金幣去寵物育成屋獎勵下自己隻寵物！' : (petName(P.pet) + ' 陪你過咗一關，有少少肚餓同污糟，得閒去寵物育成屋照顧下佢～'), boss ? 'Boss defeated! Treat your pet in Pet Care!' : (petName(P.pet) + ' helped you clear the stage! Visit Pet Care to feed or bathe it.')) +
+      crewBubble(boss ? 'sir' : 'mimi', boss ? '很厲害呀！你擊敗了頭目，記得拿金幣去寵物育成屋獎勵自己的寵物！' : (petName(P.pet) + ' 陪你過了一關，有點肚餓和弄髒了，有空到寵物育成屋照顧牠吧！'), boss ? 'Boss defeated! Treat your pet in Pet Care!' : (petName(P.pet) + ' helped you clear the stage! Visit Pet Care to feed or bathe it.')) +
       '<div class="bkq-bar" style="max-width:320px;margin:0 auto"><i style="width:' + Math.min(100, P.xp / xpNeed(P.lv) * 100) + '%"></i></div>' +
       '<p class="bkq-p">LV ' + P.lv + ' · XP ' + P.xp + '/' + xpNeed(P.lv) + '</p>' +
       (b.idx < NODES.length - 1 ? '<button type="button" class="bkq-btn green" data-n>▶ ' + T('下一關', 'Next stage') + '</button> ' : '') +
@@ -1054,7 +1165,7 @@
     var m = modal('<div class="bkq-big">LV UP! ' + lv + '</div>' +
       '<div style="display:flex;justify-content:center">' + portrait(P.cls, P.lv >= LEGEND_LV) + '</div>' +
       (ups.indexOf(10) >= 0 ? '<p class="bkq-p">❤️ ' + T('最大心心 +1', 'Max hearts +1') + '</p>' : '') +
-      (newSkills.length ? '<p class="bkq-p">👑 ' + T('你成為咗傳說！所有主動技能每關多用 1 次', 'You are a LEGEND! All active skills +1 use') + '</p>' : '') +
+      (newSkills.length ? '<p class="bkq-p">👑 ' + T('你成為了傳說！所有主動技能每關多用 1 次', 'You are a LEGEND! All active skills +1 use') + '</p>' : '') +
       '<button type="button" class="bkq-btn">' + (needChange ? '✨ ' + T('轉職！', 'Class change!') : 'OK') + '</button>');
     m.querySelector('button').addEventListener('click', function () {
       m.remove();
@@ -1064,8 +1175,8 @@
 
   function classChangeFlow(done) {
     var cur = CLASSES[P.cls], sel = null;
-    var m = modal('<div class="bkq-h">✨ ' + T('轉職！揀你嘅新職業', 'Class change! Choose your path') + '</div>' +
-      '<p class="bkq-p">' + T('揀咗就唔可以改返轉頭，睇清楚技能先揀啦！', 'This choice is permanent — check the skills!') + '</p>' +
+    var m = modal('<div class="bkq-h">✨ ' + T('轉職！選你的新職業', 'Class change! Choose your path') + '</div>' +
+      '<p class="bkq-p">' + T('選了就不可以改返轉頭，看清楚技能先選吧！', 'This choice is permanent — check the skills!') + '</p>' +
       '<div class="bkq-choices">' + cur.next.map(function (id) {
         var c = CLASSES[id];
         return '<div class="bkq-choice" data-c="' + id + '"><div style="display:flex;justify-content:center">' + portrait(id, false, true) + '</div>' +
@@ -1082,7 +1193,7 @@
     m.querySelector('[data-ok]').addEventListener('click', function () {
       if (!sel) return;
       P.cls = sel; save(); chips(); m.remove();
-      var m2 = modal('<div class="bkq-big">🎊</div><div class="bkq-h">' + T('你而家係「' + clsName(sel) + '」！', 'You are now a ' + clsName(sel) + '!') + '</div>' +
+      var m2 = modal('<div class="bkq-big">🎊</div><div class="bkq-h">' + T('你現在是「' + clsName(sel) + '」！', 'You are now a ' + clsName(sel) + '!') + '</div>' +
         '<div style="display:flex;justify-content:center">' + portrait(sel) + '</div><button type="button" class="bkq-btn">OK</button>');
       m2.querySelector('button').addEventListener('click', function () { m2.remove(); done(); });
     });
@@ -1090,7 +1201,7 @@
 
   function petEvolveFlow(stage, done) {
     var m = modal('<div class="bkq-big">' + (stage === 1 ? '🐣' : '🌟') + '</div><div class="bkq-h">' +
-      (stage === 1 ? T('寵物蛋孵化咗！', 'Your egg hatched!') : T('寵物進化咗！', 'Your pet evolved!')) + '</div>' +
+      (stage === 1 ? T('寵物蛋孵化了！', 'Your egg hatched!') : T('寵物進化了！', 'Your pet evolved!')) + '</div>' +
       '<div style="display:flex;justify-content:center">' + petPortrait(P.pet) + '</div><p class="bkq-p">' + esc(petName(P.pet)) + '</p><button type="button" class="bkq-btn">OK</button>');
     m.querySelector('button').addEventListener('click', function () { m.remove(); done(); if (tab === 'pet') renderPet(); });
   }
@@ -1112,13 +1223,13 @@
       '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">' + pathOf(P.cls).map(function (id, i) {
         return (i ? '<span class="bkq-arrow">➜</span>' : '') + '<div class="bkq-tnode me" style="width:80px"><img src="' + img(CLASSES[id].img) + '" alt="">' + clsName(id) + '<span class="lv">Lv' + TIER_LV[CLASSES[id].tier] + '</span></div>';
       }).join('') + (P.lv >= LEGEND_LV ? '<span class="bkq-arrow">➜</span><b>👑 ' + T('傳說', 'Legend') + '</b>' : '') + '</div>' +
-      '<p class="bkq-p" style="margin-top:10px">' + T('去「📊 成長圖表」睇晒全部職業同技能。', 'See every class and skill in 📊 Growth Chart.') + '</p>' +
-      crewBubble('bit', '我係 Bit 機械仔！升到 Lv5 同 Lv12 就可以揀新職業，能力值同戰鬥技能都會唔同。', 'I am Bit! At Lv5 and Lv12 you can change class and unlock new battle skills.') + '</div></div>';
+      '<p class="bkq-p" style="margin-top:10px">' + T('去「📊 成長圖表」看完全部職業和技能。', 'See every class and skill in 📊 Growth Chart.') + '</p>' +
+      crewBubble('bit', '我是 Bit 機械仔！升到 Lv5 和 Lv12 就可以選新職業，能力值和戰鬥技能都會不同。', 'I am Bit! At Lv5 and Lv12 you can change class and unlock new battle skills.') + '</div></div>';
     body.querySelector('[data-rename]').addEventListener('click', function () {
       var n = prompt(T('新名字', 'New name'), P.name); if (n && n.trim()) { P.name = n.trim().slice(0, 12); save(); renderHero(); }
     });
     body.querySelector('[data-reset]').addEventListener('click', function () {
-      if (confirm(T('真係要刪除角色、寵物同所有進度，重新開始？', 'Delete your hero, pet and all progress?'))) { P = null; try { localStorage.removeItem(skey()); } catch (e) {} show('quest'); }
+      if (confirm(T('真是要刪除角色、寵物和所有進度，重新開始？', 'Delete your hero, pet and all progress?'))) { P = null; try { localStorage.removeItem(skey()); } catch (e) {} show('quest'); }
     });
   }
   function skillRow(s) {
@@ -1135,12 +1246,12 @@
     var statBar = function (lb, v, col) {
       return '<div class="bkq-stat"><span style="width:62px">' + lb + '</span><div class="bkq-bar" style="height:11px"><i style="width:' + v + '%;background:' + col + '"></i></div><span>' + v + '%</span></div>';
     };
-    var petTalk = pet.hunger < 45 ? T('「咕嚕咕嚕…有冇蘋果食呀？」', '"Grr… got an apple?"')
-      : pet.clean < 50 ? T('「身上有啲塵，想沖泡泡浴！」', '"A bit dusty — bubble bath please!"')
-      : happy ? T('「元氣滿滿！一齊去闖關啦 ✨」', '"Feeling great! Let us go quest! ✨"')
-      : T('「陪我玩下或者去答英文題啦～」', '"Play with me or let us answer English questions!"');
+    var petTalk = pet.hunger < 45 ? T('「咕嚕咕嚕…有沒有蘋果食呀？」', '"Grr… got an apple?"')
+      : pet.clean < 50 ? T('「身上有點塵，想沖泡泡浴！」', '"A bit dusty — bubble bath please!"')
+      : happy ? T('「元氣滿滿！一起去闖關吧 ✨」', '"Feeling great! Let us go quest! ✨"')
+      : T('「陪我玩下或者去答英文題吧～」', '"Play with me or let us answer English questions!"');
     body.innerHTML =
-      crewBubble('mimi', '歡迎嚟到寵物育成屋！我係 Mimi 喵老師。保持飽食、心情同清潔平均 ≥ 75%，寵物就會「元氣滿滿」，過關 XP 同金幣額外 +10%！', 'Welcome to Pet Care! Keep hunger, mood & cleanliness at 75%+ for a +10% XP & coin bonus!') +
+      crewBubble('mimi', '歡迎來到寵物育成屋！我是 Mimi 喵老師。保持飽食、心情和清潔平均 ≥ 75%，寵物就會「元氣滿滿」，過關 XP 和金幣額外 +10%！', 'Welcome to Pet Care! Keep hunger, mood & cleanliness at 75%+ for a +10% XP & coin bonus!') +
       '<div class="bkq-row"><div class="bkq-card" style="flex:1;min-width:270px;text-align:center">' +
       (happy ? '<div class="bkq-badge-happy">✨ ' + T('元氣滿滿 · 過關 XP/金幣 +10%', 'Super Happy · +10% XP & coins') + '</div>' : '') +
       '<div style="display:flex;justify-content:center">' + petPortrait(pet) + '</div>' +
@@ -1156,23 +1267,58 @@
       '<div class="bkq-caregrid">' +
       '<button type="button" class="bkq-care" data-act="apple"><b>🍎 ' + T('餵蘋果', 'Apple') + '</b><small>' + (P.food > 0 ? T('免費 ×' + P.food, 'Free ×' + P.food) : pApple + ' 🪙') + ' · 🍗+30 XP+15</small></button>' +
       '<button type="button" class="bkq-care" data-act="cake"><b>🍰 ' + T('彩虹蛋糕', 'Cake') + '</b><small>' + pCake + ' 🪙 · 🍗+60 😊+30 XP+40</small></button>' +
-      '<button type="button" class="bkq-care" data-act="play"><b>🧸 ' + T('陪佢玩', 'Play') + '</b><small>' + pToy + ' 🪙 · 😊+40 💗+2 XP+20</small></button>' +
-      '<button type="button" class="bkq-care" data-act="bath"><b>🛁 ' + T('泡泡沖涼', 'Bath') + '</b><small>' + pBath + ' 🪙 · 🧼100% 😊+20 XP+10</small></button>' +
+      '<button type="button" class="bkq-care" data-act="play"><b>🧸 ' + T('陪他玩', 'Play') + '</b><small>' + pToy + ' 🪙 · 😊+40 💗+2 XP+20</small></button>' +
+      '<button type="button" class="bkq-care" data-act="bath"><b>🛁 ' + T('泡泡浴', 'Bath') + '</b><small>' + pBath + ' 🪙 · 🧼100% 😊+20 XP+10</small></button>' +
       '<button type="button" class="bkq-care" data-act="pat"><b>🤚 ' + T('摸摸', 'Pat') + '</b><small>' + T('免費', 'Free') + ' (' + (P.daily.pats || 0) + '/3) · 😊+15 XP+5</small></button>' +
-      '<button type="button" class="bkq-care" data-act="nick"><b>✏️ ' + T('改名', 'Rename') + '</b><small>' + T('幫寵物起個名', 'Name your pet') + '</small></button>' +
+      '<button type="button" class="bkq-care" data-act="nick"><b>✏️ ' + T('改名', 'Rename') + '</b><small>' + T('幫寵物建一個名', 'Name your pet') + '</small></button>' +
       '</div></div>' +
       '<div class="bkq-card" style="flex:1.1;min-width:270px"><div class="bkq-h">🧬 ' + T('進化路線', 'Evolution') + '</div>' +
-      '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center">' + [0, 1, 2].map(function (k) {
-        var lvReq = [1, PET_HATCH, PET_EVOLVE][k];
-        return (k ? '<span class="bkq-arrow">➜</span>' : '') + '<div class="bkq-tnode' + (stg >= k ? (stg === k ? ' me' : '') : ' lock') + '" style="width:96px"><img src="' + img(s.imgs[k]) + '" alt="">' + T(s.names[k][0], s.names[k][1]) + '<span class="lv">' + T('寵物 Lv', 'Pet Lv') + lvReq + '</span></div>';
+      '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center">' + [0, 1, 2, 3].map(function (k) {
+        var lvReq = [1, PET_HATCH, PET_EVOLVE, PET_AWAKEN][k];
+        return (k ? '<span class="bkq-arrow">➜</span>' : '') + '<div class="bkq-tnode' + (stg >= k ? (stg === k ? ' me' : '') : ' lock') + '" style="width:86px"><img src="' + img(s.imgs[k]) + '" alt="">' + T(s.names[k][0], s.names[k][1]) + '<span class="lv">' + T('Lv', 'Lv') + lvReq + '</span></div>';
       }).join('') + '</div>' +
-      '<p class="bkq-p" style="margin-top:12px">🐾 ' + T('每過一關寵物都會得到 XP；打低大佬送 🍎×2。牧師、森林祭司令寵物大得更快，森林祭司買食物仲半價！', 'Pets gain XP every stage; bosses give 🍎×2. Clerics and Druids raise pets faster, and Druids get half-price care!') + '</p>' +
-      crewBubble('poo', '記得每日返嚟摸下佢、餵下佢，元氣滿滿先打得贏大魔王㗎！', 'Come back daily to pat and feed it — a happy pet helps you beat bosses!') + '</div></div>';
+      '<p class="bkq-p" style="margin-top:12px">🐾 ' + T('每過一關寵物都會得到 XP；擊敗頭目送 🍎×2。牧師、森林祭司令寵物大得更快，森林祭司買食物還半價！', 'Pets gain XP every stage; bosses give 🍎×2. Clerics and Druids raise pets faster, and Druids get half-price care!') + '</p>' +
+      '<div class="bkq-h" style="margin-top:12px">🎒 ' + T('星靈拍檔隊伍（11 種可收服 · 點擊切換／星晶收服）', 'Star Companion Party (11 Tameable · Tap to Switch / Tame)') + '</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px;margin-bottom:10px">' +
+      Object.keys(PETS).map(function (sp) {
+        var ps = PETS[sp], owned = !!(P.pets && P.pets[sp]), active = P.pet.sp === sp;
+        var pt = owned ? P.pets[sp] : { sp: sp, lv: ps.wild ? 2 : 1, xp: 0 };
+        var st2 = petStage(pt);
+        return '<button type="button" class="bkq-care" data-switch-pet="' + sp + '" style="' + (active ? 'border-color:#10b981;background:#ecfdf5' : (!owned ? 'opacity:.85;background:#f8fafc' : '')) + '">' +
+          '<b>' + (ps.elem || '🐾') + ' ' + T(ps.zh, ps.en) + '</b>' +
+          '<small>' + (active ? '✅ ' + T('跟隨中', 'Following') : (owned ? '🔄 ' + T('切換 Lv' + pt.lv, 'Switch Lv' + pt.lv) : (ps.wild ? '🔮1 / 🪙50 ' + T('收服', 'Tame') : '🥚 50 🪙 ' + T('領養', 'Adopt')))) + '</small>' +
+          '<small style="font-size:10.5px;opacity:.85">' + T(ps.names[st2][0], ps.names[st2][1]) + '</small></button>';
+      }).join('') + '</div>' +
+      crewBubble('poo', '記得每日回來摸下他、餵下他，元氣滿滿先打得贏大魔王！', 'Come back daily to pat and feed it — a happy pet helps you beat bosses!') + '</div></div>';
     function bounce() {
       var por = body.querySelector('.bkq-por'); if (!por) return;
       if (por.__bk3dCtrl && por.__bk3dCtrl.react) por.__bk3dCtrl.react();
       por.classList.remove('bkq-hit'); void por.offsetWidth; por.classList.add('bkq-hit');
     }
+    body.querySelectorAll('[data-switch-pet]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var sp = btn.getAttribute('data-switch-pet');
+        if (!PETS[sp]) return;
+        P.pets = P.pets || {};
+        if (P.pets[sp]) {
+          P.pet = P.pets[sp];
+          save(); chips(); renderPet();
+          toast('🐾 ' + T('已切換拍檔：', 'Switched companion: ') + petName(P.pet));
+        } else {
+          var useCrystal = (P.crystals || 0) >= 1;
+          var price = 50;
+          if (!useCrystal && (P.coins || 0) < price) return toast(T('需要 1 顆 🔮星晶 或 50 🪙 金幣收服新拍檔！去野外收服戰或做練習賺取吧！', 'Need 1 🔮 Star Crystal or 50 🪙 coins to tame!'));
+          if (useCrystal) P.crystals--; else P.coins -= price;
+          var startLv = PETS[sp].wild ? 2 : 1;
+          var np = { sp: sp, lv: startLv, xp: 0, nick: '', hunger: 92, mood: 95, clean: 100, love: 1, lastDecay: Date.now() };
+          P.pets[sp] = np;
+          P.pet = np;
+          save(); chips(); renderPet();
+          try { window.dispatchEvent(new CustomEvent('bkq-updated')); } catch (e2) {}
+          toast('🔮 ' + T('成功收服星靈拍檔：', 'Tamed Star Companion: ') + T(PETS[sp].zh, PETS[sp].en) + '!');
+        }
+      });
+    });
     body.querySelectorAll('[data-act]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var a = btn.getAttribute('data-act');
@@ -1182,7 +1328,7 @@
           return;
         }
         if (a === 'pat') {
-          if ((P.daily.pats || 0) >= 3) return toast(T('今日摸夠 3 次喇，聽日再嚟 💗', 'Patted 3 times today — come back tomorrow 💗'));
+          if ((P.daily.pats || 0) >= 3) return toast(T('今天摸夠 3 次了，明天再來 💗', 'Patted 3 times today — come back tomorrow 💗'));
           P.daily.pats = (P.daily.pats || 0) + 1;
           P.daily.care++;
           pet.mood = clamp100(pet.mood + 15);
@@ -1192,7 +1338,7 @@
           return;
         }
         var cost = a === 'apple' ? (P.food > 0 ? 0 : pApple) : a === 'cake' ? pCake : a === 'play' ? pToy : pBath;
-        if (cost > P.coins) return toast(T('金幣唔夠，去闖關儲金幣啦！', 'Not enough coins — clear stages to earn more!'));
+        if (cost > P.coins) return toast(T('金幣不夠，去闖關累積金幣吧！', 'Not enough coins — clear stages to earn more!'));
         if (a === 'apple' && P.food > 0) P.food--; else P.coins -= cost;
         P.daily.care++;
         var pxp = 0, msg = '';
@@ -1232,11 +1378,11 @@
         '<div style="flex:1;min-width:200px"><div class="bkq-h" style="margin:0">' + esc(P.name) + ' · LV ' + P.lv + ' · ' + clsName(P.cls, P.lv >= LEGEND_LV) + '</div>' +
         '<div class="bkq-bar" style="margin:6px 0"><i style="width:' + Math.min(100, P.xp / xpNeed(P.lv) * 100) + '%"></i></div>' +
         '<div class="bkq-p" style="margin:0">XP ' + P.xp + ' / ' + xpNeed(P.lv) + ' · ⭐ ' + totalStars() + ' · 🪙 ' + P.coins + nextMilestone() + '</div></div></div>'
-        : '<div class="bkq-card" style="margin-bottom:14px"><div class="bkq-h">📊 ' + T('成長圖表', 'Growth Chart') + '</div><p class="bkq-p">' + T('未有角色？去「🗺️ 闖關」建立角色，答啱題目儲 XP 升級。', 'No hero yet? Create one in 🗺️ Quest and earn XP.') + '</p></div>') +
-      '<div class="bkq-card"><div class="bkq-h">📈 ' + T('等級路線（撳柱睇獎勵）', 'Level path (tap a bar)') + '</div>' +
-      '<p class="bkq-p">' + T('答啱儲 XP → LV UP。Lv5、Lv12 轉職，Lv20 成為傳說。', 'Earn XP → LV UP. Class change at Lv5 & Lv12, Legend at Lv20.') + '</p>' +
+        : '<div class="bkq-card" style="margin-bottom:14px"><div class="bkq-h">📊 ' + T('成長圖表', 'Growth Chart') + '</div><p class="bkq-p">' + T('未有角色？去「🗺️ 闖關」建立角色，答對題目累積 XP 升級。', 'No hero yet? Create one in 🗺️ Quest and earn XP.') + '</p></div>') +
+      '<div class="bkq-card"><div class="bkq-h">📈 ' + T('等級路線（按柱看獎勵）', 'Level path (tap a bar)') + '</div>' +
+      '<p class="bkq-p">' + T('答對累積 XP → LV UP。Lv5、Lv12 轉職，Lv20 成為傳說。', 'Earn XP → LV UP. Class change at Lv5 & Lv12, Legend at Lv20.') + '</p>' +
       '<div class="bkq-lvchart">' + bars + '</div><div style="height:22px"></div><div data-lvinfo class="bkq-skl" style="display:block"></div></div>' +
-      '<div class="bkq-card" style="margin-top:14px"><div class="bkq-h">🌳 ' + T('轉職表（撳角色睇技能）', 'Class tree (tap a class)') + '</div>' +
+      '<div class="bkq-card" style="margin-top:14px"><div class="bkq-h">🌳 ' + T('轉職表（按角色看技能）', 'Class tree (tap a class)') + '</div>' +
       '<div class="bkq-tree"><svg></svg>' + treeRows() + '</div><div data-clsinfo></div></div>' +
       '<div class="bkq-card" style="margin-top:14px"><div class="bkq-h">🐾 ' + T('寵物進化', 'Pet evolution') + '</div>' +
       Object.keys(PETS).map(function (k) {
@@ -1245,7 +1391,7 @@
           return (i ? '<span class="bkq-arrow">➜</span>' : '') + '<div class="bkq-tnode" style="width:80px"><img src="' + img(s.imgs[i]) + '" alt="">' + T(s.names[i][0], s.names[i][1]) + '<span class="lv">Lv' + [1, PET_HATCH, PET_EVOLVE][i] + '</span></div>';
         }).join('') + '<small style="color:#6b6390;flex:1;min-width:160px">' + T(s.bonus[0], s.bonus[1]) + '</small></div>';
       }).join('') + '</div>' +
-      '<div class="bkq-card" style="margin-top:14px"><div class="bkq-h">👾 ' + T('怪物與大魔王圖鑑（彩色原畫 · 撳 🔄 3D 可旋轉模型）', 'Enemies & Bosses Bestiary (Colorful Art · Tap 🔄 3D to spin)') + '</div>' +
+      '<div class="bkq-card" style="margin-top:14px"><div class="bkq-h">👾 ' + T('怪物與大魔王圖鑑（彩色原畫 · 按 🔄 3D 可旋轉模型）', 'Enemies & Bosses Bestiary (Colorful Art · Tap 🔄 3D to spin)') + '</div>' +
       '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px">' +
       GRADES.map(function (g) {
         return '<div style="text-align:center;background:#f8f5ff;border:1.5px solid #e4dcff;border-radius:14px;padding:8px">' +
@@ -1316,9 +1462,16 @@
   window.addEventListener('resize', function () { if (ov && !ov.classList.contains('hide') && tab === 'growth') drawTree(); });
 
   /* ---------- open / close ---------- */
-  function open(t) {
+  function open(t, gradeId) {
     build();
-    function go() { load(); show(t || 'quest'); }
+    function go() {
+      load();
+      show(t || 'quest');
+      if (gradeId && P && (t === 'quest' || !t) && GRADES.some(function (g) { return g.id === gradeId; })) {
+        renderMap(gradeId);
+        hydrate3DPortraits(body);
+      }
+    }
     try {
       if (window.BKMode && window.BKMode.ensure) window.BKMode.ensure('quest').then(go, go);
       else go();
@@ -1327,7 +1480,7 @@
     document.documentElement.style.overflow = 'hidden';
   }
   function close() {
-    if (battle && !confirm(T('離開呢關？今關進度唔會保存。', 'Leave this stage? Progress will be lost.'))) return;
+    if (battle && !confirm(T('離開這關？今關進度不會保存。', 'Leave this stage? Progress will be lost.'))) return;
     stopBattle();
     if (ov) ov.classList.add('hide');
     document.documentElement.style.overflow = '';
@@ -1365,20 +1518,20 @@
   // Rename all old labels across homepage, chat room quick chips, and world entry
   var RENAME = [
     ['立體闖關世界', '英文 RPG 闖關 × 寵物育成'], ['A WORLD IN 3D', 'ENGLISH RPG QUEST × PET RAISING'],
-    ['3D 圖片、可點擊嘅路線解說同成長圖表；吳SIR、屎屎人、Mimi 同 Bit 由頭傾到尾。', '由見習冒險者出發：答英文儲 XP、Lv5／Lv12 轉職、孵蛋養大寵物；吳SIR 同 Mimi 小助手帶你由新手打到大魔王。'],
+    ['3D 圖片、可點擊的路線解說和成長圖表；吳SIR、屎屎人、Mimi 和 Bit 由頭到尾陪你聊天。', '由見習冒險者出發：答英文累積 XP、Lv5／Lv12 轉職、孵蛋養大寵物；吳SIR 和 Mimi 小助手帶你由新手打到大魔王。'],
     ['3D art, clickable route and progress demos; Mr Ng, Poo Pal, Mimi and Bit chat with you all the way.', 'Start as an Apprentice: earn XP, change class at Lv5 & Lv12, hatch & raise your pet with Mr Ng and Mimi!'],
     ['闖關路線示意圖', '闖關'], ['LEARNING PATH DIAGRAM', 'QUEST'],
-    ['由生字、文法去到閱讀，一關一關升級，最後打大魔王。', '揀年級，用自己嘅角色闖關：答啱升級、轉職、養寵物，最後打大佬！'],
+    ['由生字、文法去到閱讀，一關一關升級，最後打大魔王。', '選年級，用自己的角色闖關：答對升級、轉職、養寵物，最後挑戰頭目！'],
     ['From new words to grammar to reading — climb one stage at a time, then face the boss.', 'Pick a grade and quest with your own hero: level up, change class, raise a pet, beat the boss!'],
     ['講解＋試玩（家長／學生）', '開始闖關（學生／家長）'], ['EXPLAIN + TRY (PARENTS / STUDENTS)', 'START QUEST (STUDENTS / PARENTS)'],
-    ['先去「講解＋試玩」睇路線，家長都可以陪住一齊睇。', '先去「闖關」建立你嘅冒險者同領養寵物蛋，家長可以陪住一齊玩！'],
-    ['先去「講解+試玩」睇路線，家長都可以陪住一齊睇。', '先去「闖關」建立你嘅冒險者同領養寵物蛋，家長可以陪住一齊玩！'],
-    ['想快啲睇升級效果？去「成長圖表」撳快速升關試玩。', '想去睇 Lv1–30 獎勵、轉職樹狀圖同寵物進化？打開「成長圖表」就一目了然！'],
+    ['先去「講解＋試玩」看路線，家長都可以陪著一起看。', '先去「闖關」建立你的冒險者和領養寵物蛋，家長可以陪著一起玩！'],
+    ['先去「講解+試玩」看路線，家長都可以陪著一起看。', '先去「闖關」建立你的冒險者和領養寵物蛋，家長可以陪著一起玩！'],
+    ['想快點看升級效果？去「成長圖表」按快速升關試玩。', '想去看 Lv1–30 獎勵、轉職樹狀圖和寵物進化？打開「成長圖表」就一目了然！'],
     ['成長快速升關', '成長圖表'], ['QUICK LEVEL-UP', 'GROWTH CHART'],
     ['講解＋試玩', '闖關'], ['講解+試玩', '闖關'], ['EXPLAIN + TRY', 'QUEST'],
     ['成長試玩', '成長圖表'], ['PROGRESS DEMO', 'GROWTH CHART'],
-    ['答啱儲 XP、拎星星，睇住自己一路升 LV。', '睇晒 Lv1–30 等級獎勵、轉職樹狀圖、技能同寵物進化。'],
-    ['揀年級同課題，題目每次隨機：Grammar／生字／Preposition／讀寫', 'P1–P6、F1–F3 每級 7 關：學字 → 文法 → 閱讀 → 打大佬（含轉職＋寵物育成）'],
+    ['答對累積 XP、拿星星，看著自己一路升 LV。', '看完 Lv1–30 等級獎勵、轉職樹狀圖、技能和寵物進化。'],
+    ['選年級和課題，題目每次隨機：Grammar／生字／Preposition／讀寫', 'P1–P6、F1–F3 每級 7 關：學字 → 文法 → 閱讀 → 挑戰頭目（含轉職＋寵物育成）'],
     ['Pick a grade and topic — fresh randomized questions: Grammar, Vocabulary, Prepositions, Reading & Writing', 'P1–P6, F1–F3, 7 stages each: Words → Grammar → Reading → Boss (Class Tree + Pet Care)']
   ];
   function renameIn(root) {
@@ -1420,14 +1573,62 @@
     return {
       name: P.name, cls: P.cls, clsName: clsName(P.cls, P.lv >= LEGEND_LV), lv: P.lv, legend: P.lv >= LEGEND_LV,
       heroKey: c.img, heroUrl: imgUrl(c.img),
-      petSp: P.pet.sp, petStage: stg, petKey: ps.imgs[stg], petUrl: imgUrl(ps.imgs[stg]), petName: petName(P.pet),
+      petSp: P.pet.sp, petStage: stg, petKey: ps.imgs[stg], petUrl: imgUrl(ps.imgs[stg]), petName: petName(P.pet), petLv: P.pet.lv || 1,
+      petHappy: petHappy(P.pet), petBonus: T(ps.bonus[0], ps.bonus[1]),
+      xp: P.xp || 0, xpNeed: xpNeed(P.lv), food: P.food || 0,
       coins: P.coins
     };
+  }
+
+  function calcPetBonuses(baseXp, baseCoins, basePetXp) {
+    if (!P || !P.pet) return { xp: baseXp, coins: baseCoins, petXp: basePetXp, tag: '' };
+    var stg = petStage(P.pet), sp = P.pet.sp;
+    var xpM = 1, coinM = 1, petM = 1, tags = [];
+    if (has(P, 'wisdom')) xpM += 0.15;
+    if (has(P, 'starluck')) coinM *= 2;
+    if (has(P, 'bless')) petM += 0.3;
+    if (has(P, 'nature')) petM *= 2;
+    if (stg >= 1 && sp === 'bird') { xpM += (stg >= 2 ? 0.2 : 0.1); tags.push('🐦+' + (stg >= 2 ? '20' : '10') + '%XP'); }
+    if (stg >= 1 && sp === 'cat') { coinM += (stg >= 2 ? 0.4 : 0.2); tags.push('🦁+' + (stg >= 2 ? '40' : '20') + '%🪙'); }
+    if (stg >= 1 && sp === 'dragon') { tags.push('🐉' + T('火龍連攜', 'Dragon Assist')); }
+    if (petHappy(P.pet)) { xpM += 0.1; coinM += 0.1; tags.push('✨+10%'); }
+    return {
+      xp: Math.max(0, Math.round((baseXp || 0) * xpM)),
+      coins: Math.max(0, Math.round((baseCoins || 0) * coinM)),
+      petXp: Math.max(0, Math.round((basePetXp || 0) * petM)),
+      tag: tags.join(' ')
+    };
+  }
+
+  function grantSilent(opts) {
+    opts = opts || {};
+    load();
+    if (!P) {
+      var cur = { xp: 0, coins: 0, petXp: 0 };
+      try { cur = JSON.parse(localStorage.getItem(PEND_KEY) || 'null') || cur; } catch (e) {}
+      cur.xp += Math.max(0, Math.round(opts.xp || 0));
+      cur.coins += Math.max(0, Math.round(opts.coins || 0));
+      cur.petXp += Math.max(0, Math.round(opts.petXp || 0));
+      try { localStorage.setItem(PEND_KEY, JSON.stringify(cur)); } catch (e) {}
+      return { pending: true, xp: opts.xp || 0, coins: opts.coins || 0, petXp: opts.petXp || 0 };
+    }
+    ensureNurture();
+    var b = calcPetBonuses(opts.xp || 0, opts.coins || 0, opts.petXp || 0);
+    P.coins += b.coins;
+    if (opts.food) P.food = (P.food || 0) + Math.max(0, Math.round(opts.food));
+    if (opts.rightInc) P.daily.right = (P.daily.right || 0) + opts.rightInc;
+    if (opts.clearInc) P.daily.clears = (P.daily.clears || 0) + opts.clearInc;
+    var ups = addXp(b.xp), evo = addPetXp(b.petXp);
+    save();
+    refreshTrainPill();
+    refreshPetDockUI();
+    try { window.dispatchEvent(new CustomEvent('bkq-updated')); } catch (e) {}
+    return { lv: P.lv, petLv: P.pet ? P.pet.lv : 1, ups: ups, evo: evo, xp: b.xp, coins: b.coins, petXp: b.petXp, tag: b.tag };
   }
   function showRewardBanner(title, detail, goTab) {
     var old = document.querySelector('.bkq-banner'); if (old) old.remove();
     var info = avatarInfo();
-    var b = document.createElement('div'); b.className = 'bkq-banner';
+    var b = document.createElement('div'); b.className = 'bkq-banner'; b.setAttribute('data-notr', '1');
     b.innerHTML = (info ? '<img src="' + info.heroUrl + '" alt="">' : '<span style="font-size:28px">⚔️</span>') +
       '<div class="bt"><b>' + esc(title) + '</b>' + esc(detail) + '</div>' +
       '<button type="button">' + (info ? T('🐾 養寵物', '🐾 Pet Care') : T('✨ 建角色', '✨ Create Hero')) + '</button>';
@@ -1450,12 +1651,17 @@
       return { pending: true, xp: xp, coins: coins, petXp: pxp };
     }
     ensureNurture();
+    var b2 = calcPetBonuses(xp, coins, pxp);
+    xp = b2.xp; coins = b2.coins; pxp = b2.petXp;
+    if (opts.food) P.food = (P.food || 0) + Math.max(0, Math.round(opts.food));
     P.coins += coins;
     var ups = addXp(xp), evo = addPetXp(pxp);
     save();
     if (ov && !ov.classList.contains('hide')) chips();
     refreshTrainPill();
-    var extra = (ups.length ? ' · 🎉 LV ' + P.lv + '!' : '') + (evo ? ' · 🌟 ' + T('寵物進化！', 'Pet evolved!') : '');
+    refreshPetDockUI();
+    try { window.dispatchEvent(new CustomEvent('bkq-updated')); } catch (e) {}
+    var extra = (opts.food ? ' · 🍎+' + opts.food : '') + (ups.length ? ' · 🎉 LV ' + P.lv + '!' : '') + (evo ? ' · 🌟 ' + T('寵物進化！', 'Pet evolved!') : '');
     showRewardBanner('⚔️ ' + src + T('獎勵', ' Reward'), '+' + xp + ' XP · +' + coins + ' 🪙 · 🐾 +' + pxp + extra, 'pet');
     return { lv: P.lv, ups: ups, evo: evo, xp: xp, coins: coins, petXp: pxp };
   }
@@ -1491,7 +1697,8 @@
       trainPill = document.createElement('button');
       trainPill.type = 'button';
       trainPill.className = 'bkq-trainpill';
-      trainPill.title = T('冒險者訓練場：完成練習會賺取 RPG XP 同金幣，撳呢度去寵物育成屋／主線闖關', 'Training Ground: earn RPG XP & coins here — tap for Pet Care / Quest');
+      trainPill.setAttribute('data-notr', '1');
+      trainPill.title = T('冒險者訓練場：完成練習會賺取 RPG XP 和金幣，按這裡去寵物育成屋／主線闖關', 'Training Ground: earn RPG XP & coins here — tap for Pet Care / Quest');
       trainPill.addEventListener('click', function () { open(avatarInfo() ? 'pet' : 'quest'); });
       document.body.appendChild(trainPill);
       refreshTrainPill();
@@ -1500,9 +1707,403 @@
   window.addEventListener('load', hookTrainingGround);
   setTimeout(hookTrainingGround, 800);
 
+  /* =====================================================================
+   * UNIFIED 3D MAIN STREAM PATH & UNIVERSAL 3D PET COMPANION DOCK
+   * ===================================================================== */
+  var GRADE_EXERCISES = {
+    P1: [['p1-ex1', 'P1 Exercise 1', 'english/p1-ex1/', 'p1ex1_records_v1'], ['p1-ex2', 'P1 Exercise 2', 'english/p1-ex2/', 'p1ex2_records_v1'], ['p1-ex3', 'P1 Exercise 3', 'english/p1-ex3/', 'p1ex3_records_v1']],
+    P2: [['p2-ex1', 'P2 Exercise 1', 'english/p2-ex1/', 'p2ex1_records_v1'], ['p2-ex2', 'P2 Exercise 2', 'english/p2-ex2/', 'p2ex2_records_v1'], ['p2-ex3', 'P2 Exercise 3', 'english/p2-ex3/', 'p2ex3_records_v1']],
+    P3: [['p3-ex1', 'P3 Exercise 1', 'english/p3-ex1/', 'p3ex1_records_v1'], ['p3-ex2', 'P3 Exercise 2', 'english/p3-ex2/', 'p3ex2_records_v1'], ['p3-ex3', 'P3 Exercise 3', 'english/p3-ex3/', 'p3ex3_records_v1']],
+    P4: [['p4-ex1', 'P4 Exercise 1', 'english/p4-ex1/', 'p4ex1_records_v1'], ['p4-ex2', 'P4 Exercise 2', 'english/p4-ex2/', 'p4ex2_records_v1'], ['p4-ex3', 'P4 Exercise 3', 'english/p4-ex3/', 'p4ex3_records_v1'], ['p4-eto-exam1', 'P4 Exam 1', 'english/p4-eto-exam1/', 'p4eto_records_v1']],
+    P5: [['p5-ex1', 'P5 Exercise 1', 'english/p5-ex1/', 'p5ex1_records_v1'], ['p5-ex2', 'P5 Exercise 2', 'english/p5-ex2/', 'p5ex2_records_v1'], ['p5-ex3', 'P5 Exercise 3', 'english/p5-ex3/', 'p5ex3_records_v1'], ['p5-oxford-ready-exam1', 'P5 Oxford Exam 1', 'english/p5-oxford-ready-exam1/', 'p5oxr_records_v1']],
+    P6: [['p6-ex1', 'P6 Exercise 1', 'english/p6-ex1/', 'p6ex1_records_v1'], ['p6-ex2', 'P6 Exercise 2', 'english/p6-ex2/', 'p6ex2_records_v1'], ['p6-ex3', 'P6 Exercise 3', 'english/p6-ex3/', 'p6ex3_records_v1'], ['p6-oxford-ready-exam1', 'P6 Oxford Exam 1', 'english/p6-oxford-ready-exam1/', 'p6oxr_records_v1'], ['p6-living-oxford-exam1', 'P6 Living Exam 1', 'english/p6-living-oxford-exam1/', 'p6lvo_records_v1']],
+    F1: [['f1-ex1', 'F1 Exercise 1', 'secondary/f1-ex1/', 'f1ex1_records_v1'], ['f1-ex2', 'F1 Exercise 2', 'secondary/f1-ex2/', 'f1ex2_records_v1']],
+    F2: [['f2-ex1', 'F2 Exercise 1', 'secondary/f2-ex1/', 'f2ex1_records_v1'], ['f2-ex2', 'F2 Exercise 2', 'secondary/f2-ex2/', 'f2ex2_records_v1']],
+    F3: [['f3-ex1', 'F3 Exercise 1', 'secondary/f3-ex1/', 'f3ex1_records_v1'], ['f3-ex2', 'F3 Exercise 2', 'secondary/f3-ex2/', 'f3ex2_records_v1']]
+  };
+
+  function readExProgress(recKey) {
+    if (!recKey) return { stars: 0, done: 0 };
+    try {
+      var raw = JSON.parse(localStorage.getItem(recKey) || 'null');
+      if (!raw || typeof raw !== 'object') return { stars: 0, done: 0 };
+      var stu = '';
+      try { stu = localStorage.getItem('bkmode_name_v1') || localStorage.getItem(recKey.replace('records_v1', 'current_student')) || ''; } catch (e2) {}
+      var map = raw.students || raw;
+      var me = (stu && map[stu]) ? map[stu] : null;
+      if (!me) {
+        var ks = Object.keys(map);
+        for (var i = 0; i < ks.length; i++) {
+          if (map[ks[i]] && typeof map[ks[i]] === 'object' && (map[ks[i]].stars != null || map[ks[i]].done != null)) { me = map[ks[i]]; break; }
+        }
+      }
+      return me ? { stars: me.stars || 0, done: me.done || 0 } : { stars: 0, done: 0 };
+    } catch (e) { return { stars: 0, done: 0 }; }
+  }
+
+  function quickAdopt(sp) {
+    var nm = '';
+    try { nm = localStorage.getItem('bkmode_name_v1') || ''; } catch (e) {}
+    if (!nm) nm = T('小小冒險者', 'Young Hero');
+    var pend = takePending();
+    P = {
+      name: nm.slice(0, 12), cls: 'apprentice', lv: 1, xp: 0, coins: 25, food: 2,
+      pet: { sp: sp || 'dragon', lv: 1, xp: 0, nick: '', hunger: 90, mood: 90, clean: 100, love: 0, lastDecay: Date.now() },
+      pets: {}, grades: {}
+    };
+    P.pets[P.pet.sp] = P.pet;
+    if (pend) { P.coins += pend.coins || 0; addXp(pend.xp || 0); addPetXp(pend.petXp || 0); }
+    ensureNurture();
+    save();
+    refreshTrainPill();
+    refreshPetDockUI();
+    try { window.dispatchEvent(new CustomEvent('bkq-updated')); } catch (e) {}
+    return P;
+  }
+
+  function injectStreamCss() {
+    if (document.getElementById('bkq-stream-css')) return;
+    var st = document.createElement('style');
+    st.id = 'bkq-stream-css';
+    st.textContent = [
+      '.bkms-box{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(245,240,255,.94)),url("' + BASE + 'bg-battle-3d.jpg") center/cover no-repeat;border:2.5px solid #d8ccff;border-radius:26px;padding:20px;margin-bottom:22px;box-shadow:0 10px 0 #d5c8fa,0 20px 42px rgba(45,25,100,.18)}',
+      '.bkms-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}',
+      '.bkms-title{font-size:clamp(20px,3.8vw,25px);font-weight:900;color:#2b2348;margin:0;text-shadow:0 2px 0 #fff}',
+      '.bkms-sub{font-size:13.5px;color:#5c5480;margin-top:3px;font-weight:600}',
+      '.bkms-grades{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}',
+      '.bkms-g{border:2px solid #dfd8fa;background:#fff;color:#4c1d95;border-radius:999px;padding:6px 13px;font-weight:900;font-size:12.5px;cursor:pointer;box-shadow:0 3px 0 #dfd8fa;transition:transform .1s}',
+      '.bkms-g:hover{transform:translateY(-1px)}',
+      '.bkms-g.on{background:linear-gradient(180deg,#34d399,#059669);color:#fff;border-color:#047857;box-shadow:0 3px 0 #047857}',
+      '.bkms-g.house{background:linear-gradient(180deg,#fbbf24,#d97706);color:#fff;border-color:#b45309;box-shadow:0 3px 0 #b45309}',
+      '.bkms-g.rpg{background:linear-gradient(180deg,#a78bfa,#6d28d9);color:#fff;border-color:#5b21b6;box-shadow:0 3px 0 #5b21b6}',
+      '.bkms-hero-bar{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(236,253,245,.94));border:2px solid #c4b5fd;border-radius:20px;padding:12px 14px;margin-bottom:18px;flex-wrap:wrap;box-shadow:0 6px 0 #ddd3ff}',
+      '.bkms-3d-slot{width:92px;height:92px;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fff,#e9d5ff);border:2px solid #c4b5fd;flex:0 0 auto;cursor:pointer;box-shadow:inset 0 2px 6px rgba(109,40,217,.12)}',
+      '.bkms-xp{height:10px;background:#e5e0f8;border-radius:999px;overflow:hidden;margin-top:6px;max-width:260px}',
+      '.bkms-xp i{display:block;height:100%;background:linear-gradient(90deg,#10b981,#8b5cf6);border-radius:999px}',
+      '.bkms-path{display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 0 4px;perspective:900px}',
+      '.bkms-bridge{width:4px;height:20px;background:repeating-linear-gradient(180deg,#a78bfa 0 6px,transparent 6px 11px);border-radius:4px}',
+      '.bkms-node{display:flex;align-items:center;gap:14px;width:min(480px,100%);background:linear-gradient(180deg,#ffffff,#f8f5ff);border:2.5px solid #d8ccff;border-radius:22px;padding:13px 16px;text-decoration:none;color:#2b2348;box-shadow:0 8px 0 #cfc2fa,0 14px 24px rgba(45,25,100,.13);transition:transform .14s,box-shadow .14s;cursor:pointer;position:relative;font-family:inherit}',
+      '.bkms-node:hover{transform:translateY(-3px) scale(1.01)}',
+      '.bkms-node.shift-l{transform:translateX(-24px)}.bkms-node.shift-l:hover{transform:translateX(-24px) translateY(-3px)}',
+      '.bkms-node.shift-r{transform:translateX(24px)}.bkms-node.shift-r:hover{transform:translateX(24px) translateY(-3px)}',
+      '.bkms-node.active{border-color:#10b981;background:linear-gradient(135deg,#ecfdf5,#ffffff);box-shadow:0 8px 0 #059669,0 16px 28px rgba(16,185,129,.24)}',
+      '.bkms-node.done{border-color:#6ee7b7;background:linear-gradient(135deg,#f0fdf4,#ffffff)}',
+      '.bkms-node.boss{border-color:#f59e0b;background:linear-gradient(135deg,#fffbeb,#fef3c7);box-shadow:0 8px 0 #d97706,0 16px 28px rgba(245,158,11,.24)}',
+      '.bkms-here{position:absolute;top:-13px;left:18px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-size:11px;font-weight:900;padding:2px 10px;border-radius:999px;box-shadow:0 3px 8px rgba(5,150,105,.35);animation:bkmsBob 1.6s ease-in-out infinite}',
+      '@keyframes bkmsBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}',
+      '.bkms-ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(160deg,#ede9fe,#ddd6fe);box-shadow:0 4px 0 #c4b5fd;flex:0 0 auto;overflow:hidden}',
+      '.bkms-node.active .bkms-ic{background:linear-gradient(160deg,#34d399,#059669);color:#fff;box-shadow:0 4px 0 #047857}',
+      '.bkms-node.boss .bkms-ic{width:64px;height:64px;background:radial-gradient(circle,#fef3c7,#f59e0b);box-shadow:0 4px 0 #b45309}',
+      '.bkms-stars{font-size:12px;font-weight:900;color:#d97706;margin-top:2px}',
+      '.bkms-go{margin-left:auto;background:linear-gradient(180deg,#34d399,#059669);color:#fff;font-weight:900;font-size:12.5px;padding:7px 14px;border-radius:12px;box-shadow:0 3px 0 #047857;white-space:nowrap}',
+      '.bkms-node.boss .bkms-go{background:linear-gradient(180deg,#fbbf24,#d97706);box-shadow:0 3px 0 #b45309}',
+      '.bkms-eggs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;margin-top:8px}',
+      '.bkms-egg{border:2.5px solid #d8ccff;border-radius:18px;padding:12px 10px;background:#fff;cursor:pointer;text-align:center;font-family:inherit;box-shadow:0 6px 0 #ddd3ff;transition:transform .14s}',
+      '.bkms-egg:hover{transform:translateY(-4px);border-color:#10b981;background:#ecfdf5;box-shadow:0 6px 0 #10b981}',
+      '.bkms-egg-3d{width:88px;height:88px;margin:0 auto 6px;border-radius:16px;overflow:hidden;background:radial-gradient(circle,#fff,#f3e8ff)}',
+      '.bkq-petdock{position:fixed;left:14px;bottom:14px;z-index:94;display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.96);border:2.5px solid #c4b5fd;border-radius:999px;padding:5px 14px 5px 6px;box-shadow:0 6px 0 #c4b5fd,0 12px 26px rgba(45,25,100,.24);cursor:pointer;font-family:inherit;color:#2b2348;transition:transform .14s}',
+      '.bkq-petdock:hover{transform:translateY(-2px)}',
+      '.bkq-petdock-3d{width:50px;height:50px;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#fff,#ede9fe);border:2px solid #a78bfa;flex:0 0 auto}',
+      '.bkq-dock-bub{position:fixed;left:16px;bottom:82px;z-index:95;background:#fff;color:#2b2348;border:2px solid #a78bfa;border-radius:16px;padding:8px 13px;font-size:12.5px;font-weight:800;box-shadow:0 8px 20px rgba(45,25,100,.2);max-width:250px;pointer-events:none;transition:opacity .25s,transform .25s}',
+      '.bkq-dock-bub.hide{opacity:0;transform:translateY(8px)}',
+      '@media(max-width:560px){.bkms-node.shift-l,.bkms-node.shift-r{transform:none}.bkms-eggs{grid-template-columns:1fr}}'
+    ].join('');
+    (document.head || document.body).appendChild(st);
+  }
+
+  function mountMainStream(hostEl) {
+    if (!hostEl) return;
+    injectStreamCss();
+    load();
+    var selGrade = 'P1';
+    try {
+      var sg = (localStorage.getItem('bkmode_grade_v1') || localStorage.getItem('bkms_grade_v1') || 'P1').toUpperCase();
+      if (GRADE_EXERCISES[sg]) selGrade = sg;
+    } catch (e) {}
+
+    function draw() {
+      load();
+      var info = avatarInfo();
+      var exs = GRADE_EXERCISES[selGrade] || GRADE_EXERCISES.P1;
+      var gd = P ? gradeData(selGrade) : { stars: [] };
+      var rpgCleared = (gd.stars || []).filter(function (s) { return s > 0; }).length;
+      var rpgStars = (gd.stars || []).reduce(function (a, b) { return a + (b || 0); }, 0);
+
+      var gradeBar = Object.keys(GRADE_EXERCISES).map(function (g) {
+        return '<button type="button" class="bkms-g' + (g === selGrade ? ' on' : '') + '" data-mg="' + g + '">' + g + '</button>';
+      }).join('');
+
+      var heroArea = '';
+      if (info) {
+        var xpPct = Math.min(100, Math.round((info.xp / Math.max(1, info.xpNeed)) * 100));
+        heroArea = '<div class="bkms-hero-bar">' +
+          '<div class="bkms-3d-slot" id="bkmsHero3d" title="' + T('3D 英雄（可拖動旋轉）', '3D Hero (drag to spin)') + '"></div>' +
+          '<div class="bkms-3d-slot" id="bkmsPet3d" title="' + T('3D 寵物（點擊打開育成屋）', '3D Pet (tap for Pet Care)') + '"></div>' +
+          '<div style="flex:1;min-width:180px">' +
+          '<b style="font-size:16.5px">' + esc(info.name) + ' · LV ' + info.lv + ' ' + esc(info.clsName) + '</b>' +
+          '<div style="font-size:13px;color:#4c1d95;font-weight:700;margin-top:2px">🐾 ' + esc(info.petName) + ' (Lv ' + info.petLv + ') · 🪙 ' + info.coins + ' · 🍎 ' + info.food + ' · ⭐ ' + totalStars() + '</div>' +
+          '<div style="font-size:11.5px;color:#059669;font-weight:800;margin-top:2px">✨ ' + esc(info.petBonus) + (info.petHappy ? ' · ' + T('元氣滿滿 +10%', 'Happy +10%') : '') + '</div>' +
+          '<div class="bkms-xp"><i style="width:' + xpPct + '%"></i></div>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+          '<button type="button" class="bkms-g on" data-ms-open="pet">🐾 ' + T('3D 養寵物', '3D Pet Care') + '</button>' +
+          '<button type="button" class="bkms-g house" data-ms-house>🏠 ' + T('3D 建屋島', '3D House Island') + '</button>' +
+          '<button type="button" class="bkms-g rpg" data-ms-grade="' + selGrade + '">⚔️ ' + T('RPG 闖關', 'RPG Quest') + '</button>' +
+          '</div></div>';
+      } else {
+        heroArea = '<div class="bkms-hero-bar" style="flex-direction:column;align-items:stretch">' +
+          '<div style="font-weight:900;font-size:15.5px;color:#4c1d95">🥚 ' + T('1 秒選你的第一隻 3D 拍檔寵物！他會陪你做完中小學練習、打怪、建屋和做功課：', 'Pick your first 3D Pet companion in 1 tap — bring it into every exercise, battle, 3D house & homework!') + '</div>' +
+          '<div class="bkms-eggs">' +
+          Object.keys(PETS).map(function (sp) {
+            var ps = PETS[sp];
+            return '<button type="button" class="bkms-egg" data-quick-egg="' + sp + '"><div class="bkms-egg-3d" data-egg-3d="' + sp + '"></div><b style="font-size:15px">' + T(ps.zh, ps.en) + '</b><div style="font-size:11.5px;color:#059669;font-weight:800;margin-top:2px">' + T(ps.bonus[0], ps.bonus[1]) + '</div></button>';
+          }).join('') + '</div></div>';
+      }
+
+      var nodes = [
+        {
+          kind: 'rpg',
+          icon: '🔥',
+          title: T('每日 3D RPG 熱身 · ' + selGrade, 'Daily 3D RPG Warm-up · ' + selGrade),
+          sub: T('3D 浮空島戰鬥：學字 → 文法 → 閱讀（已過 ' + rpgCleared + '/7 關）', '3D Sky-Island Battle: Words → Grammar → Reading (' + rpgCleared + '/7 cleared)'),
+          starsTxt: rpgStars > 0 ? ('⭐ ' + rpgStars + ' / 21') : '',
+          done: rpgCleared > 0
+        }
+      ];
+      exs.forEach(function (ex) {
+        var pr = readExProgress(ex[3]);
+        var isExam = /exam/i.test(ex[0]);
+        nodes.push({
+          kind: 'link',
+          href: ex[2],
+          icon: isExam ? '🏆' : '📘',
+          title: ex[1],
+          sub: T('實時 3D 英雄＋寵物協同打怪 · 答對即出招升 LV', 'Live 3D Hero + Pet co-op arena · Attack & level up as you answer'),
+          starsTxt: pr.stars > 0 ? ('⭐ ' + pr.stars + ' · ' + T('已完成 ', 'Cleared ') + pr.done + T(' 關', ' stages')) : '',
+          done: pr.done > 0
+        });
+      });
+      var bossDone = !!((gd.stars || [])[6] > 0);
+      nodes.push({
+        kind: 'rpg',
+        boss: true,
+        icon: '👑',
+        title: T(selGrade + ' 年級 3D 大魔王 Boss', selGrade + ' Grade 3D Boss'),
+        sub: T('挑戰 3D 守關大魔王，贏取 🍎×2 和大量寵物進化 XP！', 'Challenge the 3D Grade Boss for 🍎×2 & massive Pet Evolution XP!'),
+        starsTxt: bossDone ? ('👑 ⭐ ' + gd.stars[6] + '/3 ' + T('已擊敗！', 'Defeated!')) : '',
+        done: bossDone
+      });
+
+      // Highlight first uncompleted node as active ("YOU ARE HERE")
+      var activeIdx = 0;
+      for (var ni = 0; ni < nodes.length; ni++) {
+        if (!nodes[ni].done) { activeIdx = ni; break; }
+        activeIdx = ni;
+      }
+      nodes[activeIdx].active = true;
+
+      var pathHtml = '<div class="bkms-path">' + nodes.map(function (nd, i) {
+        var shift = i % 3 === 1 ? ' shift-l' : (i % 3 === 2 ? ' shift-r' : '');
+        var cls = 'bkms-node' + shift + (nd.active ? ' active' : (nd.done ? ' done' : '')) + (nd.boss ? ' boss' : '');
+        var hereBadge = nd.active ? '<span class="bkms-here">📍 ' + T('目前進度 · 出發！', 'CURRENT · LET\'S GO!') + '</span>' : '';
+        var starLine = nd.starsTxt ? '<div class="bkms-stars">' + esc(nd.starsTxt) + '</div>' : '';
+        var icHtml = nd.boss ? '<div class="bkms-ic" id="bkmsBoss3d">👑</div>' : '<div class="bkms-ic">' + nd.icon + '</div>';
+        var bridge = i > 0 ? '<div class="bkms-bridge"></div>' : '';
+        if (nd.kind === 'link') {
+          return bridge + '<a class="' + cls + '" href="' + nd.href + '">' + hereBadge + icHtml + '<div style="flex:1">' + '<b>' + esc(nd.title) + '</b><div style="font-size:12px;color:#5c5480">' + esc(nd.sub) + '</div>' + starLine + '</div><span class="bkms-go">3D PLAY ➜</span></a>';
+        }
+        return bridge + '<button type="button" class="' + cls + '" data-ms-grade="' + selGrade + '">' + hereBadge + icHtml + '<div style="flex:1;text-align:left"><b>' + esc(nd.title) + '</b><div style="font-size:12px;color:#5c5480">' + esc(nd.sub) + '</div>' + starLine + '</div><span class="bkms-go">' + (nd.boss ? '3D BOSS ⚔️' : '3D START ▶') + '</span></button>';
+      }).join('') + '</div>';
+
+      hostEl.innerHTML = '<div class="bkms-box">' +
+        '<div class="bkms-head"><div><h2 class="bkms-title">🗺️ ' + T('3D 主線冒險路線 · Main Stream Path', '3D Main Stream Adventure Path') + '</h2>' +
+        '<div class="bkms-sub">' + T('每日 3D RPG ＋ 中小學分級練習一條龍升級，賺取金幣去 3D 浮空島建屋和養大寵物！', 'Daily 3D RPG + Graded P1–F3 Exercises in one stream — earn coins to build your 3D House Island & evolve pets!') + '</div></div></div>' +
+        '<div class="bkms-grades">' + gradeBar + '</div>' + heroArea + pathHtml + '</div>';
+
+      hostEl.querySelectorAll('[data-mg]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          selGrade = b.getAttribute('data-mg');
+          try { localStorage.setItem('bkms_grade_v1', selGrade); } catch (e) {}
+          draw();
+        });
+      });
+      hostEl.querySelectorAll('[data-quick-egg]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          quickAdopt(b.getAttribute('data-quick-egg'));
+          draw();
+        });
+      });
+      hostEl.querySelectorAll('[data-ms-open]').forEach(function (b) {
+        b.addEventListener('click', function () { open(b.getAttribute('data-ms-open')); });
+      });
+      hostEl.querySelectorAll('[data-ms-grade]').forEach(function (b) {
+        b.addEventListener('click', function () { open('quest', b.getAttribute('data-ms-grade')); });
+      });
+      var houseBtn = hostEl.querySelector('[data-ms-house]');
+      if (houseBtn) {
+        houseBtn.addEventListener('click', function () {
+          if (window.BKWorld && window.BKWorld.open) {
+            window.BKWorld.open();
+            if (window.BKWorld.tab) setTimeout(function () { window.BKWorld.tab('build'); }, 60);
+          }
+        });
+      }
+
+      ensureQuest3D(function (Q3D) {
+        if (info) {
+          var hEl = hostEl.querySelector('#bkmsHero3d');
+          var pEl = hostEl.querySelector('#bkmsPet3d');
+          if (hEl) {
+            Q3D.mountPortrait(hEl, { kind: 'hero', cls: info.cls, legend: info.legend, width: 92, height: 92 });
+            hEl.addEventListener('click', function () { open('hero'); });
+          }
+          if (pEl) {
+            Q3D.mountPortrait(pEl, { kind: 'pet', species: info.petSp, stage: info.petStage, width: 92, height: 92 });
+            pEl.addEventListener('click', function () { open('pet'); });
+          }
+        } else {
+          hostEl.querySelectorAll('[data-egg-3d]').forEach(function (slot) {
+            Q3D.mountPortrait(slot, { kind: 'pet', species: slot.getAttribute('data-egg-3d'), stage: 1, width: 88, height: 88 });
+          });
+        }
+        var bossEl = hostEl.querySelector('#bkmsBoss3d');
+        if (bossEl) {
+          Q3D.mountPortrait(bossEl, { kind: 'enemy', isBoss: true, gradeId: selGrade, width: 64, height: 64 });
+        }
+      });
+    }
+
+    draw();
+    window.addEventListener('bkq-updated', draw);
+    pullCloudSave(function (updated) { if (updated) draw(); });
+  }
+
+  var dockRefreshFn = null, dockBubbleTimer = null;
+  function refreshPetDockUI() { if (dockRefreshFn) dockRefreshFn(); }
+
+  function petCheer(zh, en) {
+    injectStreamCss();
+    var dock = document.getElementById('bkqPetDock');
+    if (!dock) { mountPetDock(); dock = document.getElementById('bkqPetDock'); }
+    var slot = document.getElementById('bkqDock3d');
+    if (slot && slot.__bkReact) slot.__bkReact();
+    var bub = document.getElementById('bkqDockBubble');
+    if (!bub) {
+      bub = document.createElement('div');
+      bub.id = 'bkqDockBubble';
+      bub.className = 'bkq-dock-bub hide';
+      bub.setAttribute('data-notr', '1');
+      document.body.appendChild(bub);
+    }
+    bub.textContent = T(zh, en || zh);
+    bub.classList.remove('hide');
+    clearTimeout(dockBubbleTimer);
+    dockBubbleTimer = setTimeout(function () { bub.classList.add('hide'); }, 3600);
+  }
+
+  function mountPetDock() {
+    if (document.getElementById('bkqPetDock')) return;
+    injectStreamCss();
+    load();
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'bkqPetDock';
+    btn.className = 'bkq-petdock';
+    btn.setAttribute('data-notr', '1');
+    var lastDockSig = '';
+    function refreshDock() {
+      load();
+      var info = avatarInfo();
+      if (info) {
+        var sig = info.petSp + ':' + info.petStage;
+        var txtOnly = btn.querySelector('[data-dock-txt]');
+        if (sig === lastDockSig && txtOnly) {
+          txtOnly.innerHTML = '<b style="font-size:12.5px;display:block">🐾 ' + esc(info.petName) + '</b>' +
+            '<small style="font-size:11px;color:#6b5fa8;font-weight:700">LV ' + info.petLv + ' · 🪙 ' + info.coins + (info.petHappy ? ' · ✨' : '') + '</small>';
+          return;
+        }
+        lastDockSig = sig;
+        btn.innerHTML = '<div class="bkq-petdock-3d" id="bkqDock3d"></div>' +
+          '<div data-dock-txt style="text-align:left;line-height:1.25"><b style="font-size:12.5px;display:block">🐾 ' + esc(info.petName) + '</b>' +
+          '<small style="font-size:11px;color:#6b5fa8;font-weight:700">LV ' + info.petLv + ' · 🪙 ' + info.coins + (info.petHappy ? ' · ✨' : '') + '</small></div>';
+        ensureQuest3D(function (Q3D) {
+          var slot = btn.querySelector('#bkqDock3d');
+          if (slot) Q3D.mountPortrait(slot, { kind: 'pet', species: info.petSp, stage: info.petStage, width: 50, height: 50 });
+        });
+      } else {
+        lastDockSig = '';
+        btn.innerHTML = '<div class="bkq-petdock-3d" id="bkqDock3d"></div><div style="text-align:left;line-height:1.25"><b style="font-size:12.5px;display:block">' + T('領養 3D 寵物', 'Adopt 3D Pet') + '</b><small style="font-size:11px;color:#6b5fa8">' + T('按這裡孵化', 'Tap to hatch') + '</small></div>';
+        ensureQuest3D(function (Q3D) {
+          var slot = btn.querySelector('#bkqDock3d');
+          if (slot) Q3D.mountPortrait(slot, { kind: 'pet', species: 'dragon', stage: 0, width: 50, height: 50 });
+        });
+      }
+    }
+    dockRefreshFn = refreshDock;
+    btn.addEventListener('click', function () {
+      load();
+      open(P ? 'pet' : 'quest');
+    });
+    document.body.appendChild(btn);
+    refreshDock();
+    pullCloudSave(function (updated) { if (updated) refreshDock(); });
+  }
+
+  function tameSpecies(sp, setAsActive) {
+    load();
+    if (!PETS[sp]) return null;
+    if (!P) quickAdopt(PETS[sp].wild ? 'dragon' : sp);
+    ensureNurture();
+    P.pets = P.pets || {};
+    var already = !!P.pets[sp];
+    if (!already) {
+      P.pets[sp] = { sp: sp, lv: PETS[sp].wild ? 2 : 1, xp: 0, nick: '', hunger: 95, mood: 95, clean: 100, love: 2, lastDecay: Date.now() };
+    } else {
+      P.pets[sp].xp = (P.pets[sp].xp || 0) + 25;
+      while (P.pets[sp].lv < PET_MAX && P.pets[sp].xp >= petNeed(P.pets[sp].lv)) {
+        P.pets[sp].xp -= petNeed(P.pets[sp].lv);
+        P.pets[sp].lv++;
+      }
+    }
+    if (setAsActive !== false) P.pet = P.pets[sp];
+    save();
+    refreshTrainPill();
+    refreshPetDockUI();
+    try { window.dispatchEvent(new CustomEvent('bkq-updated')); } catch (e) {}
+    return { tamed: !already, pet: P.pets[sp], stage: petStage(P.pets[sp]) };
+  }
+
+  function addCrystals(n) {
+    load();
+    if (!P) return 0;
+    ensureNurture();
+    P.crystals = Math.max(0, (P.crystals || 0) + (n || 0));
+    save();
+    try { window.dispatchEvent(new CustomEvent('bkq-updated')); } catch (e) {}
+    return P.crystals;
+  }
+
+  function commitData(mut) {
+    load();
+    if (!P) return null;
+    ensureNurture();
+    var r = mut ? mut(P) : null;
+    save();
+    if (ov && !ov.classList.contains('hide')) chips();
+    refreshTrainPill();
+    refreshPetDockUI();
+    try { window.dispatchEvent(new CustomEvent('bkq-updated')); } catch (e) {}
+    return r;
+  }
+
   window.BKQuest = {
-    open: open, close: close, data: function () { load(); return P; },
-    avatarInfo: avatarInfo, grantReward: grantReward, imgUrl: imgUrl,
+    open: open, close: close, data: function () { load(); return P; }, commit: commitData, wordDef: wordDef,
+    PETS: PETS, GRADES: GRADES, GRADE_EXERCISES: GRADE_EXERCISES, readExProgress: readExProgress,
+    petStage: petStage, petName: petName, petNeed: petNeed, tameSpecies: tameSpecies, addCrystals: addCrystals,
+    avatarInfo: avatarInfo, grantReward: grantReward, grantSilent: grantSilent,
+    petCheer: petCheer, imgUrl: imgUrl,
+    mountMainStream: mountMainStream, mountPetDock: mountPetDock,
+    quickAdopt: quickAdopt, pullCloudSave: pullCloudSave,
     _battle: function () { return battle; }
   };
 

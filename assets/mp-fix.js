@@ -8,7 +8,7 @@
  * 2. Only the host's tab can move the game forward (waiting → countdown →
  *    questions). If the host tab was in the background (browsers slow down
  *    timers in hidden tabs), closed, or offline, the room stayed on
- *    "等緊玩家加入…" forever. Now every player sends a heartbeat and, if the
+ *    "正在等玩家加入…" forever. Now every player sends a heartbeat and, if the
  *    host goes silent, the next active player takes over as host automatically.
  * 0. (main bug) After a 2nd player joined, the chat list became an object in
  *    Firebase and every poll crashed before the host could start the game.
@@ -49,7 +49,7 @@
     return fetch(u, opt).finally(function () { clearTimeout(t); });
   }
   // Firebase turns an array into an object once someone POSTs to it (e.g. the
-  // "👋 我嚟咗！" chat message when a player joins). The game then crashed on
+  // "👋 我來了！" chat message when a player joins). The game then crashed on
   // chat.map(...) every poll, so the host never started the countdown.
   function toList(v) {
     if (!v || Array.isArray(v)) return v ? v.filter(function (x) { return x != null; }) : v;
@@ -115,7 +115,7 @@
           await fput(MP + '/' + ROOM + '/host', PID);
           state.host = PID;
           try {
-            fpost(MP + '/' + ROOM + '/chat', { n: '系統', t: '🔄 房主斷咗線，已自動交俾 ' + (state.students[PID].name || '你') + ' 繼續主持。', at: now });
+            fpost(MP + '/' + ROOM + '/chat', { n: '系統', t: '🔄 房主斷了線，已自動交給 ' + (state.students[PID].name || '你') + ' 繼續主持。', at: now });
           } catch (e) {}
         }
       }
@@ -134,15 +134,16 @@
   function readRpgBadge() {
     if (window.BKQuest && typeof window.BKQuest.avatarInfo === 'function') {
       var info = window.BKQuest.avatarInfo();
-      if (info) return { name: info.name, cls: info.cls, clsName: info.clsName, lv: info.lv, legend: info.legend, heroKey: info.heroKey, petKey: info.petKey, petName: info.petName, coins: info.coins };
+      if (info) return { name: info.name, cls: info.cls, clsName: info.clsName, lv: info.lv, legend: info.legend, heroKey: info.heroKey, petKey: info.petKey, petSp: info.petSp, petStage: info.petStage, petName: info.petName, coins: info.coins };
     }
     try {
       var p = JSON.parse(localStorage.getItem('bkq_rpg_v1') || 'null');
       if (!p || !p.cls) return null;
       var stg = !p.pet ? 0 : p.pet.lv >= 6 ? 2 : p.pet.lv >= 2 ? 1 : 0;
       var pImgs = { dragon: ['pet_egg', 'pet_dragon1', 'pet_dragon2'], bird: ['pet_egg', 'pet_bird1', 'pet_bird2'], cat: ['pet_egg', 'pet_cat1', 'pet_cat2'] };
-      var pk = (pImgs[p.pet && p.pet.sp] || pImgs.dragon)[stg];
-      return { name: p.name, cls: p.cls, lv: p.lv || 1, legend: (p.lv || 1) >= 20, heroKey: p.cls, petKey: pk, coins: p.coins || 0 };
+      var sp = (p.pet && p.pet.sp) || 'dragon';
+      var pk = (pImgs[sp] || pImgs.dragon)[stg];
+      return { name: p.name, cls: p.cls, lv: p.lv || 1, legend: (p.lv || 1) >= 20, heroKey: p.cls, petKey: pk, petSp: sp, petStage: stg, coins: p.coins || 0 };
     } catch (e) { return null; }
   }
 
@@ -175,16 +176,30 @@
       var nameEl = document.getElementById('meName');
       if (nameEl && !nameEl.value.trim() && b.name) nameEl.value = b.name;
       card.innerHTML =
-        '<div style="display:flex;align-items:flex-end"><img src="' + qImg(b.heroKey) + '" alt=""><img class="pet" src="' + qImg(b.petKey) + '" alt=""></div>' +
-        '<div class="info"><b>🏟️ 冒險者競技場 · ' + (b.name || '') + ' (LV ' + b.lv + ')</b>入房同排行榜會顯示你嘅 RPG 角色同寵物，打完送 XP 同金幣返去養寵物！</div>' +
-        '<button type="button" data-open-pet>🐾 寵物育成屋</button>';
+        '<div style="display:flex;align-items:center;gap:6px">' +
+        '<div id="mpHero3d" style="width:62px;height:62px;border-radius:14px;overflow:hidden;background:radial-gradient(circle,#fff,#e9d5ff);border:2px solid #ffd34d"><img src="' + qImg(b.heroKey) + '" alt="" style="width:100%;height:100%;border:0"></div>' +
+        '<div id="mpPet3d" style="width:54px;height:54px;border-radius:14px;overflow:hidden;background:radial-gradient(circle,#fff,#e0f2fe);border:2px solid #7bdcff"><img src="' + qImg(b.petKey) + '" alt="" style="width:100%;height:100%;border:0;margin:0"></div>' +
+        '</div>' +
+        '<div class="info"><b>🏟️ 3D 冒險者競技場 · ' + (b.name || '') + ' (LV ' + b.lv + ')</b>入房和排行榜會顯示你的 3D RPG 角色和寵物，打完送 XP 和金幣回去養寵物和建屋！</div>' +
+        '<button type="button" data-open-pet>🐾 3D 寵物育成屋</button>';
       card.querySelector('[data-open-pet]').addEventListener('click', function () {
         if (window.BKQuest) window.BKQuest.open('pet');
       });
+      if (window.BKQuest && window.BKQuest.mountPetDock) window.BKQuest.mountPetDock();
+      var tries3d = 0;
+      (function mountMp3d() {
+        if (window.BKQuest3D && window.BKQuest3D.mountPortrait) {
+          var hSlot = card.querySelector('#mpHero3d'), pSlot = card.querySelector('#mpPet3d');
+          if (hSlot) window.BKQuest3D.mountPortrait(hSlot, { kind: 'hero', cls: b.cls, legend: !!b.legend, width: 62, height: 62 });
+          if (pSlot) window.BKQuest3D.mountPortrait(pSlot, { kind: 'pet', species: b.petSp || 'dragon', stage: b.petStage != null ? b.petStage : 1, width: 54, height: 54 });
+        } else if (++tries3d < 20) {
+          setTimeout(mountMp3d, 250);
+        }
+      })();
     } else {
       card.innerHTML =
         '<div style="font-size:32px">🏟️</div>' +
-        '<div class="info"><b>冒險者競技場（聯機對戰）</b>快節奏搶答！打完一樣有 RPG XP 同金幣獎勵，建立角色仲可以帶住自己隻寵物出戰。</div>' +
+        '<div class="info"><b>冒險者競技場（聯機對戰）</b>快節奏搶答！打完一樣有 RPG XP 和金幣獎勵，建立角色還可以帶住自己隻寵物出戰。</div>' +
         '<button type="button" data-open-quest>✨ 建立 RPG 角色</button>';
       card.querySelector('[data-open-quest]').addEventListener('click', function () {
         if (window.BKQuest) window.BKQuest.open('quest');
@@ -193,6 +208,7 @@
   }
   window.addEventListener('DOMContentLoaded', renderArenaCard);
   window.addEventListener('load', renderArenaCard);
+  window.addEventListener('bkq-updated', renderArenaCard);
   setTimeout(renderArenaCard, 600);
 
   // Sync my RPG badge into the room record once per room
