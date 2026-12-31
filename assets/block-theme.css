@@ -30,11 +30,64 @@
 /* ---------- 3D fighting scene background photo across all pages ---------- */
 .bk-hub,.bk-game,.bk-contact{
   background-color:var(--bk-cream);
-  background-image:linear-gradient(180deg,rgba(244,242,255,.72),rgba(232,228,252,.80)),url("bg-battle-3d.jpg");
+  background-image:linear-gradient(180deg,rgba(255,251,245,.34) 0%,rgba(242,238,255,.43) 55%,rgba(234,230,252,.50) 100%),url("bg-battle-3d.jpg");
   background-size:cover;
-  background-position:center top;
+  background-position:center center;
   background-attachment:fixed;
   color:var(--bk-ink);
+}
+
+/* ---------- homepage sunlit 3D castle bridge hero banner ---------- */
+.bk-hub header.hero-castle{
+  background:radial-gradient(ellipse at 50% 40%,rgba(28,16,68,.34) 0%,rgba(24,14,58,.12) 56%,rgba(18,10,46,.34) 100%),url("bg-login-battle-3d.jpg") center 44%/cover no-repeat;
+  padding:38px 16px 36px;
+  min-height:248px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 8px 24px rgba(24,14,56,.22),inset 0 -3px 0 rgba(255,238,186,.55);
+}
+.bk-hub header.hero-castle::before,.bk-hub header.hero-castle::after{
+  display:none;
+}
+.bk-hub header.hero-castle .hero-crest{
+  background:linear-gradient(180deg,rgba(34,20,82,.64),rgba(24,14,62,.72));
+  backdrop-filter:blur(9px);
+  -webkit-backdrop-filter:blur(9px);
+  border:2px solid rgba(255,238,186,.78);
+  border-radius:26px;
+  padding:16px 26px 18px;
+  max-width:min(650px,94vw);
+  box-shadow:0 14px 36px rgba(14,8,44,.38);
+}
+.bk-hub header.hero-castle .hero-kicker{
+  display:inline-block;
+  background:linear-gradient(180deg,#ffd859,#f5b301);
+  color:#2d1600;
+  font-weight:900;
+  font-size:12.5px;
+  padding:3px 14px;
+  border-radius:999px;
+  border:1.5px solid #fff6d1;
+  margin-bottom:8px;
+  box-shadow:0 2px 8px rgba(0,0,0,.18);
+}
+.bk-hub header.hero-castle .hero-badges{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:7px;
+  margin-top:11px;
+}
+.bk-hub header.hero-castle .hero-b{
+  background:rgba(255,255,255,.94);
+  color:#3b1d78;
+  font-weight:800;
+  font-size:12.5px;
+  padding:4px 12px;
+  border-radius:999px;
+  box-shadow:0 3px 0 rgba(18,10,52,.28);
 }
 
 /* ---------- header: violet arcade gradient + floating bubbles ---------- */
@@ -276,11 +329,20 @@
 /* ---- 3D cover photos on EVERY Primary & Secondary exercise card ---- */
 .bk-hub:not(.bk-home) .card .top{position:relative}
 .bk-hub:not(.bk-home) .card .top::before{
-  content:"";display:block;width:100%;height:132px;
+  content:"";display:block;width:100%;height:142px;
   background-image:url("covers/pri-school.jpg");
   background-size:cover;background-position:center 50%;
   box-shadow:inset 0 -10px 0 rgba(0,0,0,.14);
 }
+/* Authentic 3D cover art for each of the 8 homepage cards */
+.bk-hub a.card[href="english/"] .top::before{background-image:url("photo-primary.jpg");background-position:center 68%}
+.bk-hub a.card[href="secondary/"] .top::before{background-image:url("photo-secondary.jpg");background-position:center 48%}
+.bk-hub a.card[href="multiplayer.html"] .top::before{background-image:url("photo-multiplayer.jpg");background-position:center 50%}
+.bk-hub a.card[href="homework.html"] .top::before{background-image:url("photo-homework.jpg");background-position:center 50%}
+.bk-hub a.card[href="listening.html"] .top::before{background-image:url("photo-listening.jpg");background-position:center 50%}
+.bk-hub a.card[href="speaking.html"] .top::before{background-image:url("photo-speaking.jpg");background-position:center 50%}
+.bk-hub a.card[href="report.html"] .top::before{background-image:url("graph-progress.jpg");background-position:center 44%}
+.bk-hub a.card[href="parents.html"] .top::before{background-image:url("photo-characters.jpg");background-position:center 42%}
 .bk-hub:not(.bk-home) .card .em{
   position:absolute;left:14px;top:14px;z-index:2;
   width:54px;height:54px;border-radius:14px;padding:0;
