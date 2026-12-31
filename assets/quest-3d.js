@@ -111,7 +111,7 @@
    * ENEMY / BOSS IMAGE MAPPING + 2D INSTANT / FALLBACK ARENA
    * ===================================================================== */
   var MOB_ART = {
-    '🟢': 'mob_slime', '💩': 'mob_poo', '🐛': 'mob_bug', '🐌': 'mob_snail',
+    '🟢': 'mob_slime', '💩': 'mob_poo', '🐛': 'mob_bug', '🪲': 'mob_bug', '🐌': 'mob_snail',
     '🦂': 'mob_scorpion', '🐍': 'mob_snake', '🦀': 'mob_crab',
     '👻': 'mob_ghost', '🦉': 'mob_owl', '🐺': 'mob_wolf', '🦊': 'mob_fox'
   };
@@ -122,7 +122,12 @@
   }
 
   function questImg(n) { return BASE + 'quest/' + n + '.jpg'; }
-  function petImgName(sp, stage) { return stage ? 'pet_' + (sp || 'dragon') + (stage === 2 ? '2' : '1') : 'pet_egg'; }
+  function petImgName(sp, stage) {
+    if (!stage) return 'pet_egg';
+    var s = sp || 'dragon';
+    if (s === 'dragon' || s === 'bird' || s === 'cat') return 'pet_' + s + (stage >= 2 ? '2' : '1');
+    return 'mob_' + (s === 'beetle' ? 'bug' : s);
+  }
 
   function injectStageOverlayCss() {
     if (document.getElementById('bk3d-hud-css')) return;
@@ -138,7 +143,7 @@
       '.bk3d-pop.block{color:#7dd3fc;text-shadow:0 2px 0 #0c4a6e,0 0 10px rgba(56,189,248,.7)}',
       '@keyframes bk3dBan{from{opacity:0;transform:translateY(-10px) scale(.85)}to{opacity:1;transform:none}}',
       '@keyframes bk3dPop{0%{opacity:0;transform:translate(-50%,-20%) scale(.6)}20%{opacity:1;transform:translate(-50%,-55%) scale(1.18)}100%{opacity:0;transform:translate(-50%,-135%) scale(.95)}}',
-      '.bk2d{position:relative;width:100%;height:100%;overflow:hidden;border-radius:16px;background:url("' + BASE + 'bg-battle-3d.jpg") center/cover no-repeat,linear-gradient(#a5f3fc,#e9d5ff 62%,#86efac 62%,#22c55e)}',
+      '.bk2d{position:relative;width:100%;height:100%;overflow:hidden;border-radius:16px;background:url("' + BASE + 'rpg3d/battle-bg.jpg") center/cover no-repeat,url("' + BASE + 'bg-battle-3d.jpg") center/cover no-repeat,linear-gradient(#a5f3fc,#e9d5ff 62%,#86efac 62%,#22c55e)}',
       '.bk2d.boss{box-shadow:inset 0 0 60px rgba(88,28,135,.65)}',
       '.bk2d .u{position:absolute;bottom:10%;transition:transform .2s}',
       '.bk2d .u img{display:block;border-radius:24px;object-fit:cover;mix-blend-mode:multiply;filter:drop-shadow(0 10px 14px rgba(30,20,80,.3));animation:bk2dIdle 2.4s ease-in-out infinite}',
@@ -732,6 +737,7 @@
 
     var WILD_PALS = {
       slime: ['🟢', 0x34d399], fox: ['🦊', 0xf97316], owl: ['🦉', 0xa78bfa], wolf: ['🐺', 0x38bdf8],
+      beetle: ['🪲', 0xa855f7],
       ghost: ['👻', 0xc084fc], crab: ['🦀', 0xfb7185], snail: ['🐌', 0xfbbf24], poo: ['💩', 0xf59e0b],
       bug: ['🐛', 0x4ade80], snake: ['🐍', 0x10b981], scorpion: ['🦂', 0xf43f5e]
     };
@@ -920,6 +926,30 @@
       addMesh(body, new THREE.TorusGeometry(0.09, 0.018, 8, 16), mat(0xfbbf24, { metal: 0.7 }), 0.13, 0.44, 0.56);
       addMesh(body, new THREE.CylinderGeometry(0.02, 0.02, 0.22, 6), mat(0xfacc15), -0.1, 0.68, 0.36, 0.3, 0, 0.3);
       addMesh(body, new THREE.CylinderGeometry(0.02, 0.02, 0.22, 6), mat(0xfacc15), 0.1, 0.68, 0.36, 0.3, 0, -0.3);
+    } else if (key === '🪲') {
+      // Round Purple Beetle: plump glossy amethyst shell, golden forehead horn, peeking crystal wings & 6 stubby legs
+      var btShell = mat(0x8b5cf6, { clearcoat: 0.88, rough: 0.18 });
+      var btBelly = mat(0xede9fe, { rough: 0.42 });
+      var btSpot = mat(0xf5d0fe, { emissive: 0xd946ef, emissiveIntensity: 0.45 });
+      var btWing = mat(0xd8b4fe, { opacity: 0.78, clearcoat: 0.9, emissive: 0xa855f7, emissiveIntensity: 0.25 });
+      addMesh(body, new THREE.SphereGeometry(0.44, 22, 18), btShell, 0, 0.44, -0.02).scale.set(1.08, 0.96, 1.12);
+      addMesh(body, new THREE.SphereGeometry(0.32, 16, 14), btBelly, 0, 0.38, 0.18);
+      // Curved golden rhinoceros-beetle horn
+      addMesh(body, new THREE.ConeGeometry(0.095, 0.34, 10), mat(0xfbbf24, { metal: 0.45, emissive: 0xf59e0b, emissiveIntensity: 0.3 }), 0, 0.88, 0.22, 0.32, 0, 0);
+      // Glowing amethyst shell spots
+      [[-0.26, 0.62, -0.06], [0.26, 0.62, -0.06], [-0.22, 0.46, -0.28], [0.22, 0.46, -0.28]].forEach(function (sp) {
+        addMesh(body, new THREE.SphereGeometry(0.075, 10, 10), btSpot, sp[0], sp[1], sp[2]);
+      });
+      // Peeking translucent wings
+      wingL = addMesh(body, new THREE.SphereGeometry(0.22, 12, 10), btWing, -0.46, 0.5, -0.04);
+      wingL.scale.set(1.15, 0.55, 0.42);
+      wingR = addMesh(body, new THREE.SphereGeometry(0.22, 12, 10), btWing, 0.46, 0.5, -0.04);
+      wingR.scale.set(1.15, 0.55, 0.42);
+      // 6 cute stubby legs
+      [[-0.32, 0.18], [0.32, 0.18], [-0.36, -0.02], [0.36, -0.02], [-0.28, -0.22], [0.28, -0.22]].forEach(function (lp) {
+        addMesh(body, new THREE.SphereGeometry(0.085, 10, 8), mat(0x6d28d9), lp[0], 0.1, lp[1]).scale.set(1.1, 0.75, 1.2);
+      });
+      cuteFierceEyes(body, 0.072, 0.46, 0.44);
     } else if (key === '🐌') {
       addMesh(body, new THREE.SphereGeometry(0.25, 16, 14), mat(0xfef3c7), 0, 0.2, 0.12).scale.set(0.72, 0.62, 1.9);
       addMesh(body, new THREE.CylinderGeometry(0.37, 0.37, 0.28, 20), mat(0xf59e0b, { clearcoat: 0.7 }), 0, 0.48, -0.06, 0, 0, Math.PI / 2);
@@ -1298,7 +1328,31 @@
     var stoneCols = isBoss ? [0x7c3aed, 0x6d28d9, 0x8b5cf6] : [0xd6cfc7, 0xc7bfb6, 0xe2dcd5];
 
     scene.background = new THREE.Color(skyCol);
-    scene.fog = new THREE.Fog(skyCol, 11, 26);
+    scene.fog = new THREE.Fog(skyCol, 14, 34);
+
+    // Scenic Hand-Painted 3D Backdrop Vista (assets/rpg3d/battle-bg.jpg) framing the 3D islands & platforms
+    try {
+      var bgLoader = new THREE.TextureLoader();
+      bgLoader.load(BASE + 'rpg3d/battle-bg.jpg', function (bgTex) {
+        if (THREE.SRGBColorSpace) bgTex.colorSpace = THREE.SRGBColorSpace;
+        var vistaGeo = new THREE.CylinderGeometry(13.5, 13.5, 9.2, 32, 1, true, Math.PI * 0.62, Math.PI * 0.76);
+        vistaGeo.scale(-1, 1, 1);
+        var vistaMat = new THREE.MeshBasicMaterial({ map: bgTex, fog: false });
+        if (isBoss) vistaMat.color = new THREE.Color(0xc4b5fd);
+        var vista = new THREE.Mesh(vistaGeo, vistaMat);
+        vista.position.set(0, 2.35, -1.2);
+        scene.add(vista);
+      });
+    } catch (e) {}
+
+    // Dedicated Carved Stone Battle Platforms for Hero Party (lower-left) & Foe (upper-right)
+    [[-1.95, 0.22, 1.48], [1.95, 0.08, 1.48]].forEach(function (pl, pIdx) {
+      var pCol = isBoss ? (pIdx ? 0x7c3aed : 0x8b5cf6) : 0xe7e5e4;
+      var rimCol = isBoss ? 0xf59e0b : 0xa8a29e;
+      var baseD = addMesh(scene, new THREE.CylinderGeometry(pl[2], pl[2] + 0.12, 0.14, 28), mat(pCol, { rough: 0.48 }), pl[0], 0.03, pl[1]);
+      baseD.receiveShadow = true;
+      addMesh(scene, new THREE.TorusGeometry(pl[2] - 0.12, 0.035, 8, 28), mat(rimCol, { emissive: isBoss ? rimCol : 0x000000, emissiveIntensity: 0.35 }), pl[0], 0.1, pl[1], Math.PI / 2, 0, 0);
+    });
 
     // Sculpted Rocky Cliff Underside of the Floating Sky-Island
     var cliff = addMesh(scene, new THREE.CylinderGeometry(4.95, 2.3, 1.85, 14), mat(cliffCol, { rough: 0.72 }), 0, -1.05, 0);
@@ -1535,25 +1589,30 @@
           if (action === 'hero-attack') {
             var dmg = opts.dmg || (opts.crit ? 2 : 1);
             var streak = opts.streak || 1;
+            var mv = opts.moveType || '';
+            var mvCol = mv === 'speak' ? 0xc084fc : (mv === 'write' ? 0xf97316 : (mv === 'listen' ? 0x38bdf8 : col));
             var hasPetCoop = !!(pet && (opts.petAssist || (pet.userData.stage >= 1 && streak >= 2)));
             anim = {
-              type: hero.userData.ranged ? 'hero-cast' : 'hero-melee',
-              style: style,
-              col: col,
+              type: (hero.userData.ranged || mv === 'listen' || mv === 'speak') ? 'hero-cast' : 'hero-melee',
+              style: mv === 'speak' ? 'holy' : style,
+              col: mvCol,
               start: now,
-              dur: 0.72,
-              shake: opts.crit ? 0.2 : 0.09,
+              dur: 0.74,
+              shake: mv === 'speak' ? 0.28 : (mv === 'write' || opts.crit ? 0.2 : 0.1),
               petAssist: hasPetCoop,
               dmg: dmg,
-              crit: !!opts.crit,
+              crit: !!(opts.crit || mv === 'write' || mv === 'speak'),
               streak: streak
             };
 
-            if (hero.userData.ranged) {
-              spawnRingWave(HERO_HOME_X, 0.08, 0.22, col);
-              spawnProjectile(HERO_HOME_X + 0.5, ENEMY_HOME_X - 0.25, col, 1.05, 0.2, style === 'star');
-              if (style === 'star' || opts.crit) {
-                setTimeout(function () { spawnProjectile(HERO_HOME_X + 0.45, ENEMY_HOME_X - 0.2, 0xfef08a, 1.32, 0.05, true); }, 90);
+            if (anim.type === 'hero-cast') {
+              spawnRingWave(HERO_HOME_X, 0.1, 0.22, mvCol);
+              spawnProjectile(HERO_HOME_X + 0.5, ENEMY_HOME_X - 0.25, mvCol, 1.05, 0.2, mv === 'speak' || style === 'star');
+              if (mv === 'listen') {
+                setTimeout(function () { spawnRingWave(HERO_HOME_X + 1.4, 0.85, 0.15, 0x7dd3fc); }, 80);
+              }
+              if (mv === 'speak' || style === 'star' || opts.crit) {
+                setTimeout(function () { spawnProjectile(HERO_HOME_X + 0.45, ENEMY_HOME_X - 0.2, 0xfef08a, 1.32, 0.05, true); }, 85);
               }
             }
             if (hasPetCoop && pet) {
@@ -1562,10 +1621,23 @@
                 spawnProjectile(PET_HOME_X + 0.4, ENEMY_HOME_X - 0.2, pCol, 0.68, 0.45, pet.userData.species === 'bird');
               }, 110);
             }
+            var mvLabel = mv === 'speak' ? '🎤 口語超暴擊 ×2.0！'
+              : (mv === 'write' ? '✍️ 串字重擊 ×1.6！'
+              : (mv === 'listen' ? '🎧 音波共鳴擊 ×1.2！'
+              : ( mv === 'read' ? '📖 閱讀斬擊！' : '')));
             showBanner(
-              hasPetCoop ? ('⚔️ 連攜合擊！' + (streak >= 3 ? ' 🔥COMBO ×' + streak : ''))
-                : (opts.crit ? '💥 會心重擊！' : (streak >= 3 ? '🔥 連擊 COMBO ×' + streak + '！' : '⚔️ 勇者攻擊！'))
+              mvLabel ? (mvLabel + (hasPetCoop ? ' 🐾拍檔合擊' : ''))
+                : (hasPetCoop ? ('⚔️ 連攜合擊！' + (streak >= 3 ? ' 🔥COMBO ×' + streak : ''))
+                : (opts.crit ? '💥 會心重擊！' : (streak >= 3 ? '🔥 連擊 COMBO ×' + streak + '！' : '⚔️ 勇者攻擊！')))
             );
+          } else if (action === 'capture') {
+            showBanner('🔮 投擲共鳴星晶！');
+            spawnProjectile(HERO_HOME_X + 0.45, ENEMY_HOME_X, 0xc084fc, 1.18, 0.14, true);
+            setTimeout(function () {
+              spawnRingWave(ENEMY_HOME_X, 0.16, 0.08, 0xa855f7);
+              spawnLightPillar(ENEMY_HOME_X, 0.08, 0x38bdf8);
+              spawnParticles(ENEMY_HOME_X, 0.92, 0.08, 0xfde047, 22);
+            }, 340);
           } else if (action === 'enemy-attack') {
             anim = { type: 'enemy-attack', start: now, dur: 0.76, shake: 0.16, shielded: !!opts.shielded, revived: !!opts.revived };
             spawnProjectile(ENEMY_HOME_X - 0.5, HERO_HOME_X + 0.3, enemy.userData.enraged ? 0xfacc15 : 0xf43f5e, 0.96, 0.15, false);
@@ -1814,13 +1886,17 @@
         o = o || {};
         playBattleAction('hero-attack', {
           dmg: o.mult || 1,
-          crit: (o.mult || 1) >= 2,
+          crit: !!(o.crit || (o.mult || 1) >= 1.5),
           streak: o.streak || 1,
-          petAssist: !!(o.petAssist || (o.mult || 1) >= 2)
+          moveType: o.moveType || '',
+          petAssist: !!(o.petAssist || (o.mult || 1) >= 1.5)
         });
         if (o.hpRatio != null && currentBattleScene && currentBattleScene.setBossHpRatio) {
           currentBattleScene.setBossHpRatio(o.hpRatio);
         }
+      },
+      playCapture: function () {
+        playBattleAction('capture', {});
       },
       playEnemyAttack: function (o) {
         o = o || {};

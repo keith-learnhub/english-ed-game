@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- © 2026 德風教育，版權所有 All Rights Reserved，禁止複製／轉載／商用 -->
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="copyright" content="© 2026 德風教育，版權所有 All Rights Reserved，禁止複製／轉載／商用">
+<title>📊 學生進度報告 · 吳Sir English Game</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; font-family:"Baloo 2",-apple-system,"PingFang HK","Microsoft JhengHei","Noto Sans TC",sans-serif; }
+  body { background:linear-gradient(180deg,rgba(242,245,255,.82),rgba(232,228,252,.88)),url("assets/rpg3d/battle-bg.jpg") center/cover fixed no-repeat; color:#1f2328; padding:16px 16px 56px; line-height:1.65; min-height:100vh; }
+  .wrap { max-width:860px; margin:0 auto; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); padding:10px 14px; border-radius:14px; border:1.5px solid #e2dcf8; }
+  .topbar a { color:#6d28d9; text-decoration:none; font-weight:800; font-size:14px; }
+  .topbar a:hover { text-decoration:underline; }
+  .lang-btn { background:#7c3aed; color:#fff; border:none; border-radius:999px; padding:7px 14px; font-size:13px; font-weight:800; cursor:pointer; }
+  h2.sec { font-size:18.5px; margin:22px 0 10px; color:#3b1d78; font-weight:900; }
+  .card { background:#fff; border:2px solid #ece7f8; border-radius:20px; padding:18px; margin-bottom:14px; box-shadow:0 8px 22px rgba(43,35,72,.07); }
+  .row-item { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-radius:12px; background:#faf8ff; border:1.5px solid #e9e2fc; margin-bottom:8px; font-size:13.5px; }
+  .pill { display:inline-block; background:#eaf7f0; color:#0a7a4b; border:1px solid #bfe8d3; border-radius:999px; padding:2px 9px; font-size:12px; font-weight:800; }
+  .btn-sm { background:#7c3aed; color:#fff; border:none; border-radius:10px; padding:8px 14px; font-size:13px; font-weight:800; cursor:pointer; text-decoration:none; display:inline-block; }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
+  .back { flex:1; min-width:180px; display:block; text-align:center; background:linear-gradient(180deg,#7c3aed,#6d28d9); color:#fff; text-decoration:none; padding:13px; border-radius:14px; font-weight:900; font-size:15px; box-shadow:0 4px 0 #4c1d95; }
+  .back.alt { background:#fff; color:#4c1d95; border:2px solid #d8ccff; box-shadow:0 4px 0 #e2dcf8; }
+  [data-lang="en"] { display:none; }
+  body.en [data-lang="zh"] { display:none; }
+  body.en [data-lang="en"] { display:block; }
+  body.en span[data-lang="en"], body.en a[data-lang="en"] { display:inline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <a href="index.html" data-lang="zh">← 返回主頁</a>
+      <a href="en.html" data-lang="en">← Back to Home</a>
+      &nbsp;·&nbsp;
+      <a href="parents.html" data-lang="zh">👨‍👩‍👧 家長須知</a>
+      <a href="parents.html" data-lang="en">👨‍👩‍👧 Parent Guide</a>
+      &nbsp;·&nbsp;
+      <a href="contact.html" data-lang="zh">📬 聯絡吳Sir</a>
+      <a href="contact.html" data-lang="en">📬 Contact Mr Ng</a>
+    </div>
+    <button type="button" class="lang-btn" id="langBtn" onclick="toggleLang()">🌐 English</button>
+  </div>
+
+  <!-- 1. Unified RPG × Educator Dual-Layer Radar Report -->
+  <div id="radarReportHost"></div>
+
+  <!-- 2. Released Homework Rubrics from Mr Ng -->
+  <h2 class="sec" data-lang="zh">📤 冒險公會功課批改檔案（吳Sir 覆核發佈後顯示）</h2>
+  <h2 class="sec" data-lang="en">📤 Guild Homework Marking Archive (Released by Mr Ng)</h2>
+  <div class="card" id="hwCard">
+    <div id="hwBody">載入中…</div>
+  </div>
+
+  <div class="actions">
+    <a class="back" href="index.html" data-lang="zh">⚔️ 返回 3D 冒險村莊實戰 ➜</a>
+    <a class="back" href="en.html" data-lang="en">⚔️ Back to 3D Adventure Village ➜</a>
+    <a class="back alt" href="parents.html" data-lang="zh">👨‍👩‍👧 查看家長須知（FAQ／安全／教學）</a>
+    <a class="back alt" href="parents.html" data-lang="en">👨‍👩‍👧 View Parent Guide (FAQ / Safety / Tips)</a>
+  </div>
+</div>
+
+<script src="assets/bgm-player.js"></script>
+<script src="assets/quest-rpg.js"></script>
+<script src="assets/homework-store.js"></script>
+<script src="assets/parent-report.js"></script>
+<script>function esc(_0x1294db){var _0x37b2f6=_0x3e42;return String(_0x1294db==null?'':_0x1294db)[_0x37b2f6(0x6e)](/&/g,_0x37b2f6(0x6f))[_0x37b2f6(0x6e)](/</g,_0x37b2f6(0x70))[_0x37b2f6(0x6e)](/>/g,_0x37b2f6(0x71))[_0x37b2f6(0x6e)](/"/g,_0x37b2f6(0x72));}function isEN(){var _0x384568=_0x3e42;try{return localStorage[_0x384568(0x73)](_0x384568(0x74))==='en';}catch(_0x545c79){return![];}}function T(_0x23f8af,_0x1b64f5){return isEN()?_0x1b64f5:_0x23f8af;}function _0x380c(){var _0xeac83a=['CMvWBgfJzq','jMfTCdS','jMX0oW','jMD0oW','jNf1B3q7','z2v0sxrLBq','C2L0zv9Syw5N','z3vLC3q','DhjPBq','Dg9mB3DLCKnHC2u','z2v0rwXLBwvUDej5swq','AhDcB2r5','yMTTB2rLx25HBwvFDJe','qKTiB21LD29YAW','Aw5Uzxjive1m','phaGC3r5Bgu9iMzVBNqTC2L6ztOXmY41ChG7y29SB3i6iZy2nIi+','55M75ywL5A2455sF5BIZ6jMF5B6m77Ym5Bcp5PYl5y+l5zYO44cm5yAs6zQQ5ywS5PYd77Yp5yQF6kQY5lIT5B+d44cn5BEY542Y5OM55Ps555M85l2i55Qe5yQF6kQY6kMv6kQE5PYd5zYO6ycz6koH6AgV56s644cc','u2LNBIbPBIbVBIb0AguGAg9TzxbHz2uGDg8GDMLLDYb0zwfJAgvYlw1HCMTLzcbOB21LD29YAYbMzwvKyMfJAYbOzxjLlG','pc9WpG','BgLZDfn1yM1PC3nPB25Z','DgHLBG','zMLSDgvY','C3rHDhvZ','CMvSzwfZzwq','C3r1zgvUDeLK','C3r1zgvUDe5HBwu','C29YDa','C3vIBwL0DgvKqxq','BgvUz3rO','5PQR5PMc5PYQ5PYj5BEY55M85l2i55Qe5yQF6kQY5OM55Ps544cc5Bcp5PYl5y+l5zYO44cm5yAs6zQQ5ywS5PYd77Yp5yQF6kQY5lIT5B+d44cn5O+q5lQK5A+R5l2C5OIw5y+J6kQE5yQF6kQY77Ym5zcZu2LYioAjUEAuUEEzVos9Iow+JownS+ACG+MHR+EKUUoaGG','tM8GCMvSzwfZzwqGAg9TzxDVCMSGzMvLzgjHy2SGEwv0lG','BwfW','DgvHy2HLCKzPBMfS','C2nVCMvZ','A2v5CW','zM9YrwfJAa','CMvUzgvYrMvLzgjHy2TezxrHAwXZshrTBa','y29UDgvUDa','DgL0Bgu','5ywS5PYd5yQF6kQY5AEu6kIx','r3vPBgqGsg9TzxDVCMS','Dg9mB2nHBgvtDhjPBMC','EMGTsgfUDc1isW','pgrPDIbJBgfZCZ0ICM93lwL0zw0Iihn0EwXLpsjKAxnWBgf5oMjSB2nRiJ48yJ7WN5oKia','z3jHzgu','idXZCgfUignSyxnZpsjWAwXSiJ4','pc9ZCgfUpG','pc9IpG','pgrPDIbZDhLSzt0IzM9UDc1ZAxPLoJeYlJvWEdTJB2XVCJOJnJq3ndHIo21HCMDPBJO0ChGGmci+8j+tHsa','imk3ipcFJ4yG','u2nVCMu','idXIihn0EwXLpsjJB2XVCJOJmtu4mdnKiJ4','pc9IpJWVzgL2pG','B3zLCMfSBenVBw1LBNq','phaGC3r5Bgu9iM1HCMDPBJO0ChGGmdTMB250lxnPEMu6mtmUnxb4iJ4','zMvLzgjHy2TfBG','phaGC3r5Bgu9iM1HCMDPBJO0ChGGmdTMB250lxnPEMu6mtnWEci+pgi+ru46pc9IpIa','zMvLzgjHy2TAAa','phaGC3r5Bgu9iM1HCMDPBJO0ChGGmdTMB250lxnPEMu6mtnWEci+pgi+5lIT5PAhoJWVyJ4G','pc9KAxy+','AM9PBG','CMfKyxjszxbVCNriB3n0','yMTTB2rLx2DYywrLx3yX','yMTTC19NCMfKzv92mq','pgrPDIbJBgfZCZ0Iy2fYzci+phaGC3r5Bgu9iMzVBNqTC2L6ztOXnc41ChG7y29SB3i6iZrHnde3mdTTyxjNAw4TyM90Dg9ToJeYChGIpG','6ycz6yoO6koD572U55UU5yMn5PYQ55M75ywL5A2455sF5BIZ6jMF44cc6kUl5ywi5zUE5lI76Acb55M75ywL5Bcp5PYl5y+l55Qe5BIZ6jMF77Ym5y2Z5y+V5P+L55Yl5lUw55Qe5ywT57AT6io95yQB6zU36ygu6iIh5zce5zAU5ywd5BY35BYX6kI65PA377YB5l2G5lQM5y+V5lUL5ywi5OYj5y+Z5PA55OYj6yIv6Acq6kA95A6m5Pw056s656+e5AcX5zgk5Pwi5P6C44cc','tM8GC3r1zgvUDcbHy2nVDw50igLZihnPz25LzcbPBIb5zxqUifnPz24GAw4GB24GDgHLigHVBwvWywDLihrVihzPzxCGEw91CIbJAgLSzcDZidyTu2TPBgWGuMfKyxiGuMvWB3j0lcbVCIbWCMv2Awv3igeGzgvTBYbYzxbVCNqGyMvSB3CU','pgrPDIbZDhLSzt0IzgLZCgXHEtPMBgv4o2DHCdO4ChG7zMXLEc13CMfWoNDYyxaIpG','pgeGy2XHC3m9iMj0BI1ZBsiGAhjLzJ0I','zw4UAhrTBa','Aw5KzxGUAhrTBa','5y675lI76Acb55M75ywLiokENa','r28GDg8Gsg9TzxbHz2uGDg8Gu2LNBIbjBIdINPW','pc9HpG','pgj1DhrVBIb0ExbLpsjIDxr0B24IignSyxnZpsjIDg4TC20Iihn0EwXLpsjIywnRz3jVDw5KoInMntLLmgi7y29SB3i6iZi5mtuWmciGB25JBgLJAZ0IBg9Hze1HAw5szxbVCNqODhj1zsKIpVcFKyhVUi8G','6Acq6kA95A6m5Pw056s656+e6zU36ygu5AcX5zgk','uhjLDMLLDYbgDwXSierLBw8GuMfKyxiGuMvWB3j0','pc9IDxr0B24+','pc9KAxy+pc9KAxy+','qKTqyxjLBNrszxbVCNq','CMvUzgvYsw50BW','yM9KEq','y2XHC3nmAxn0','Dg9Nz2XL','8j+tIIbtDhvKzw50ifbYB2DYzxnZifjLCg9YDcdcTYbnCIbozYbfBMDSAxnOieDHBwu','8j+tIIdLRBJNLj/PGllLUQBLOlhLKyOGWRCG5zcZu2LYievUz2XPC2GGr2fTzq','BgfUz0j0BG','Dgv4DenVBNrLBNq','8j+mKcdKUk3MLOC','8j+mKcbfBMDSAxnO','C2v0sxrLBq'];_0x380c=function(){return _0xeac83a;};return _0x380c();}function stuIdOf(_0x50850d){var _0x313add=_0x3e42;return(_0x50850d||_0x313add(0x75))[_0x313add(0x76)]()[_0x313add(0x77)]()[_0x313add(0x6e)](/[.#$\[\]\/\s]+/g,'_');}function loadReleasedHomework(){var _0x220ec2=_0x3e42,_0xa97d46=document[_0x220ec2(0x78)](_0x220ec2(0x79));if(!_0xa97d46)return;var _0x3a009e='';try{_0x3a009e=localStorage[_0x220ec2(0x73)](_0x220ec2(0x7a))||'';}catch(_0x22ce75){}if(!_0x3a009e||!window[_0x220ec2(0x7b)]){_0xa97d46[_0x220ec2(0x7c)]=_0x220ec2(0x7d)+esc(T(_0x220ec2(0x7e),_0x220ec2(0x7f)))+_0x220ec2(0x80);return;}BKHomework[_0x220ec2(0x81)]()[_0x220ec2(0x82)](function(_0x5c5115){var _0x1c1aaa=_0x220ec2,_0x112809=(_0x5c5115||[])[_0x1c1aaa(0x83)](function(_0x3494c3){var _0x4a1dab=_0x1c1aaa;return _0x3494c3[_0x4a1dab(0x84)]===_0x4a1dab(0x85)&&(_0x3494c3[_0x4a1dab(0x86)]===stuIdOf(_0x3a009e)||_0x3494c3[_0x4a1dab(0x87)]===_0x3a009e);})[_0x1c1aaa(0x88)](function(_0x3af827,_0x44ca85){var _0x1d87d3=_0x1c1aaa;return(_0x44ca85[_0x1d87d3(0x89)]||0x0)-(_0x3af827[_0x1d87d3(0x89)]||0x0);});if(!_0x112809[_0x1c1aaa(0x8a)]){_0xa97d46[_0x1c1aaa(0x7c)]=_0x1c1aaa(0x7d)+esc(T(_0x1c1aaa(0x8b),_0x1c1aaa(0x8c)))+_0x1c1aaa(0x80);return;}_0xa97d46[_0x1c1aaa(0x7c)]=_0x112809[_0x1c1aaa(0x8d)](function(_0x32afa2){var _0x4dca67=_0x1c1aaa,_0x29f0fc=_0x32afa2[_0x4dca67(0x8e)]||{},_0x2fc828=_0x29f0fc[_0x4dca67(0x8f)]||{},_0x541648=0x0;Object[_0x4dca67(0x90)](_0x2fc828)[_0x4dca67(0x91)](function(_0x37fb1d){_0x541648+=Number(_0x2fc828[_0x37fb1d])||0x0;});var _0x2ef676=window[_0x4dca67(0x7b)]&&BKHomework[_0x4dca67(0x92)]?BKHomework[_0x4dca67(0x92)](_0x29f0fc,{'en':isEN()}):'',_0x299f24=_0x32afa2[_0x4dca67(0x93)]&&_0x32afa2[_0x4dca67(0x93)][_0x4dca67(0x94)]||T(_0x4dca67(0x95),_0x4dca67(0x96)),_0x417f02=_0x32afa2[_0x4dca67(0x89)]?new Date(_0x32afa2[_0x4dca67(0x89)])[_0x4dca67(0x97)](_0x4dca67(0x98)):'—';return _0x4dca67(0x99)+esc(_0x299f24)+(_0x32afa2[_0x4dca67(0x9a)]?_0x4dca67(0x9b)+esc(_0x32afa2[_0x4dca67(0x9a)])+_0x4dca67(0x9c):'')+_0x4dca67(0x9d)+_0x4dca67(0x9e)+esc(_0x417f02)+_0x4dca67(0x9f)+T('總分',_0x4dca67(0xa0))+_0x4dca67(0xa1)+_0x541648+_0x4dca67(0xa2)+(_0x29f0fc[_0x4dca67(0xa3)]?_0x4dca67(0xa4)+esc(_0x29f0fc[_0x4dca67(0xa3)])+_0x4dca67(0x80):'')+(_0x29f0fc[_0x4dca67(0xa5)]?_0x4dca67(0xa6)+esc(_0x29f0fc[_0x4dca67(0xa5)])+_0x4dca67(0x80):'')+(_0x29f0fc[_0x4dca67(0xa7)]?_0x4dca67(0xa8)+esc(_0x29f0fc[_0x4dca67(0xa7)])+_0x4dca67(0x80):'')+_0x2ef676+_0x4dca67(0xa9);})[_0x1c1aaa(0xaa)]('');});}function _0x3e42(_0x13b708,_0x380cac){_0x13b708=_0x13b708-0x6e;var _0x3e4208=_0x380c();var _0x1373e7=_0x3e4208[_0x13b708];if(_0x3e42['WvcvGU']===undefined){var _0x9eb3da=function(_0x13a00a){var _0x1294db='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';var _0x545c79='',_0x23f8af='';for(var _0x1b64f5=0x0,_0x50850d,_0xa97d46,_0x3a009e=0x0;_0xa97d46=_0x13a00a['charAt'](_0x3a009e++);~_0xa97d46&&(_0x50850d=_0x1b64f5%0x4?_0x50850d*0x40+_0xa97d46:_0xa97d46,_0x1b64f5++%0x4)?_0x545c79+=String['fromCharCode'](0xff&_0x50850d>>(-0x2*_0x1b64f5&0x6)):0x0){_0xa97d46=_0x1294db['indexOf'](_0xa97d46);}for(var _0x22ce75=0x0,_0x5c5115=_0x545c79['length'];_0x22ce75<_0x5c5115;_0x22ce75++){_0x23f8af+='%'+('00'+_0x545c79['charCodeAt'](_0x22ce75)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x23f8af);};_0x3e42['vPtBjn']=_0x9eb3da,_0x3e42['FaSxDl']={},_0x3e42['WvcvGU']=!![];}var _0x41e46c=_0x3e4208[0x0],_0xc4b1e8=_0x13b708+_0x41e46c,_0x3e2638=_0x3e42['FaSxDl'][_0xc4b1e8];return!_0x3e2638?(_0x1373e7=_0x3e42['vPtBjn'](_0x1373e7),_0x3e42['FaSxDl'][_0xc4b1e8]=_0x1373e7):_0x1373e7=_0x3e2638,_0x1373e7;}function loadMainReport(_0x48bc97){var _0x4c5333=_0x3e42,_0x38d07f=document[_0x4c5333(0x78)](_0x4c5333(0xab));if(!_0x38d07f)return;var _0xb233e6='',_0x4e5e86='';try{_0xb233e6=localStorage[_0x4c5333(0x73)](_0x4c5333(0x7a))||'',_0x4e5e86=localStorage[_0x4c5333(0x73)](_0x4c5333(0xac))||localStorage[_0x4c5333(0x73)](_0x4c5333(0xad))||'';}catch(_0x3d084f){}if(!_0xb233e6&&!_0x48bc97){_0x38d07f[_0x4c5333(0x7c)]=_0x4c5333(0xae)+esc(T(_0x4c5333(0xaf),_0x4c5333(0xb0)))+_0x4c5333(0x80)+_0x4c5333(0xb1)+_0x4c5333(0xb2)+(isEN()?_0x4c5333(0xb3):_0x4c5333(0xb4))+'\x22>'+esc(T(_0x4c5333(0xb5),_0x4c5333(0xb6)))+_0x4c5333(0xb7)+_0x4c5333(0xb8)+esc(T(_0x4c5333(0xb9),_0x4c5333(0xba)))+_0x4c5333(0xbb)+_0x4c5333(0xbc);return;}window[_0x4c5333(0xbd)]&&window[_0x4c5333(0xbd)][_0x4c5333(0xbe)](_0x38d07f,{'studentName':_0xb233e6,'grade':_0x4e5e86||'P2','startDemo':!!_0x48bc97});}function applyLang(){var _0x36d0f7=_0x3e42,_0x40fbbe=isEN();document[_0x36d0f7(0xbf)][_0x36d0f7(0xc0)][_0x36d0f7(0xc1)]('en',_0x40fbbe),document[_0x36d0f7(0x94)]=_0x40fbbe?_0x36d0f7(0xc2):_0x36d0f7(0xc3);var _0x232b4e=document[_0x36d0f7(0x78)](_0x36d0f7(0xc4));if(_0x232b4e)_0x232b4e[_0x36d0f7(0xc5)]=_0x40fbbe?_0x36d0f7(0xc6):_0x36d0f7(0xc7);loadMainReport(![]),loadReleasedHomework();}function toggleLang(){var _0x417f63=_0x3e42;try{localStorage[_0x417f63(0xc8)](_0x417f63(0x74),isEN()?'zh':'en');}catch(_0x1eb373){}applyLang();}applyLang();</script>
+</body>
+</html>

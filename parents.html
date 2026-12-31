@@ -5,31 +5,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="copyright" content="© 2026 德風教育，版權所有 All Rights Reserved，禁止複製／轉載／商用">
-<title>👨‍👩‍👧 家長須知與進度報告 · 吳Sir English Game</title>
+<title>👨‍👩‍👧 家長須知 · 吳Sir English Game</title>
 <style>
-  * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,"PingFang HK","Microsoft JhengHei","Noto Sans TC",sans-serif; }
-  body { background:linear-gradient(180deg,rgba(242,245,255,.76),rgba(232,228,252,.82)),url("assets/bg-battle-3d.jpg") center/cover fixed no-repeat; color:#1f2328; padding:16px 16px 48px; line-height:1.65; min-height:100vh; }
-  .wrap { max-width:740px; margin:0 auto; }
-  .topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
+  * { box-sizing:border-box; margin:0; padding:0; font-family:"Baloo 2",-apple-system,"PingFang HK","Microsoft JhengHei","Noto Sans TC",sans-serif; }
+  body { background:linear-gradient(180deg,rgba(242,245,255,.78),rgba(232,228,252,.86)),url("assets/rpg3d/battle-bg.jpg") center/cover fixed no-repeat; color:#1f2328; padding:16px 16px 56px; line-height:1.65; min-height:100vh; }
+  .wrap { max-width:780px; margin:0 auto; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); padding:10px 14px; border-radius:14px; border:1.5px solid #e2dcf8; }
   .topbar a { color:#6d28d9; text-decoration:none; font-weight:800; font-size:14px; }
   .topbar a:hover { text-decoration:underline; }
   .lang-btn { background:#7c3aed; color:#fff; border:none; border-radius:999px; padding:7px 14px; font-size:13px; font-weight:800; cursor:pointer; }
-  .hero { background:linear-gradient(135deg,#7c3aed,#118ab2); color:#fff; border-radius:16px; padding:24px 20px; text-align:center; margin-bottom:18px; }
-  .hero h1 { font-size:24px; margin-bottom:6px; }
-  .hero p { font-size:14.5px; opacity:.95; }
+  .hero { background:linear-gradient(135deg,#0aa06e 0%,#118ab2 55%,#6d28d9 125%); color:#fff; border-radius:20px; padding:26px 22px; text-align:center; margin-bottom:18px; box-shadow:0 12px 28px rgba(43,35,72,.14); }
+  .hero h1 { font-size:26px; margin-bottom:6px; font-weight:900; }
+  .hero p { font-size:14.5px; opacity:.96; }
   .badges { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:12px; }
-  .badge { background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.45); border-radius:999px; padding:4px 12px; font-size:12.5px; font-weight:800; }
-  h2 { font-size:18px; margin:22px 0 10px; color:#3b1d78; }
-  .card { background:#fff; border:1px solid #e3e8ee; border-radius:14px; padding:18px; margin-bottom:12px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:10px; margin:12px 0; }
-  .stat { background:#f7f4ff; border:1.5px solid #e6ddff; border-radius:12px; padding:12px; text-align:center; }
-  .stat b { display:block; font-size:22px; color:#5b21b6; }
-  .stat span { font-size:12.5px; color:#5a5278; font-weight:700; }
-  .row-item { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 11px; border-radius:10px; background:#f9fafb; border:1px solid #e7ecf0; margin-bottom:7px; font-size:13.5px; }
-  .row-item b { color:#2b2348; }
-  .row-item em { font-style:normal; color:#6d28d9; font-weight:800; white-space:nowrap; }
-  .pill { display:inline-block; background:#eaf7f0; color:#0a7a4b; border:1px solid #bfe8d3; border-radius:999px; padding:2px 9px; font-size:12px; font-weight:800; }
-  .gift-box { background:#fff9e6; border:1.5px solid #f2cf66; border-radius:12px; padding:14px; font-size:14.5px; color:#5f4300; }
+  .badge { background:rgba(255,255,255,.22); border:1px solid rgba(255,255,255,.45); border-radius:999px; padding:4px 12px; font-size:12.5px; font-weight:800; }
+  .report-banner { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; background:linear-gradient(135deg,#f5f3ff,#ede9fe); border:2px solid #c4b5fd; border-radius:16px; padding:14px 18px; margin-bottom:18px; }
+  .report-banner p { font-size:14px; color:#3b1d78; font-weight:700; }
+  .report-banner a { display:inline-flex; align-items:center; gap:6px; background:linear-gradient(180deg,#7c3aed,#6d28d9); color:#fff; text-decoration:none; font-weight:900; font-size:13.5px; padding:9px 16px; border-radius:999px; box-shadow:0 3px 0 #4c1d95; white-space:nowrap; }
+  h2 { font-size:18.5px; margin:22px 0 10px; color:#3b1d78; font-weight:900; }
+  .card { background:#fff; border:2px solid #ece7f8; border-radius:18px; padding:18px; margin-bottom:12px; box-shadow:0 8px 20px rgba(43,35,72,.06); }
+  .gift-box { background:#fff9e6; border:2px solid #f2cf66; border-radius:14px; padding:14px; font-size:14.5px; color:#5f4300; }
   .step { display:flex; gap:12px; align-items:flex-start; }
   .num { background:#7c3aed; color:#fff; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-weight:900; font-size:14px; flex-shrink:0; margin-top:2px; }
   .step p { font-size:14.5px; }
@@ -43,15 +38,14 @@
   details:last-child { border-bottom:none; }
   summary { font-weight:800; font-size:14.5px; color:#3a2a70; cursor:pointer; }
   details p { margin-top:6px; font-size:14px; color:#424a53; }
-  .note { background:#fff8c5; border:1px solid #e8c96a; border-radius:10px; padding:12px 14px; font-size:14px; margin-top:10px; }
   .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
-  .back { flex:1; min-width:170px; display:block; text-align:center; background:#7c3aed; color:#fff; text-decoration:none; padding:13px; border-radius:12px; font-weight:800; font-size:15px; }
-  .back.alt { background:#fff; color:#4c1d95; border:2px solid #d8ccff; }
-  .btn-sm { background:#7c3aed; color:#fff; border:none; border-radius:9px; padding:7px 12px; font-size:12.5px; font-weight:800; cursor:pointer; }
+  .back { flex:1; min-width:170px; display:block; text-align:center; background:linear-gradient(180deg,#7c3aed,#6d28d9); color:#fff; text-decoration:none; padding:13px; border-radius:14px; font-weight:900; font-size:15px; box-shadow:0 4px 0 #4c1d95; }
+  .back.alt { background:#fff; color:#4c1d95; border:2px solid #d8ccff; box-shadow:0 4px 0 #e2dcf8; }
   [data-lang="en"] { display:none; }
   body.en [data-lang="zh"] { display:none; }
   body.en [data-lang="en"] { display:block; }
   body.en span[data-lang="en"], body.en a[data-lang="en"] { display:inline; }
+  body.en .report-banner a[data-lang="en"] { display:inline-flex; }
 </style>
 </head>
 <body>
@@ -59,7 +53,10 @@
   <div class="topbar">
     <div>
       <a href="index.html" data-lang="zh">← 返回主頁</a>
-      <a href="index.html" data-lang="en">← Back to Home</a>
+      <a href="en.html" data-lang="en">← Back to Home</a>
+      &nbsp;·&nbsp;
+      <a href="report.html" data-lang="zh">📊 學生進度報告</a>
+      <a href="report.html" data-lang="en">📊 Student Progress Report</a>
       &nbsp;·&nbsp;
       <a href="privacy.html" data-lang="zh">🔒 私隱政策</a>
       <a href="privacy.html" data-lang="en">🔒 Privacy Policy</a>
@@ -71,10 +68,10 @@
   </div>
 
   <div class="hero">
-    <h1 data-lang="zh">👨‍👩‍👧 家長須知與子女進度報告</h1>
-    <h1 data-lang="en">👨‍👩‍👧 Parents Guide &amp; Child Progress Report</h1>
-    <p data-lang="zh">了解吳Sir English Game 學些什麼、怎樣安全遊玩，並即時查看子女的學習進度。</p>
-    <p data-lang="en">See what your child learns, how we keep play safe, and check their individual progress right here.</p>
+    <h1 data-lang="zh">👨‍👩‍👧 家長須知</h1>
+    <h1 data-lang="en">👨‍👩‍👧 Parent Guide</h1>
+    <p data-lang="zh">了解吳Sir English Game 學些什麼、怎樣保護小朋友私隱與護眼，以及聯機對戰玩法。</p>
+    <p data-lang="en">Learn what your child practises, how we keep learning safe and healthy, and how multiplayer works.</p>
     <div class="badges">
       <span class="badge" data-lang="zh">✅ 100% 免費開放</span>
       <span class="badge" data-lang="en">✅ 100% Free to Use</span>
@@ -85,60 +82,54 @@
     </div>
   </div>
 
-  <!-- ================= 1. 個人子女進度報告 ================= -->
-  <h2 id="report" data-lang="zh">📊 子女個人學習報告（只顯示當前登入學生）</h2>
-  <h2 data-lang="en">📊 Individual Child Progress Report (Signed-in Student Only)</h2>
-  <div class="card" id="childReportCard">
-    <div id="childReportBody">載入中…</div>
+  <div class="report-banner">
+    <p data-lang="zh">📊 想查看小朋友的六維能力雷達、強弱項診斷及已批改功課？已設獨立報告專頁：</p>
+    <p data-lang="en">📊 Looking for your child's 6-Skill Radar, strengths/weaknesses &amp; marked homework? Visit the dedicated report page:</p>
+    <a href="report.html" data-lang="zh">📊 前往學生進度報告 ➜</a>
+    <a href="report.html" data-lang="en">📊 Open Student Progress Report ➜</a>
   </div>
 
-  <!-- ================= 1b. 功課上載與批改（已發佈） ================= -->
-  <h2 data-lang="zh">📤 功課上載與批改（吳Sir 覆核發佈後先看到）</h2>
-  <h2 data-lang="en">📤 Homework & Marking (visible after Mr Ng reviews and releases)</h2>
-  <div class="card" id="hwCard">
-    <div id="hwBody">載入中…</div>
-  </div>
-
-  <!-- ================= 2. 學習內容、免費說明與小禮物 ================= -->
-  <h2 data-lang="zh">📚 遊戲學些什麼？怎樣配合香港學校英文？</h2>
+  <!-- ================= 1. 學習內容與香港課程對應 ================= -->
+  <h2 data-lang="zh">📚 遊戲學些什麼？怎樣配合香港學校英文課程？</h2>
   <h2 data-lang="en">📚 What Does the Game Teach? (HK School Alignment)</h2>
   <div class="card">
     <div data-lang="zh">
-      <p style="margin-bottom:10px">本網站按香港小學（<strong>P1–P6</strong>）及初中（<strong>F1–F3</strong>）英文課程設計，涵蓋學校測驗、考試及 TSA 常見課題：</p>
+      <p style="margin-bottom:10px">本網站按香港小學（<strong>P1–P6</strong>）及初中（<strong>F1–F3</strong>）英文課程設計，結合 3D 冒險實戰及 28 份分級單元練習，涵蓋學校測驗、考試及 TSA 常見課題：</p>
       <ul class="tips">
-        <li>🔤 <b>生字與拼寫（Vocabulary &amp; Spelling）</b>：配合發音、拆音節和實境例句記生字。</li>
-        <li>✍️ <b>文法運用（Grammar &amp; Tenses）</b>：時態、介詞、比較級、連接詞、被動語態等，配合即時錯題提示。</li>
-        <li>📖 <b>閱讀理解與寫作（Reading &amp; Writing）</b>：分級短文理解、重組句子及寫作引導。</li>
+        <li>🎧 <b>聽力感知（Listening）</b>：真人英式／美式發音及語速調校（1.0× / 0.75×），訓練聽音辨字與句子聽寫填充。</li>
+        <li>🎤 <b>口語詠唱（Speaking）</b>：支援即時語音辨識朗讀及免開咪跟讀重組，附清晰家長語音私隱選擇。</li>
+        <li>📖 <b>閱讀與寫完整句（Reading &amp; Writing）</b>：分級短文理解、重組句子，並訓練親手打出首字母大楷、句尾句號的完整英文答句。</li>
+        <li>✍️ <b>文法變形與串字（Grammar &amp; Spelling）</b>：涵蓋時態變形（如 <code>am swimming</code>）、介詞、情態動詞及 Phonics 串字實戰打字，絕非單靠估 MC。</li>
         <li>📕 <b>個人錯題庫</b>：自動收集小朋友做錯的題目，方便重做溫習。</li>
-        <li>⏱ <b>建議程度與時間</b>：按子女就讀年級選對應關卡，<b>建議每日玩 15 分鐘</b>（系統玩滿 15 分鐘會彈出護眼休息提醒）。</li>
-        <li>💯 <b>收費說明</b>：本網站現為 <b>100% 免費</b>，無隱藏收費、無第三方廣告。</li>
+        <li>⏱ <b>建議每日時間與收費</b>：建議每日練習 <b>15 分鐘</b>（系統玩滿 15 分鐘會彈出護眼休息提醒）；本網站現為 <b>100% 免費</b>，無隱藏收費、無第三方廣告。</li>
       </ul>
     </div>
     <div data-lang="en">
-      <p style="margin-bottom:10px">Designed for Hong Kong Primary (<strong>P1–P6</strong>) and Junior Secondary (<strong>F1–F3</strong>) English syllabuses, covering common textbook, exam, and TSA topics:</p>
+      <p style="margin-bottom:10px">Designed for Hong Kong Primary (<strong>P1–P6</strong>) and Junior Secondary (<strong>F1–F3</strong>) English syllabuses, combining 3D RPG battles with 28 graded exercises covering common textbook, exam, and TSA topics:</p>
       <ul class="tips">
-        <li>🔤 <b>Vocabulary &amp; Spelling</b>: audio pronunciation, syllable breakdown, and contextual examples.</li>
-        <li>✍️ <b>Grammar &amp; Tenses</b>: tenses, prepositions, comparatives, connectives, and instant feedback on mistakes.</li>
-        <li>📖 <b>Reading &amp; Writing</b>: graded reading passages, sentence building, and guided writing.</li>
-        <li>📕 <b>Personal Mistake Bank</b>: automatically saves wrong answers so your child can review and retry.</li>
-        <li>⏱ <b>Recommended Level &amp; Daily Time</b>: choose your child's school grade; <b>15 minutes per day</b> is recommended (a gentle break reminder pops up at 15 minutes).</li>
-        <li>💯 <b>Pricing</b>: Currently <b>100% Free</b>, with no hidden fees and no third-party ads.</li>
+        <li>🎧 <b>Listening Sense</b>: Multi-speed British/American audio (1.0× / 0.75×) for ear-training and dictation.</li>
+        <li>🎤 <b>Speaking Cast</b>: Live pronunciation practice plus a privacy-safe No-Mic Shadow Mode.</li>
+        <li>📖 <b>Reading &amp; Complete Sentences</b>: Graded reading comprehension with real full-sentence writing (capitalization &amp; punctuation checked).</li>
+        <li>✍️ <b>Grammar &amp; Spelling Forge</b>: Active verb-tense typing (e.g. <code>am swimming</code>), prepositions, modal verbs, and phonics spelling — not just guessing MCQs.</li>
+        <li>📕 <b>Personal Mistake Bank</b>: Automatically saves wrong answers so your child can review and retry.</li>
+        <li>⏱ <b>Daily Time &amp; Pricing</b>: <b>15 minutes per day</b> is recommended (an eye-break reminder pops up at 15 minutes). Currently <b>100% Free</b>, with no hidden fees and no third-party ads.</li>
       </ul>
     </div>
   </div>
 
+  <!-- ================= 2. 頭目小禮物 ================= -->
   <h2 data-lang="zh">🎁 打贏頭目的「小禮物」是什麼？怎樣領取？</h2>
   <h2 data-lang="en">🎁 Boss Victory "Small Gift" — What Is It &amp; How to Claim?</h2>
   <div class="card">
     <div class="gift-box" data-lang="zh">
       <strong>雙重獎勵鼓勵小朋友完成練習：</strong><br>
-      1. <b>遊戲內獎勵</b>：打贏頭目即自動獲得額外金幣、星星、經驗值（XP），可以升級寵物和解鎖飾物。<br>
-      2. <b>課堂實體小禮物</b>：吳Sir 的學生打贏頭目後，可以<b>截圖（Screenshot）通關畫面</b>，下次上堂給吳Sir 看，就可以領取一份小禮物以作鼓勵！
+      1. <b>遊戲內獎勵</b>：打贏王城大魔王或完成 3 場勝利即獲得額外金幣、星星、經驗值（XP），並可進化拍檔寵物及解鎖裝備。<br>
+      2. <b>課堂實體小禮物</b>：吳Sir 的學生打贏頭目或取得 S 級能力雷達後，可以<b>截圖（Screenshot）通關畫面或進度報告</b>，下次上堂給吳Sir 看，即可領取一份實體小禮物以作鼓勵！
     </div>
     <div class="gift-box" data-lang="en">
       <strong>Two-part reward to motivate completion:</strong><br>
-      1. <b>In-game rewards</b>: Beating the boss automatically awards bonus coins, stars, and XP to level up pets and unlock accessories.<br>
-      2. <b>Classroom gift from Mr Ng</b>: Students in Mr Ng's classes can <b>take a screenshot of the victory screen</b> and show it to Mr Ng in class to claim a small physical gift!
+      1. <b>In-game rewards</b>: Beating the Castle Boss or winning 3 battles awards bonus coins, stars, XP, and partner evolution.<br>
+      2. <b>Classroom gift from Mr Ng</b>: Students in Mr Ng's classes can <b>take a screenshot of the victory screen or S-Rank Progress Report</b> and show it to Mr Ng in class to claim a small physical gift!
     </div>
   </div>
 
@@ -156,15 +147,19 @@
         <p>聯機對戰房間只憑 6 位房號進入，而且<strong>沒有自由打字聊天</strong>，只提供預設安全鼓勵按鈕（如「加油！」「Good job!」「Ready!」），杜絕不當字眼。</p>
       </details>
       <details>
-        <summary>3. 怎樣控制小朋友的螢幕時間？</summary>
-        <p>系統會記錄每日遊玩分鐘，玩滿 <strong>15 分鐘</strong>會自動彈出護眼休息提醒，家長亦可隨時在本頁上方查看今天遊玩時間。</p>
+        <summary>3. 口語練習／戰鬥使用麥克風安全嗎？</summary>
+        <p>啟用「🎤 口語大招」前系統會先詢問家長與同學意願。如啟用真咪，瀏覽器內置語音辨識（Web Speech API）或會將短暫語音傳送至瀏覽器供應商（如 Google／Apple）作即時文字轉換，本站不會儲存戰鬥錄音；家長亦可隨時選用<strong>「🔇 免開咪跟讀重組模式」</strong>。</p>
       </details>
       <details>
-        <summary>4. 小朋友忘記密碼怎麼辦？</summary>
+        <summary>4. 怎樣控制小朋友的螢幕時間？</summary>
+        <p>系統會記錄每日遊玩分鐘，玩滿 <strong>15 分鐘</strong>會自動彈出護眼休息提醒，家長亦可隨時到<a href="report.html" style="color:#6d28d9;font-weight:700">「📊 學生進度報告」</a>查看今天及近 7 日遊玩時間。</p>
+      </details>
+      <details>
+        <summary>5. 小朋友忘記密碼怎麼辦？</summary>
         <p><b>可以自己重設：</b>按登入畫面的「🔑 忘記密碼？自己重設」→ 輸入小朋友註冊時用的名 → 設定新密碼即可（舊進度、分數、星星、寵物全部保留）。如果連註冊個名都忘記，可以按「開一個新帳號」重新開始，或者去<a href="contact.html?type=reset" style="color:#6d28d9;font-weight:700">聯絡表格（重設密碼）</a>找吳Sir幫手。</p>
       </details>
       <details>
-        <summary>5. 怎樣查詢、更正或刪除子女帳戶資料？</summary>
+        <summary>6. 怎樣查詢、更正或刪除子女帳戶資料？</summary>
         <p>請去<a href="contact.html?type=privacy" style="color:#6d28d9;font-weight:700">聯絡表格（私隱／刪除帳戶）</a>提交申請，我們會於 14 日內處理並回覆。詳情可參閱<a href="privacy.html" style="color:#6d28d9;font-weight:700">《私隱政策聲明》</a>。</p>
       </details>
     </div>
@@ -178,15 +173,19 @@
         <p>Multiplayer rooms require a 6-character room code and have <strong>no free-text chat</strong> — only preset safe quick-chat buttons (e.g. "Good job!", "Ready!").</p>
       </details>
       <details>
-        <summary>3. How is screen time managed?</summary>
-        <p>Daily play minutes are tracked automatically, and a friendly eye-break popup appears after <strong>15 minutes</strong>. You can also check today's play time in the report above.</p>
+        <summary>3. How does microphone privacy work in Speaking battles?</summary>
+        <p>A privacy consent prompt appears before using the microphone. Browser speech recognition may send short audio to the browser vendor for transcription and is never stored by this site. Families can switch to <strong>No-Mic Shadow Mode</strong> anytime.</p>
       </details>
       <details>
-        <summary>4. What if my child forgets their password?</summary>
+        <summary>4. How is screen time managed?</summary>
+        <p>Daily play minutes are tracked automatically, and a friendly eye-break popup appears after <strong>15 minutes</strong>. You can check today's and 7-day play time anytime in the <a href="report.html" style="color:#6d28d9;font-weight:700">Student Progress Report</a>.</p>
+      </details>
+      <details>
+        <summary>5. What if my child forgets their password?</summary>
         <p><b>Self-service reset:</b> Tap "🔑 Forgot password? Reset it" on the login screen → enter the name your child signed up with → set a new password (all progress, scores, stars and pets are kept). If you forgot the name too, create a new account, or use the <a href="contact.html?type=reset" style="color:#6d28d9;font-weight:700">Contact Form (Password Reset)</a> to ask Mr Ng.</p>
       </details>
       <details>
-        <summary>5. How can I request account deletion or data correction?</summary>
+        <summary>6. How can I request account deletion or data correction?</summary>
         <p>Submit a request via the <a href="contact.html?type=privacy" style="color:#6d28d9;font-weight:700">Contact Form (Privacy / Delete Account)</a>. We will process and reply within 14 days. See our <a href="privacy.html" style="color:#6d28d9;font-weight:700">Privacy Policy</a> for full details.</p>
       </details>
     </div>
@@ -205,7 +204,7 @@
       </div>
     </div>
     <img class="shot" src="assets/parents-lobby.png" alt="主頁聯機對戰卡">
-    <div class="caption" data-lang="zh">▲ 主頁中間那張「🎮 聯機對戰」卡</div>
+    <div class="caption" data-lang="zh">▲ 主頁的「🎮 聯機對戰」卡</div>
     <div class="caption" data-lang="en">▲ The Multiplayer card on the homepage</div>
   </div>
 
@@ -262,15 +261,15 @@
 
   <div class="actions">
     <a class="back" href="index.html" data-lang="zh">🎮 回去主頁開始玩 ➜</a>
-    <a class="back" href="index.html" data-lang="en">🎮 Back to Homepage ➜</a>
+    <a class="back" href="en.html" data-lang="en">🎮 Back to Homepage ➜</a>
+    <a class="back alt" href="report.html" data-lang="zh">📊 查看學生進度報告</a>
+    <a class="back alt" href="report.html" data-lang="en">📊 Student Progress Report</a>
     <a class="back alt" href="contact.html" data-lang="zh">📬 聯絡吳Sir</a>
     <a class="back alt" href="contact.html" data-lang="en">📬 Contact Mr Ng</a>
   </div>
 </div>
 
 <script src="assets/bgm-player.js"></script>
-<script src="assets/homework-store.js"></script>
-<script>var _0x14093e=_0x3b0e;const FB=_0x14093e(0x180),GAMES=[[_0x14093e(0x181),_0x14093e(0x182)],[_0x14093e(0x183),_0x14093e(0x184)],[_0x14093e(0x185),_0x14093e(0x186)],[_0x14093e(0x187),_0x14093e(0x188)],[_0x14093e(0x189),_0x14093e(0x18a)],[_0x14093e(0x18b),_0x14093e(0x18c)],[_0x14093e(0x18d),_0x14093e(0x18e)],[_0x14093e(0x18f),_0x14093e(0x190)],[_0x14093e(0x191),_0x14093e(0x192)],[_0x14093e(0x193),_0x14093e(0x194)],[_0x14093e(0x195),_0x14093e(0x196)],[_0x14093e(0x197),_0x14093e(0x198)],[_0x14093e(0x199),_0x14093e(0x19a)],[_0x14093e(0x19b),_0x14093e(0x19c)],[_0x14093e(0x19d),_0x14093e(0x19e)],[_0x14093e(0x19f),_0x14093e(0x1a0)],[_0x14093e(0x1a1),_0x14093e(0x1a2)],[_0x14093e(0x1a3),_0x14093e(0x1a4)],[_0x14093e(0x1a5),_0x14093e(0x1a6)],[_0x14093e(0x1a7),_0x14093e(0x1a8)],[_0x14093e(0x1a9),_0x14093e(0x1aa)],[_0x14093e(0x1ab),_0x14093e(0x1ac)],[_0x14093e(0x1ad),_0x14093e(0x1ae)],[_0x14093e(0x1af),_0x14093e(0x1b0)],[_0x14093e(0x1b1),_0x14093e(0x1b2)],[_0x14093e(0x1b3),_0x14093e(0x1b4)],[_0x14093e(0x1b5),_0x14093e(0x1b6)],[_0x14093e(0x1b7),_0x14093e(0x1b8)]];function esc(_0xbee65a){var _0x34d2a3=_0x14093e;return String(_0xbee65a==null?'':_0xbee65a)[_0x34d2a3(0x1b9)](/&/g,_0x34d2a3(0x1ba))[_0x34d2a3(0x1b9)](/</g,_0x34d2a3(0x1bb))[_0x34d2a3(0x1b9)](/>/g,_0x34d2a3(0x1bc))[_0x34d2a3(0x1b9)](/"/g,_0x34d2a3(0x1bd));}function isEN(){var _0x10db74=_0x14093e;try{return localStorage[_0x10db74(0x1be)](_0x10db74(0x1bf))==='en';}catch(_0x10a96e){return![];}}function T(_0x18909b,_0x4bed39){return isEN()?_0x4bed39:_0x18909b;}function todayStr(){var _0x5af5be=_0x14093e,_0x19cc52=new Date();return _0x19cc52[_0x5af5be(0x1c0)]()+'-'+('0'+(_0x19cc52[_0x5af5be(0x1c1)]()+0x1))[_0x5af5be(0x1c2)](-0x2)+'-'+('0'+_0x19cc52[_0x5af5be(0x1c3)]())[_0x5af5be(0x1c2)](-0x2);}function fbGet(_0x4c130d){var _0x1e2340=_0x14093e;return fetch(FB+'/'+_0x4c130d+_0x1e2340(0x1c4),{'cache':_0x1e2340(0x1c5)})[_0x1e2340(0x1c6)](function(_0x44a0a8){var _0x236091=_0x1e2340;return _0x44a0a8[_0x236091(0x1c7)]()[_0x236091(0x1c8)](function(){return null;});})[_0x1e2340(0x1c8)](function(){return null;});}function applyLang(){var _0x2464e8=_0x14093e,_0x4e1df1=isEN();document[_0x2464e8(0x1c9)][_0x2464e8(0x1ca)][_0x2464e8(0x1cb)]('en',_0x4e1df1);var _0x3d6d9a=document[_0x2464e8(0x1cc)](_0x2464e8(0x1cd));if(_0x3d6d9a)_0x3d6d9a[_0x2464e8(0x1ce)]=_0x4e1df1?_0x2464e8(0x1cf):_0x2464e8(0x1d0);loadChildReport(),loadReleasedHomework();}function stuIdOf(_0x54f30b){var _0x1ed4eb=_0x14093e;return(_0x54f30b||_0x1ed4eb(0x1d1))[_0x1ed4eb(0x1d2)]()[_0x1ed4eb(0x1d3)]()[_0x1ed4eb(0x1b9)](/[.#$\[\]\/\s]+/g,'_');}function loadReleasedHomework(){var _0x458a4b=_0x14093e,_0x34eaac=document[_0x458a4b(0x1cc)](_0x458a4b(0x1d4));if(!_0x34eaac)return;var _0x419230='';try{_0x419230=localStorage[_0x458a4b(0x1be)](_0x458a4b(0x1d5))||'';}catch(_0xcb5e11){}if(!_0x419230||!window[_0x458a4b(0x1d6)]){_0x34eaac[_0x458a4b(0x1d7)]=_0x458a4b(0x1d8)+esc(T(_0x458a4b(0x1d9),_0x458a4b(0x1da)))+_0x458a4b(0x1db);return;}_0x34eaac[_0x458a4b(0x1d7)]=_0x458a4b(0x1d8)+esc(T(_0x458a4b(0x1dc),_0x458a4b(0x1dd)))+_0x458a4b(0x1db),BKHomework[_0x458a4b(0x1de)]()[_0x458a4b(0x1c6)](function(_0x3662a5){var _0x5d2c7e=_0x458a4b,_0xf554a=_0x3662a5[_0x5d2c7e(0x1df)](function(_0x4827ee){var _0x2cb2a5=_0x5d2c7e;return _0x4827ee[_0x2cb2a5(0x1e0)]===_0x2cb2a5(0x1e1)&&(_0x4827ee[_0x2cb2a5(0x1e2)]===stuIdOf(_0x419230)||_0x4827ee[_0x2cb2a5(0x1e3)]===_0x419230);})[_0x5d2c7e(0x1e4)](function(_0x51755a,_0x27173f){var _0x339b32=_0x5d2c7e;return(_0x27173f[_0x339b32(0x1e5)]||0x0)-(_0x51755a[_0x339b32(0x1e5)]||0x0);});if(!_0xf554a[_0x5d2c7e(0x1e6)]){_0x34eaac[_0x5d2c7e(0x1d7)]=_0x5d2c7e(0x1d8)+esc(T(_0x5d2c7e(0x1e7),_0x5d2c7e(0x1e8)))+_0x5d2c7e(0x1db);return;}_0x34eaac[_0x5d2c7e(0x1d7)]=_0xf554a[_0x5d2c7e(0x1e9)](function(_0x4b8ae9){var _0x119a7e=_0x5d2c7e,_0x49b419=_0x4b8ae9[_0x119a7e(0x1ea)]||{},_0x5d7352=_0x49b419[_0x119a7e(0x1eb)]||{},_0x4f996d=0x0;Object[_0x119a7e(0x1ec)](_0x5d7352)[_0x119a7e(0x1ed)](function(_0x339f8d){_0x4f996d+=Number(_0x5d7352[_0x339f8d])||0x0;});var _0x12e9d0=window[_0x119a7e(0x1d6)]&&BKHomework[_0x119a7e(0x1ee)]?BKHomework[_0x119a7e(0x1ee)](_0x49b419,{'en':isEN()}):'',_0x4b3318=_0x4b8ae9[_0x119a7e(0x1ef)]&&_0x4b8ae9[_0x119a7e(0x1ef)][_0x119a7e(0x1f0)]||_0x119a7e(0x1f1)+esc(T('功課',_0x119a7e(0x1f2))),_0x52b299=_0x4b8ae9[_0x119a7e(0x1e5)]?new Date(_0x4b8ae9[_0x119a7e(0x1e5)])[_0x119a7e(0x1f3)](_0x119a7e(0x1f4)):'—';return _0x119a7e(0x1f5)+esc(_0x4b3318)+(_0x4b8ae9[_0x119a7e(0x1f6)]?_0x119a7e(0x1f7)+esc(_0x4b8ae9[_0x119a7e(0x1f6)])+_0x119a7e(0x1f8):'')+_0x119a7e(0x1f9)+_0x119a7e(0x1fa)+esc(_0x52b299)+_0x119a7e(0x1fb)+T('總分',_0x119a7e(0x1fc))+_0x119a7e(0x1fd)+_0x4f996d+_0x119a7e(0x1f9)+(_0x4b8ae9[_0x119a7e(0x1ef)]&&_0x4b8ae9[_0x119a7e(0x1ef)][_0x119a7e(0x1fe)]?_0x119a7e(0x1ff)+esc(_0x4b8ae9[_0x119a7e(0x1ef)][_0x119a7e(0x1fe)]):'')+_0x119a7e(0x200)+(_0x49b419[_0x119a7e(0x201)]?_0x119a7e(0x202)+esc(_0x49b419[_0x119a7e(0x201)])+_0x119a7e(0x1db):'')+(_0x49b419[_0x119a7e(0x203)]?_0x119a7e(0x204)+esc(_0x49b419[_0x119a7e(0x203)])+_0x119a7e(0x1db):'')+_0x12e9d0+_0x119a7e(0x200);})[_0x5d2c7e(0x205)]('');});}function toggleLang(){var _0x10cdfe=_0x14093e;try{localStorage[_0x10cdfe(0x206)](_0x10cdfe(0x1bf),isEN()?'zh':'en');}catch(_0x55c150){}applyLang();}async function loadChildReport(){var _0x4ec41d=_0x14093e,_0x5bcacb=document[_0x4ec41d(0x1cc)](_0x4ec41d(0x207)),_0x38af1d='',_0x4c6f1b='';try{_0x38af1d=localStorage[_0x4ec41d(0x1be)](_0x4ec41d(0x1d5))||'',_0x4c6f1b=localStorage[_0x4ec41d(0x1be)](_0x4ec41d(0x208))||'';}catch(_0x4440e5){}if(!_0x38af1d){_0x5bcacb[_0x4ec41d(0x1d7)]=_0x4ec41d(0x209)+esc(T(_0x4ec41d(0x20a),_0x4ec41d(0x20b)))+_0x4ec41d(0x1db)+_0x4ec41d(0x20c)+esc(T(_0x4ec41d(0x20d),_0x4ec41d(0x20e)))+_0x4ec41d(0x20f);return;}_0x5bcacb[_0x4ec41d(0x1d7)]=_0x4ec41d(0x210)+esc(T(_0x4ec41d(0x211)+_0x38af1d+_0x4ec41d(0x212),_0x4ec41d(0x213)+_0x38af1d+'\x22…'))+_0x4ec41d(0x1db);var _0x3f5e53=encodeURIComponent(_0x38af1d),[_0x1b3f5c,_0x45ea24,_0x51b0e7]=await Promise[_0x4ec41d(0x214)]([fbGet(_0x4ec41d(0x215)+_0x3f5e53),fbGet(_0x4ec41d(0x216)+_0x3f5e53),fbGet(_0x4ec41d(0x217)+_0x3f5e53)]),_0x97d03d=await Promise[_0x4ec41d(0x214)](GAMES[_0x4ec41d(0x1e9)](function(_0x1eb740){var _0x24bace=_0x4ec41d;return fbGet(_0x24bace(0x218)+_0x1eb740[0x0]+_0x24bace(0x219)+_0x3f5e53)[_0x24bace(0x1c6)](function(_0x1ce751){var _0x29e8d6=_0x24bace;return _0x1ce751&&typeof _0x1ce751===_0x29e8d6(0x21a)?{'id':_0x1eb740[0x0],'label':_0x1eb740[0x1],'rec':_0x1ce751}:null;});})),_0x19473b=_0x97d03d[_0x4ec41d(0x1df)](Boolean),_0x1c5c53=todayStr(),_0x58560d=0x0,_0xa50dd5=0x0;try{var _0x2cdd5f=JSON[_0x4ec41d(0x21b)](localStorage[_0x4ec41d(0x1be)](_0x4ec41d(0x21c))||'{}');if(_0x2cdd5f[_0x38af1d]&&_0x2cdd5f[_0x38af1d][_0x4ec41d(0x21d)]===_0x1c5c53)_0x58560d=Math[_0x4ec41d(0x21e)](_0x58560d,_0x2cdd5f[_0x38af1d][_0x4ec41d(0x21f)]||0x0);}catch(_0x1bd311){}if(_0x51b0e7&&typeof _0x51b0e7===_0x4ec41d(0x21a)){var _0x5d0fba=Date[_0x4ec41d(0x220)]()-0x7*0x5265c00;Object[_0x4ec41d(0x1ec)](_0x51b0e7)[_0x4ec41d(0x1ed)](function(_0x579fc){var _0x25ef32=_0x4ec41d,_0x553671=_0x51b0e7[_0x579fc],_0x20f70f=_0x553671&&typeof _0x553671===_0x25ef32(0x21a)?_0x553671[_0x25ef32(0x21f)]||0x0:Number(_0x553671)||0x0;if(_0x579fc===_0x1c5c53)_0x58560d=Math[_0x25ef32(0x21e)](_0x58560d,_0x20f70f);var _0x450f45=Date[_0x25ef32(0x21b)](_0x579fc);if(!isNaN(_0x450f45)&&_0x450f45>=_0x5d0fba)_0xa50dd5+=_0x20f70f;});}if(_0xa50dd5<_0x58560d)_0xa50dd5=_0x58560d;var _0x31d4f9=(_0x1b3f5c&&_0x1b3f5c[_0x4ec41d(0x221)]?_0x1b3f5c[_0x4ec41d(0x221)]:0x0)+(_0x45ea24&&_0x45ea24[_0x4ec41d(0x221)]?_0x45ea24[_0x4ec41d(0x221)]:0x0),_0x20599a=0x0,_0x524b52=[];_0x19473b[_0x4ec41d(0x1ed)](function(_0x166552){var _0x380426=_0x4ec41d;_0x31d4f9+=_0x166552[_0x380426(0x222)][_0x380426(0x221)]||0x0;if(Array[_0x380426(0x223)](_0x166552[_0x380426(0x222)][_0x380426(0x224)]))_0x20599a+=_0x166552[_0x380426(0x222)][_0x380426(0x224)][_0x380426(0x1e6)],_0x166552[_0x380426(0x222)][_0x380426(0x224)][_0x380426(0x1c2)](0x0,0x3)[_0x380426(0x1ed)](function(_0x28bac3){var _0x4979fc=_0x380426,_0x52225f=typeof _0x28bac3===_0x4979fc(0x225)?_0x28bac3:_0x28bac3&&(_0x28bac3['q']||_0x28bac3[_0x4979fc(0x226)]||_0x28bac3['w']||_0x28bac3[_0x4979fc(0x227)])?_0x28bac3['q']||_0x28bac3[_0x4979fc(0x226)]||_0x28bac3['w']||_0x28bac3[_0x4979fc(0x227)]:'';if(_0x52225f)_0x524b52[_0x4979fc(0x228)](_0x166552[_0x4979fc(0x229)]+':\x20'+String(_0x52225f)[_0x4979fc(0x1c2)](0x0,0x37));});else typeof _0x166552[_0x380426(0x222)][_0x380426(0x22a)]===_0x380426(0x22b)&&(_0x20599a+=_0x166552[_0x380426(0x222)][_0x380426(0x22a)]);});var _0x34e94a=_0x4ec41d(0x22c)+_0x4ec41d(0x22d)+esc(_0x38af1d)+_0x4ec41d(0x22e)+(_0x4c6f1b?_0x4ec41d(0x22f)+esc(_0x4c6f1b)+_0x4ec41d(0x1f8):'')+_0x4ec41d(0x200)+_0x4ec41d(0x230)+esc(T(_0x4ec41d(0x231),_0x4ec41d(0x232)))+_0x4ec41d(0x233)+_0x4ec41d(0x234)+_0x4ec41d(0x235)+_0x58560d+'\x20'+esc(T('分鐘',_0x4ec41d(0x236)))+_0x4ec41d(0x237)+esc(T(_0x4ec41d(0x238),_0x4ec41d(0x239)))+_0x4ec41d(0x23a)+_0x4ec41d(0x235)+_0xa50dd5+'\x20'+esc(T('分鐘',_0x4ec41d(0x236)))+_0x4ec41d(0x237)+esc(T(_0x4ec41d(0x23b),_0x4ec41d(0x23c)))+_0x4ec41d(0x23a)+_0x4ec41d(0x23d)+_0x31d4f9+_0x4ec41d(0x237)+esc(T(_0x4ec41d(0x23e),_0x4ec41d(0x23f)))+_0x4ec41d(0x23a)+_0x4ec41d(0x235)+_0x19473b[_0x4ec41d(0x1e6)]+_0x4ec41d(0x237)+esc(T(_0x4ec41d(0x240),_0x4ec41d(0x241)))+_0x4ec41d(0x23a)+_0x4ec41d(0x200);_0x1b3f5c&&(_0x1b3f5c['lv']||_0x1b3f5c[_0x4ec41d(0x221)])&&(_0x34e94a+=_0x4ec41d(0x242)+esc(T(_0x4ec41d(0x243),_0x4ec41d(0x244)))+_0x4ec41d(0x245)+(_0x1b3f5c['lv']||0x1)+_0x4ec41d(0x246)+(_0x1b3f5c[_0x4ec41d(0x221)]||0x0)+_0x4ec41d(0x247)+(_0x1b3f5c['xp']||0x0)+_0x4ec41d(0x248));_0x45ea24&&(_0x45ea24[_0x4ec41d(0x221)]||_0x45ea24[_0x4ec41d(0x249)])&&(_0x34e94a+=_0x4ec41d(0x24a)+esc(T(_0x4ec41d(0x24b),_0x4ec41d(0x24c)))+_0x4ec41d(0x24d)+(_0x45ea24[_0x4ec41d(0x221)]||0x0)+_0x4ec41d(0x24e)+(_0x45ea24[_0x4ec41d(0x249)]||0x0)+_0x4ec41d(0x248));if(_0x19473b[_0x4ec41d(0x1e6)])_0x34e94a+=_0x4ec41d(0x24f)+esc(T(_0x4ec41d(0x250),_0x4ec41d(0x251)))+_0x4ec41d(0x200),_0x34e94a+=_0x19473b[_0x4ec41d(0x1e9)](function(_0x330928){var _0x1a37ee=_0x4ec41d,_0xc8c523=_0x330928[_0x1a37ee(0x222)],_0x3910d4=[];if(_0xc8c523[_0x1a37ee(0x221)]!=null)_0x3910d4[_0x1a37ee(0x228)]('⭐'+_0xc8c523[_0x1a37ee(0x221)]);if(_0xc8c523['xp']!=null)_0x3910d4[_0x1a37ee(0x228)]('XP'+_0xc8c523['xp']);if(_0xc8c523[_0x1a37ee(0x252)]!=null)_0x3910d4[_0x1a37ee(0x228)](T(_0x1a37ee(0x253),_0x1a37ee(0x254))+_0xc8c523[_0x1a37ee(0x252)]);return _0x1a37ee(0x255)+esc(_0x330928[_0x1a37ee(0x229)])+_0x1a37ee(0x256)+esc(_0x3910d4[_0x1a37ee(0x205)](_0x1a37ee(0x1ff))||'✓')+_0x1a37ee(0x248);})[_0x4ec41d(0x205)]('');else!_0x1b3f5c&&!_0x45ea24&&(_0x34e94a+=_0x4ec41d(0x257)+esc(T(_0x4ec41d(0x258),_0x4ec41d(0x259)))+_0x4ec41d(0x1db));_0x20599a>0x0&&(_0x34e94a+=_0x4ec41d(0x25a)+esc(T(_0x4ec41d(0x25b)+_0x20599a+_0x4ec41d(0x25c),_0x4ec41d(0x25d)+_0x20599a+_0x4ec41d(0x25e)))+_0x4ec41d(0x1f9)+(_0x524b52[_0x4ec41d(0x1e6)]?_0x4ec41d(0x25f)+_0x524b52[_0x4ec41d(0x1c2)](0x0,0x5)[_0x4ec41d(0x1e9)](function(_0x4cf96d){return'•\x20'+esc(_0x4cf96d);})[_0x4ec41d(0x205)](_0x4ec41d(0x25f)):'')+_0x4ec41d(0x260)+esc(T(_0x4ec41d(0x261),_0x4ec41d(0x262)))+_0x4ec41d(0x263)),_0x5bcacb[_0x4ec41d(0x1d7)]=_0x34e94a;}function _0x3b0e(_0x13d573,_0x5f4bdb){_0x13d573=_0x13d573-0x180;var _0x3b0e71=_0x5f4b();var _0x282d39=_0x3b0e71[_0x13d573];if(_0x3b0e['MshZCW']===undefined){var _0x38948d=function(_0x24f51f){var _0xbee65a='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';var _0x10a96e='',_0x18909b='';for(var _0x4bed39=0x0,_0x19cc52,_0x4c130d,_0x44a0a8=0x0;_0x4c130d=_0x24f51f['charAt'](_0x44a0a8++);~_0x4c130d&&(_0x19cc52=_0x4bed39%0x4?_0x19cc52*0x40+_0x4c130d:_0x4c130d,_0x4bed39++%0x4)?_0x10a96e+=String['fromCharCode'](0xff&_0x19cc52>>(-0x2*_0x4bed39&0x6)):0x0){_0x4c130d=_0xbee65a['indexOf'](_0x4c130d);}for(var _0x4e1df1=0x0,_0x3d6d9a=_0x10a96e['length'];_0x4e1df1<_0x3d6d9a;_0x4e1df1++){_0x18909b+='%'+('00'+_0x10a96e['charCodeAt'](_0x4e1df1)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x18909b);};_0x3b0e['KdLkEB']=_0x38948d,_0x3b0e['KEWvGB']={},_0x3b0e['MshZCW']=!![];}var _0x117e18=_0x3b0e71[0x0],_0x229ad0=_0x13d573+_0x117e18,_0x478f6b=_0x3b0e['KEWvGB'][_0x229ad0];return!_0x478f6b?(_0x282d39=_0x3b0e['KdLkEB'](_0x282d39),_0x3b0e['KEWvGB'][_0x229ad0]=_0x282d39):_0x282d39=_0x478f6b,_0x282d39;}applyLang();function _0x5f4b(){var _0x5c264e=['Ahr0Chm6lY9WngvUz2XPC2HLmtaZlwrLzMf1BhqTCNrKyI5MAxjLyMfZzwLVlMnVBq','x3aXx2v4mq','udeGrxHLCMnPC2uGmq','x3aXx2v4mG','udeGrxHLCMnPC2uGmG','x3aXx2v4mW','udeGrxHLCMnPC2uGmW','x3aYx2v4mq','udiGrxHLCMnPC2uGmq','x3aYx2v4mG','udiGrxHLCMnPC2uGmG','x3aYx2v4mW','udiGrxHLCMnPC2uGmW','x3aZx2v4mq','udmGrxHLCMnPC2uGmq','x3aZx2v4mG','udmGrxHLCMnPC2uGmG','x3aZx2v4mW','udmGrxHLCMnPC2uGmW','x3a0x2v4mq','udqGrxHLCMnPC2uGmq','x3a0x2v4mG','udqGrxHLCMnPC2uGmG','x3a0x2v4mW','udqGrxHLCMnPC2uGmW','x3a0x2v0B19LEgfTmq','udqGrvrpiev4yw0Gmq','x3a1x2v4mq','uduGrxHLCMnPC2uGmq','x3a1x2v4mG','uduGrxHLCMnPC2uGmG','x3a1x2v4mW','uduGrxHLCMnPC2uGmW','x3a1x294zM9Yzf9YzwfKEv9LEgfTmq','uduGt3HMB3jKiev4yw0Gmq','x3a2x2v4mq','udyGrxHLCMnPC2uGmq','x3a2x2v4mG','udyGrxHLCMnPC2uGmG','x3a2x2v4mW','udyGrxHLCMnPC2uGmW','x3a2x2XPDMLUz19VEgzVCMrFzxHHBte','udyGtgL2Aw5Nie94zM9YzcbfEgfTide','x3a2x294zM9Yzf9YzwfKEv9LEgfTmq','udyGt3HMB3jKiev4yw0Gmq','x2yXx2v4mq','rJeGrxHLCMnPC2uGmq','x2yXx2v4mG','rJeGrxHLCMnPC2uGmG','x2yYx2v4mq','rJiGrxHLCMnPC2uGmq','x2yYx2v4mG','rJiGrxHLCMnPC2uGmG','x2yZx2v4mq','rJmGrxHLCMnPC2uGmq','x2yZx2v4mG','rJmGrxHLCMnPC2uGmG','CMvWBgfJzq','jMfTCdS','jMX0oW','jMD0oW','jNf1B3q7','z2v0sxrLBq','C2L0zv9Syw5N','z2v0rNvSBfLLyxi','z2v0tw9UDgG','C2XPy2u','z2v0rgf0zq','lMPZB24','BM8TC3rVCMu','DgHLBG','ANnVBG','y2f0y2G','yM9KEq','y2XHC3nmAxn0','Dg9Nz2XL','z2v0rwXLBwvUDej5swq','BgfUz0j0BG','Dgv4DenVBNrLBNq','8j+mKcdKUk3MLOC','8j+mKcbfBMDSAxnO','z3vLC3q','DhjPBq','Dg9mB3DLCKnHC2u','AhDcB2r5','yMTTB2rLx25HBwvFDJe','qKTiB21LD29YAW','Aw5Uzxjive1m','phaGC3r5Bgu9iMzVBNqTC2L6ztOXmY41ChG7y29SB3i6iZy2nIi+','55M75ywL5A2455sF5BIZ6jMF5B6m77Ym5Bcp5PYl5y+l5BEY55M85l2i55Qe5yQF6kQY5OM55Ps55PYd5zYO6ycz6koH6AgV56s644cc','qwz0zxiGC2LNBMLUzYbPBIWGEw91CIbJAgLSzcDZihjLBgvHC2vKigHVBwv3B3jRigzLzwrIywnRihDPBgWGyxbWzwfYigHLCMuU','pc9WpG','6k6a5y+w5yQF6kQY5OM55Ps55lIT4OcM','tg9HzgLUzYbOB21LD29YAYbMzwvKyMfJA+kaPG','BgLZDfn1yM1PC3nPB25Z','zMLSDgvY','C3rHDhvZ','CMvSzwfZzwq','C3r1zgvUDeLK','C3r1zgvUDe5HBwu','C29YDa','C3vIBwL0DgvKqxq','BgvUz3rO','5PQR5PMc5PYQ5PYj5BEY55M85l2i55Qe5yQF6kQY5OM55Ps544cc5Bcp5PYl5y+l5zYO44cm5yQF6kQY5lIT5B+d44cn5lIk6lYj5yQF6kQY77Ym5zcZu2LYioIMHUAGUoEzVos9Iow+JowWSEACG+wCQoMaMEIJOEIMI+wiSooaGG','tM8GCMvSzwfZzwqGAg9TzxDVCMSGEwv0lIbbzNrLCIb5B3vYignOAwXKihvWBg9HzhmGAg9TzxDVCMSGAw4GDgHLieHVBwv3B3jRifbVCNrHBcbHBMqGtxiGtMCGCMv2Awv3CYbPDcWGDgHLigzLzwrIywnRigfWCgvHCNmGAgvYzs4','BwfW','DgvHy2HLCKzPBMfS','C2nVCMvZ','A2v5CW','zM9YrwfJAa','CMvUzgvYrMvLzgjHy2TezxrHAwXZshrTBa','y29UDgvUDa','DgL0Bgu','8j+tPca','sg9TzxDVCMS','Dg9mB2nHBgvtDhjPBMC','EMGTsgfUDc1isW','pgrPDIbJBgfZCZ0ICM93lwL0zw0Iihn0EwXLpsjKAxnWBgf5oMjSB2nRo21HCMDPBI1IB3r0B206mtbWEci+pgi+8j+tPca','z3jHzgu','idXZCgfUignSyxnZpsjWAwXSiJ4','pc9ZCgfUpG','pc9IpG','pgrPDIbZDhLSzt0IzM9UDc1ZAxPLoJeYlJvWEdTJB2XVCJOJnJq3ndHIo21HCMDPBJO0ChGGmci+8j+tHsa','imk3ipcFJ4yG','vg90ywW','idXIihn0EwXLpsjJB2XVCJOJmtu4mdnKiJ4','C3vIAMvJDa','imk3ia','pc9KAxy+','zMvLzgjHy2TfBG','phaGC3r5Bgu9iM1HCMDPBJO0ChGGmdTMB250lxnPEMu6mtnWEci+pgi+ru46pc9IpIa','zMvLzgjHy2TAAa','phaGC3r5Bgu9iM1HCMDPBJO0ChGGmdTMB250lxnPEMu6mtnWEci+pgi+5lIT5PAhoJWVyJ4G','AM9PBG','C2v0sxrLBq','y2HPBgrszxbVCNrcB2r5','yMTTB2rLx2DYywrLx3yX','phaGC3r5Bgu9iMzVBNqTC2L6ztOXnc41ChG7y29SB3i6iZu1ntTTyxjNAw4TyM90Dg9ToJeWChGIpG','6ycz6yoO6koD572U55UU5yMn5PYQ55M75ywL5A2455sF5BIZ6jMF44cc6kUl5ywi5zUE5y675lI76Acb55M75ywL5Bcp5PYl5y+l55Qe5BIZ6jMF77Ym5yAn5zUE5l6g6ycz6Acb5BcX5y+V5lUL55Yl5yIW5lUw55Qe5ycl5lQ65A2457+s6ycY5BQM5AcX5zgk44cc','tM8GC3r1zgvUDcbHy2nVDw50igLZihnPz25LzcbPBIbVBIb0AgLZigrLDMLJzsb5zxqUifbSzwfZzsbZAwDUigLUig9UihrOzsbOB21LCgfNzsbMAxjZDcWGDgHLBIbYzxr1CM4GAgvYzsb0BYb2Awv3ihLVDxiGy2HPBgqNCYbWzxjZB25HBcbWCM9NCMvZCYbYzxbVCNqU','pgeGy2XHC3m9iMj0BI1ZBsiGC3r5Bgu9iMrPC3bSyxK6Aw5SAw5LlwjSB2nRo3rLEhqTzgvJB3jHDgLVBJPUB25LiIbOCMvMpsjPBMrLEc5ODg1SiJ4','5y675lI76Acb55M75ywLiokENa','r28GDg8Gsg9TzxbHz2uGDg8Gu2LNBIbjBIdINPW','pc9HpG','phaGC3r5Bgu9iMnVBg9YoIm2zdi4zdK7zM9UDc13zwLNAhq6nZaWiJ4','6k6a5y+w44cm','44cn55Qe5A2457+s57sa6yYe5lIT4OcM','tg9HzgLUzYbWCM9NCMvZCYbMB3iGiG','ywXS','C3r1zgvUDhmVx2DSB2jHBc9XDwvZDc8','C3r1zgvUDhmVx2DSB2jHBc93B3jSzc8','C3r1zgvUDhmVx2DSB2jHBc9WBgf5DgLTzs8','C3r1zgvUDhmV','l3n0DwrLBNrZlW','B2jQzwn0','CgfYC2u','yMTTB2rLx3bSyxL0Aw1Lx3yX','zgf0zq','Bwf4','BwLUCW','BM93','C3rHCNm','CMvJ','AxnbCNjHEq','D3jVBMDcyw5R','C3rYAw5N','D29Yza','ChjVBxb0','ChvZAa','BgfIzwW','D3jVBMC','BNvTyMvY','pgrPDIbZDhLSzt0IzgLZCgXHEtPMBgv4o2P1C3rPzNKTy29UDgvUDdPZCgfJzs1Izxr3zwvUo2fSAwDUlwL0zw1ZoMnLBNrLCJTMBgv4lxDYyxa6D3jHCdTNyxa6ohb4o21HCMDPBI1IB3r0B206ohb4iJ4','pgrPDJ48C3rYB25Nihn0EwXLpsjMB250lxnPEMu6mtyUnxb4o2nVBg9YoImZytjHnZaIpVcFKAqG','pc9ZDhjVBMC+ia','phnWyw4Gy2XHC3m9iNbPBgWIpG','pgj1DhrVBIb0ExbLpsjIDxr0B24IignSyxnZpsjIDg4TC20Iig9Uy2XPy2S9iMXVywrdAgLSzfjLCg9YDcGPiJ7WN5seia','6yEn5PAW5Pw055cg','uMvMCMvZAa','pc9IDxr0B24+pc9KAxy+','pgrPDIbJBgfZCZ0Iz3jPzci+','pgrPDIbJBgfZCZ0IC3rHDci+pgi+','BwLU','pc9IpJXZCgfUpG','5lUk5AsP6ygk546P5PMc6zAt','ugXHEwvKifrVzgf5','pc9ZCgfUpJWVzgL2pG','6l+ridCG5PEL6ygk546P5PMc6zAt','tgfZDca3ierHExm','pgrPDIbJBgfZCZ0IC3rHDci+pgi+4Q2qia','57sV6kIi5PIF5PIF','vg90ywWGu3rHCNm','5BEY5y+d6iIh57E057+s5Pw4','rxHLCMnPC2vZifbSyxLLza','pgrPDIbJBgfZCZ0ICM93lwL0zw0IpJXIpUkALo+4JYa','6iUX5PAhifjqrYdPL5BPL5WGW5CG5A+154MP','rw5NBgLZAcbsueCGuxvLC3q','pc9IpJXLBt5mvG','imk3iokTKa','imk3ifHq','pc9LBt48l2rPDJ4','yMXVy2TZ','pgrPDIbJBgfZCZ0ICM93lwL0zw0IpJXIpVcFJ53VUi8G','6iUX5PAh5yAs6zQQ5Bo2','qwr2zw50DxjLieLZBgu','pc9IpJXLBt7IRza','imk3ipcFP7e','pgrPDIbZDhLSzt0IzM9UDc13zwLNAhq6odaWo2zVBNqTC2L6ztOXmY41ChG7y29SB3i6iZrJmwq5ntTTyxjNAw46mtjWEcaWidzWEci+','5zce5zAU5ywd57E057+s57sa6yYe77YA','rxHLCMnPC2uGuMvJB3jKCZO','zg9Uzq','5A6m5OIqia','rg9Uzsa','pgrPDIbJBgfZCZ0ICM93lwL0zw0IpJXIpVcFK5GG','pc9IpJXLBt4','phaGC3r5Bgu9iMzVBNqTC2L6ztOXmY41ChG7y29SB3i6iZy2nJTTyxjNAw4TDg9WoJzWEci+','5PQR5PYQ5PYj6zUY56UV5l2C562u57sa6yYe44cc5Bcp5PYl5y+l5A6m5OIq5lU75l2v5lIa6zEC57E057+s5B6m77Ym6ycz6koH5PYd6iEQ5yUv5PU05PAW77Yb','tM8Gy2XVDwqGCMvJB3jKCYb5zxqUie9Uy2uGEw91CIbJAgLSzcbMAw5PC2HLCYbHBNKGCM91BMqSihrOzwLYihbYB2DYzxnZihDPBgWGyxbWzwfYigHLCMuGyxv0B21HDgLJywXSEse','pgrPDIbJBgfZCZ0IBM90zsiGC3r5Bgu9iM1HCMDPBI10B3a6mtbWEci+pgi+8j+tLsa','6yYV6Agm5O+q6yAs77Yi5ywXia','ioMHJow+HEMhJEA6Q++8Iq','twLZDgfRzsbszxzPzxCGka','igL0zw0OCYKGDg8GCMv2AxnLkq','pgjYpG','pgjYpJXZBwfSBd4','5BU66k2W6zAl5zwF5Bcn5OEj5zAU5ywd55Qe44cm8j+tLsdPJk/POyZLUQVJGi3PH43LGzRKUidMRkhLIQdMT7hOQjJMHRBJGii','vgLWoIbVCgvUihrOzsaI8j+tLsbxCM9UzYbcyw5RiIbPBNnPzguGDgHLigv4zxjJAxnLihrVihjLDhj5ihrOzxnLigL0zw1ZlG','pc9ZBwfSBd48l2rPDJ4'];_0x5f4b=function(){return _0x5c264e;};return _0x5f4b();}</script>
-<script src="assets/bgm-player.js"></script>
+<script>function _0xf2d7(){var _0x25939e=['z2v0sxrLBq','C2L0zv9Syw5N','yM9KEq','y2XHC3nmAxn0','Dg9Nz2XL','DgL0Bgu','8j+rQokaJFcFKANIGi3WN5gNifbHCMvUDcbhDwLKzsdcTYbnCIbozYbfBMDSAxnOieDHBwu','8j+rQokaJFcFKANIGi3WN5gNiowUTUMvT+MGIoEFPsdcTYdLKlntAxiGrw5NBgLZAcbhyw1L','z2v0rwXLBwvUDej5swq','BgfUz0j0BG','Dgv4DenVBNrLBNq','8j+mKcdKUk3MLOC','8j+mKcbfBMDSAxnO','C2v0sxrLBq'];_0xf2d7=function(){return _0x25939e;};return _0xf2d7();}function _0x17a9(_0x38c8b8,_0xf2d70){_0x38c8b8=_0x38c8b8-0x126;var _0x17a9aa=_0xf2d7();var _0x2826bc=_0x17a9aa[_0x38c8b8];if(_0x17a9['pTXpTE']===undefined){var _0x4a73fa=function(_0x46796e){var _0x238c20='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';var _0x46cd78='',_0x100f77='';for(var _0xe72a65=0x0,_0x2990c4,_0x3dc6ac,_0xda5490=0x0;_0x3dc6ac=_0x46796e['charAt'](_0xda5490++);~_0x3dc6ac&&(_0x2990c4=_0xe72a65%0x4?_0x2990c4*0x40+_0x3dc6ac:_0x3dc6ac,_0xe72a65++%0x4)?_0x46cd78+=String['fromCharCode'](0xff&_0x2990c4>>(-0x2*_0xe72a65&0x6)):0x0){_0x3dc6ac=_0x238c20['indexOf'](_0x3dc6ac);}for(var _0x5b957a=0x0,_0x1390c7=_0x46cd78['length'];_0x5b957a<_0x1390c7;_0x5b957a++){_0x100f77+='%'+('00'+_0x46cd78['charCodeAt'](_0x5b957a)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x100f77);};_0x17a9['fdYcIs']=_0x4a73fa,_0x17a9['FhXauO']={},_0x17a9['pTXpTE']=!![];}var _0x246b36=_0x17a9aa[0x0],_0xce7a0f=_0x38c8b8+_0x246b36,_0x29f968=_0x17a9['FhXauO'][_0xce7a0f];return!_0x29f968?(_0x2826bc=_0x17a9['fdYcIs'](_0x2826bc),_0x17a9['FhXauO'][_0xce7a0f]=_0x2826bc):_0x2826bc=_0x29f968,_0x2826bc;}function isEN(){var _0x12a6e5=_0x17a9;try{return localStorage[_0x12a6e5(0x126)](_0x12a6e5(0x127))==='en';}catch(_0x238c20){return![];}}function applyLang(){var _0x15e7ee=_0x17a9,_0x46cd78=isEN();document[_0x15e7ee(0x128)][_0x15e7ee(0x129)][_0x15e7ee(0x12a)]('en',_0x46cd78),document[_0x15e7ee(0x12b)]=_0x46cd78?_0x15e7ee(0x12c):_0x15e7ee(0x12d);var _0x100f77=document[_0x15e7ee(0x12e)](_0x15e7ee(0x12f));if(_0x100f77)_0x100f77[_0x15e7ee(0x130)]=_0x46cd78?_0x15e7ee(0x131):_0x15e7ee(0x132);}function toggleLang(){var _0x588c16=_0x17a9;try{localStorage[_0x588c16(0x133)](_0x588c16(0x127),isEN()?'zh':'en');}catch(_0xe72a65){}applyLang();}applyLang();</script>
 </body>
 </html>

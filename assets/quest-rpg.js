@@ -34,7 +34,7 @@
   var ART_FALLBACK = {};
   function img(n) { return BASE + 'quest/' + (ART_FALLBACK[n] || n) + '.jpg" data-a="' + n; }
   var MOB_IMGS = {
-    '🟢': 'mob_slime', '💩': 'mob_poo', '🐛': 'mob_bug', '🐌': 'mob_snail',
+    '🟢': 'mob_slime', '💩': 'mob_poo', '🐛': 'mob_bug', '🪲': 'mob_bug', '🐌': 'mob_snail',
     '🦂': 'mob_scorpion', '🐍': 'mob_snake', '🦀': 'mob_crab',
     '👻': 'mob_ghost', '🦉': 'mob_owl', '🐺': 'mob_wolf', '🦊': 'mob_fox'
   };
@@ -127,6 +127,7 @@
     ghost:  { zh: '星夜靈', en: 'Starlight Wisp', elem: '🌙', wild: true, mob: '👻', imgs: ['pet_egg', 'mob_ghost', 'mob_ghost', 'mob_ghost'], names: [['星靈蛋', 'Star Egg'], ['小星魂', 'Mini Wisp'], ['幻夜小精靈', 'Night Spirit'], ['月影星君', 'Lunar Phantom']], bonus: ['首題答錯免傷護盾 · XP +12%', '1st Mistake Shield · +12% XP'] },
     crab:   { zh: '珊瑚蟹', en: 'Coral Crab', elem: '💧', wild: true, mob: '🦀', imgs: ['pet_egg', 'mob_crab', 'mob_crab', 'mob_crab'], names: [['星靈蛋', 'Star Egg'], ['泡泡蟹', 'Bubble Crab'], ['紅珊瑚甲蟹', 'Coral General'], ['深海晶甲王', 'Ocean Fortress']], bonus: ['金幣 +25% · 硬甲守護', '+25% Coins · Coral Armor'] },
     snail:  { zh: '寶石蝸', en: 'Gem Snail', elem: '💧', wild: true, mob: '🐌', imgs: ['pet_egg', 'mob_snail', 'mob_snail', 'mob_snail'], names: [['星靈蛋', 'Star Egg'], ['露珠蝸', 'Dew Snail'], ['彩晶蝸牛', 'Crystal Snail'], ['星鑽螺旋王', 'Diamond Helix']], bonus: ['金幣 +30% · 尋寶加成', '+30% Coins · Treasure Finder'] },
+    beetle: { zh: '紫晶甲蟲', en: 'Purple Beetle', elem: '🔮', wild: true, mob: '🪲', imgs: ['pet_egg', 'mob_bug', 'mob_bug', 'mob_bug'], names: [['星靈蛋', 'Star Egg'], ['圓圓紫蟲', 'Purple Grub'], ['紫晶甲蟲', 'Amethyst Beetle'], ['皇家星鎧蟲王', 'Royal Star-Beetle']], bonus: ['串字／口語傷害 +1 · 硬殼護甲', '+1 Write/Speak Dmg · Shell Guard'] },
     poo:    { zh: '泥泥仔', en: 'Choco Pal', elem: '🌍', wild: true, mob: '💩', imgs: ['pet_egg', 'mob_poo', 'mob_poo', 'mob_poo'], names: [['星靈蛋', 'Star Egg'], ['開心泥泥', 'Happy Muddy'], ['朱古力泥怪', 'Choco Buddy'], ['黃金幸運泥王', 'Golden Lucky King']], bonus: ['幸運金幣 +35% · 搞笑打氣', '+35% Lucky Coins · Cheer Boost'] }
   };
   var PET_HATCH = 2, PET_EVOLVE = 6, PET_AWAKEN = 9, PET_MAX = 12;
@@ -317,12 +318,17 @@
   function ensureNurture() {
     if (!P) return;
     P.grades = P.grades || {}; P.coins = P.coins || 0; P.food = P.food || 0;
+    P.routeWins = P.routeWins || {};
+    P.dungeonClears = P.dungeonClears || {};
+    P.claimedHw = P.claimedHw || {};
+    P.battleWins = P.battleWins || 0;
     if (P.crystals == null) P.crystals = 3;
     if (P.pet) {
       P.pets = P.pets || {};
       if (!P.pets[P.pet.sp]) P.pets[P.pet.sp] = P.pet;
       else P.pets[P.pet.sp] = P.pet;
       var pet = P.pet, now = Date.now();
+      if (pet.wins == null) pet.wins = 0;
       if (pet.hunger == null) pet.hunger = 80;
       if (pet.mood == null) pet.mood = 80;
       if (pet.clean == null) pet.clean = 90;
@@ -2096,10 +2102,81 @@
     return r;
   }
 
+  function spriteUrl(key) {
+    var MAP = {
+      slime: 'mob_slime.png', snail: 'mob_snail.png', fox: 'mob_fox.png',
+      beetle: 'mob_beetle.png', owl: 'mob_owl.png', wolf: 'mob_wolf.png',
+      boss: 'boss_guardian.png', hero: 'hero_trainer.png',
+      dragon1: 'pet_dragon_1.png', dragon2: 'pet_dragon_2.png',
+      bird1: 'pet_bird_1.png', bird2: 'pet_bird_2.png',
+      cat1: 'pet_cat_1.png', cat2: 'pet_cat_2.png'
+    };
+    return BASE + 'rpg3d/' + (MAP[key] || (key + '.png'));
+  }
+
+  function recordBattleWin(opts) {
+    opts = opts || {};
+    load();
+    if (!P) quickAdopt('dragon');
+    ensureNurture();
+    var pet = P.pet;
+    var prevStage = petStage(pet);
+    P.battleWins = (P.battleWins || 0) + 1;
+    if (pet) pet.wins = (pet.wins || 0) + 1;
+
+    if (opts.gradeId && opts.routeSlot != null) {
+      P.routeWins[opts.gradeId] = P.routeWins[opts.gradeId] || {};
+      P.routeWins[opts.gradeId][opts.routeSlot] = true;
+      // Sync route boss & stage progress with main grade stars so nothing is lost
+      var gd = gradeData(opts.gradeId);
+      var mapIdx = Math.min(6, Math.max(0, Number(opts.routeSlot) || 0));
+      gd.stars[mapIdx] = Math.max(gd.stars[mapIdx] || 0, opts.stars || 3);
+    }
+    if (opts.dungeonId && opts.floor) {
+      P.dungeonClears[opts.dungeonId] = Math.max(P.dungeonClears[opts.dungeonId] || 0, opts.floor);
+    }
+    if (opts.crystals) P.crystals = Math.max(0, (P.crystals || 0) + opts.crystals);
+
+    var gRes = grantSilent({
+      xp: opts.xp || 20,
+      coins: opts.coins || 16,
+      petXp: opts.petXp || 22,
+      food: opts.food || 0,
+      rightInc: opts.rightInc || 0,
+      clearInc: 1
+    });
+
+    // Handoff rule: starter/active pet evolves after 3 battle wins (and awakens at 8 wins)!
+    if (pet) {
+      if (pet.wins >= 1 && pet.lv < PET_HATCH) { pet.lv = PET_HATCH; pet.xp = 0; }
+      if (pet.wins >= 3 && pet.lv < PET_EVOLVE) { pet.lv = PET_EVOLVE; pet.xp = 0; }
+      if (pet.wins >= 8 && pet.lv < PET_AWAKEN) { pet.lv = PET_AWAKEN; pet.xp = 0; }
+    }
+    var newStage = petStage(pet);
+    save();
+    refreshTrainPill();
+    refreshPetDockUI();
+    try { window.dispatchEvent(new CustomEvent('bkq-updated')); } catch (e) {}
+    return {
+      evolved: newStage > prevStage,
+      prevStage: prevStage,
+      newStage: newStage,
+      petSp: pet ? pet.sp : 'dragon',
+      petName: pet ? petName(pet) : '',
+      petWins: pet ? pet.wins : 0,
+      ups: (gRes && gRes.ups) || [],
+      xp: (gRes && gRes.xp) || (opts.xp || 20),
+      coins: (gRes && gRes.coins) || (opts.coins || 16),
+      petXp: (gRes && gRes.petXp) || (opts.petXp || 22)
+    };
+  }
+
   window.BKQuest = {
     open: open, close: close, data: function () { load(); return P; }, commit: commitData, wordDef: wordDef,
+    WORD_DEF: WORD_DEF, CLASSES: CLASSES, SKILLS: SKILLS,
     PETS: PETS, GRADES: GRADES, GRADE_EXERCISES: GRADE_EXERCISES, readExProgress: readExProgress,
     petStage: petStage, petName: petName, petNeed: petNeed, tameSpecies: tameSpecies, addCrystals: addCrystals,
+    recordBattleWin: recordBattleWin, spriteUrl: spriteUrl,
     avatarInfo: avatarInfo, grantReward: grantReward, grantSilent: grantSilent,
     petCheer: petCheer, imgUrl: imgUrl,
     mountMainStream: mountMainStream, mountPetDock: mountPetDock,

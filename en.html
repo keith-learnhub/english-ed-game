@@ -50,6 +50,8 @@ header .pill{display:inline-block;background:rgba(255,255,255,.22);border:1px so
 .col-green{background:linear-gradient(135deg,#34d399,#059669)}
 .col-amber{background:linear-gradient(135deg,#ffc53d,#f57c00)}
 .col-purple{background:linear-gradient(135deg,#a78bfa,#7c3aed)}
+.col-blue{background:linear-gradient(135deg,#38bdf8,#2563eb)}
+.col-teal{background:linear-gradient(135deg,#2dd4bf,#0d9488)}
 .col-pink{background:linear-gradient(135deg,#ff8f8f,#e05050)}
 .card h3{font-size:20px;margin-top:2px}
 .card .meta{font-size:12px;color:var(--ink-soft);margin-top:3px}
@@ -66,8 +68,10 @@ footer .foot-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;m
 footer .foot-btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;border-radius:999px;padding:8px 16px;transition:transform .12s,box-shadow .12s,filter .12s}
 footer .foot-btn:hover{transform:translateY(-2px);filter:brightness(1.03)}
 footer .foot-btn:active{transform:translateY(2px)}
-.foot-fp{background:linear-gradient(180deg,#f5f3ff,#e9d5ff);color:#5b21b6;border:2px solid #c4b5fd;box-shadow:0 4px 0 #a78bfa,0 6px 14px rgba(91,33,182,.14)}
-.foot-fp:active{box-shadow:0 1px 0 #a78bfa}
+.foot-rep{background:linear-gradient(180deg,#ede9fe,#c4b5fd);color:#4c1d95;border:2px solid #8b5cf6;box-shadow:0 4px 0 #7c3aed,0 6px 14px rgba(109,40,217,.18)}
+.foot-rep:active{box-shadow:0 1px 0 #7c3aed}
+.foot-fp{background:linear-gradient(180deg,#f0fdfa,#99f6e4);color:#115e59;border:2px solid #5eead4;box-shadow:0 4px 0 #14b8a6,0 6px 14px rgba(13,148,136,.15)}
+.foot-fp:active{box-shadow:0 1px 0 #14b8a6}
 .foot-fpr{background:linear-gradient(180deg,#ecfdf5,#bbf7d0);color:#065f46;border:2px solid #86efac;box-shadow:0 4px 0 #34d399,0 6px 14px rgba(6,95,70,.14)}
 .foot-fpr:active{box-shadow:0 1px 0 #34d399}
 .foot-fc{background:linear-gradient(180deg,#fff7ed,#fed7aa);color:#9a4a00;border:2px solid #fdba74;box-shadow:0 4px 0 #fb923c,0 6px 14px rgba(154,74,0,.14)}
@@ -77,7 +81,8 @@ footer .foot-btn:active{transform:translateY(2px)}
 .foot-ft{background:linear-gradient(180deg,#eff6ff,#bfdbfe);color:#1d4ed8;border:2px solid #93c5fd;box-shadow:0 4px 0 #60a5fa,0 6px 14px rgba(29,78,216,.14)}
 .foot-ft:active{box-shadow:0 1px 0 #60a5fa}
 .hint{background:var(--amber);border-radius:14px;padding:10px 14px;font-size:13px;color:#4a3410;font-weight:700;margin-top:18px;text-align:center;line-height:1.85}
-.hint a{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#6d28d9,#5b21b6);color:#fff;font-weight:900;text-decoration:none;border-radius:999px;padding:4px 14px;margin-left:4px;border:2px solid #4c1d95;box-shadow:0 3px 0 #3b0764,0 5px 12px rgba(91,33,182,.25);transition:transform .12s,filter .12s;vertical-align:middle}
+.hint a{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#6d28d9,#5b21b6);color:#fff;font-weight:900;text-decoration:none;border-radius:999px;padding:4px 14px;margin:3px 4px;border:2px solid #4c1d95;box-shadow:0 3px 0 #3b0764,0 5px 12px rgba(91,33,182,.25);transition:transform .12s,filter .12s;vertical-align:middle}
+.hint a.hint-par{background:linear-gradient(135deg,#0d9488,#0f766e);border-color:#115e59;box-shadow:0 3px 0 #134e4a,0 5px 12px rgba(13,148,136,.25)}
 .hint a:hover{transform:translateY(-1px);filter:brightness(1.08)}
 .hint a:active{transform:translateY(2px);box-shadow:0 1px 0 #3b0764}
 
@@ -106,7 +111,7 @@ footer .foot-btn:active{transform:translateY(2px)}
 .gc{display:inline-block;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe680,#f5b301 65%,#c98a00);border:1px solid #b07d00;vertical-align:-2px;box-shadow:inset 0 1px 1px rgba(255,255,255,.8);margin:0 1px}</style>
 <link rel="stylesheet" href="assets/block-theme.css">
 </head>
-<body class="bk-hub bk-home">
+<body class="bk-hub">
 <header>
   <h1 data-en="🎓 Mr Ng English Game">🎓 吳Sir 英文學習遊戲</h1>
   <div class="sub" data-en="Primary · Secondary">小學 ・ 中學</div>
@@ -116,7 +121,12 @@ footer .foot-btn:active{transform:translateY(2px)}
 
 <div class="wrap">
   <div id="bkMainStream"></div>
-    <div class="grid">
+  <details id="bkTrainingDrawer" open style="background:rgba(255,255,255,.94);border:2.5px solid #d8ccff;border-radius:24px;padding:15px 18px;margin-bottom:14px;box-shadow:0 8px 24px rgba(45,25,100,.08)">
+    <summary style="cursor:pointer;font-weight:900;font-size:16.5px;color:#3b1d78;list-style:none;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <span data-en="🏰 Adventurers' Training Ground · Direct Access to 28 Exercises, Homework & Voice Studios">🏰 冒險者專項訓練場 · 直接進入 28 份單元練習／功課／聽說專區</span>
+      <span style="font-size:12px;background:#ede9fe;color:#5b21b6;padding:4px 12px;border-radius:999px" data-en="Tap to expand / collapse ▼">點擊收起／展開 ▼</span>
+    </summary>
+    <div class="grid" style="margin-top:14px">
     <a class="card" href="english/">
       <div class="top">
         <div class="em col-green">🔤</div>
@@ -185,18 +195,42 @@ footer .foot-btn:active{transform:translateY(2px)}
       <div class="count" data-en="P1–F3 Speaking">小一至中三口語</div>
       <div class="go" data-en="Start Speaking ➜">開始口語 ➜</div>
     </a>
-  </div>
+    <a class="card" href="report.html">
+      <div class="top">
+        <div class="em col-purple">📊</div>
+        <div>
+          <h3 data-en="Student Progress Report">學生進度報告</h3>
+          <div class="meta" data-en="📈 6-Skill Radar (Listening, Speaking, Reading, Writing, Spelling, Grammar) · strengths, weaknesses & marked homework">📈 六維能力雷達（聽說讀寫串字文法）· 各單元強弱項診斷 · 已批改功課檔案</div>
+        </div>
+      </div>
+      <div class="count" style="background:#7c3aed" data-en="Live Skill Radar">即時能力雷達</div>
+      <div class="go" style="background:#7c3aed;box-shadow:0 4px 0 #5b21b6" data-en="View Progress Report ➜">查看進度報告 ➜</div>
+    </a>
+    <a class="card" href="parents.html">
+      <div class="top">
+        <div class="em col-teal">👨‍👩‍👧</div>
+        <div>
+          <h3 data-en="Parent Guide">家長須知</h3>
+          <div class="meta" data-en="📚 100% free · HK syllabus alignment · boss gifts · safety & eye-care · multiplayer steps">📚 免費說明 · 香港課程對應 · 頭目小禮物 · 護眼與安全 FAQ · 聯機對戰圖文教學</div>
+        </div>
+      </div>
+      <div class="count" style="background:#0d9488" data-en="Guide & FAQ">指南與常見問題</div>
+      <div class="go" style="background:#0d9488;box-shadow:0 4px 0 #115e59" data-en="Read Parent Guide ➜">閱讀家長須知 ➜</div>
+    </a>
+    </div>
+  </details>
 
 <div class="hint" data-en="📱 iPhone / iPad: Share → Add to Home Screen. Android: Menu → Add to Home Screen — it then works like an app.">📱 iPhone／iPad：分享 →「加入主畫面」；Android：選單 →「加到主螢幕」，即可如應用程式般使用。</div>
 
-  <div class="hint" style="margin-top:14px">✅ <span data-en="100% free · we suggest 15 minutes a day · 🎁 beat a boss to earn game rewards (classmates can show a screenshot to Mr Ng for a small prize)">完全免費開放 · 建議每日練習 15 分鐘 · 🎁 擊敗頭目即可獲得遊戲獎勵（同學可憑截圖向吳Sir換取小禮物）</span> · <a href="parents.html" data-en="👨‍👩‍👧 Parent Guide & Progress Report">👨‍👩‍👧 家長須知與進度報告</a></div>
+  <div class="hint" style="margin-top:14px">✅ <span data-en="100% free · we suggest 15 minutes a day · 🎁 beat a boss to earn game rewards (classmates can show a screenshot to Mr Ng for a small prize)">完全免費開放 · 建議每日練習 15 分鐘 · 🎁 擊敗頭目即可獲得遊戲獎勵（同學可憑截圖向吳Sir換取小禮物）</span> · <a href="report.html" data-en="📊 Student Progress Report">📊 學生進度報告</a> <a class="hint-par" href="parents.html" data-en="👨‍👩‍👧 Parent Guide">👨‍👩‍👧 家長須知</a></div>
 
   <footer>
     <div class="foot-wrap">
-      <div data-en="Every game supports teacher and student login, auto-saved scores, a wrong-answer bank and parent reports.">每個遊戲都支援師生登入、自動儲存成績、錯題庫及家長報告。</div>
+      <div data-en="Every game supports teacher and student login, auto-saved scores, a wrong-answer bank and student progress reports.">每個遊戲都支援師生登入、自動儲存成績、錯題庫及學生進度報告。</div>
       <div data-en="Primary and secondary English, all in one link.">小學及中學英文，一個網址即可。</div>
       <div class="foot-links">
-        <a class="foot-btn foot-fp" href="parents.html" data-en="👨‍👩‍👧 Parent Guide">👨‍👩‍👧 家長須知與報告</a>
+        <a class="foot-btn foot-rep" href="report.html" data-en="📊 Student Progress Report">📊 學生進度報告</a>
+        <a class="foot-btn foot-fp" href="parents.html" data-en="👨‍👩‍👧 Parent Guide">👨‍👩‍👧 家長須知</a>
         <a class="foot-btn foot-fpr" href="privacy.html" data-en="🔒 Privacy Policy">🔒 私隱政策聲明</a>
         <a class="foot-btn foot-fc" href="contact.html" data-en="📬 Contact Mr Ng">📬 聯絡吳Sir</a>
         <a class="foot-btn foot-fr" href="index.html?forgot=1" data-en="🔑 Forgot Password">🔑 忘記密碼</a>
@@ -251,6 +285,7 @@ footer .foot-btn:active{transform:translateY(2px)}
 <script src="assets/arcade-extras.js"></script>
 <script src="assets/world-play.js"></script>
 <script src="assets/site-login.js"></script>
+<script src="assets/parent-report.js"></script>
 <script src="assets/overworld-3d.js"></script>
 <script>function _0x1ad0(_0x5bc98d,_0x181874){_0x5bc98d=_0x5bc98d-0x1d9;var _0x1ad0f0=_0x1818();var _0x3fd706=_0x1ad0f0[_0x5bc98d];if(_0x1ad0['psJxZO']===undefined){var _0x5c7ebe=function(_0x437f55){var _0x38ee2c='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';var _0x1a368e='',_0x947b5e='';for(var _0x14854f=0x0,_0x3ee6a6,_0x3c0c84,_0x5dd25a=0x0;_0x3c0c84=_0x437f55['charAt'](_0x5dd25a++);~_0x3c0c84&&(_0x3ee6a6=_0x14854f%0x4?_0x3ee6a6*0x40+_0x3c0c84:_0x3c0c84,_0x14854f++%0x4)?_0x1a368e+=String['fromCharCode'](0xff&_0x3ee6a6>>(-0x2*_0x14854f&0x6)):0x0){_0x3c0c84=_0x38ee2c['indexOf'](_0x3c0c84);}for(var _0x5d58db=0x0,_0x3275e1=_0x1a368e['length'];_0x5d58db<_0x3275e1;_0x5d58db++){_0x947b5e+='%'+('00'+_0x1a368e['charCodeAt'](_0x5d58db)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x947b5e);};_0x1ad0['uCVyJo']=_0x5c7ebe,_0x1ad0['rNiRba']={},_0x1ad0['psJxZO']=!![];}var _0x45c611=_0x1ad0f0[0x0],_0x4b416c=_0x5bc98d+_0x45c611,_0x1a7b48=_0x1ad0['rNiRba'][_0x4b416c];return!_0x1a7b48?(_0x3fd706=_0x1ad0['uCVyJo'](_0x3fd706),_0x1ad0['rNiRba'][_0x4b416c]=_0x3fd706):_0x3fd706=_0x1a7b48,_0x3fd706;}(function(){var _0x12b0ac=_0x1ad0,_0x38ee2c=0x0;function _0x1a368e(){var _0x48154b=_0x1ad0,_0x947b5e=document[_0x48154b(0x1d9)](_0x48154b(0x1da));if(_0x947b5e&&window[_0x48154b(0x1db)]&&window[_0x48154b(0x1dc)]&&window[_0x48154b(0x1dd)]){window[_0x48154b(0x1db)][_0x48154b(0x1de)](_0x947b5e);return;}if(++_0x38ee2c<0x28)setTimeout(_0x1a368e,0x96);}window[_0x12b0ac(0x1df)](_0x12b0ac(0x1e0),_0x1a368e),setTimeout(_0x1a368e,0xb4);}());function _0x1818(){var _0x26e4b6=['z2v0rwXLBwvUDej5swq','yMTnywLUu3rYzwfT','qKTpDMvYD29YBgqZra','qKTrDwvZDa','qKTrDwvZDdne','Bw91BNq','ywrKrxzLBNrmAxn0zw5LCG','re9nq29UDgvUDeXVywrLza'];_0x1818=function(){return _0x26e4b6;};return _0x1818();}</script>
 </body>
